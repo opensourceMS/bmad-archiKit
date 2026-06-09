@@ -1,0 +1,157 @@
+<mxfile host="Samourai ArchiKit" modified="2026-06-01T00:00:00.000Z" type="device">
+  <diagram id="flux-deploiement" name="Flux de Déploiement — Workflow Kayobe">
+    <mxGraphModel dx="1800" dy="1400" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ===== PARTICIPANTS (colonnes) ===== -->
+        <mxCell id="col-ach" value="Hôte de contrôle&#xa;(Ansible)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="30" width="200" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="col-seed" value="Seed&#xa;(Bifrost + Registry)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="350" y="30" width="200" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="col-overcloud" value="Overcloud&#xa;(21 nœuds)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="650" y="30" width="200" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="col-kolla" value="Kolla-Ansible&#xa;(conteneurs)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="950" y="30" width="200" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- ===== PHASE 1 — Préparation ===== -->
+        <mxCell id="phase1" value="Phase 1 — Préparation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f4fd;strokeColor=#6c8ebf;fontSize=13;fontStyle=1;verticalAlign=top;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="30" y="110" width="240" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="step1" value="kayobe control host bootstrap&#xa;Installation dépendances, venv Python" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;" vertex="1" parent="phase1">
+          <mxGeometry x="10" y="35" width="220" height="35" as="geometry" />
+        </mxCell>
+
+        <!-- ===== PHASE 2 — Seed ===== -->
+        <mxCell id="phase2" value="Phase 2 — Seed" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef5e7;strokeColor=#d6b656;fontSize=13;fontStyle=1;verticalAlign=top;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="30" y="220" width="540" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="step2a" value="kayobe seed host configure&#xa;Config OS, réseau, Docker" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;" vertex="1" parent="phase2">
+          <mxGeometry x="10" y="35" width="220" height="35" as="geometry" />
+        </mxCell>
+
+        <mxCell id="step2b" value="kayobe seed service deploy&#xa;Bifrost + Registry Docker" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=9;" vertex="1" parent="phase2">
+          <mxGeometry x="300" y="35" width="220" height="35" as="geometry" />
+        </mxCell>
+
+        <mxCell id="edge-2a-2b" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=8;" edge="1" source="step2a" target="step2b" parent="phase2"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- ===== PHASE 3 — Provisioning ===== -->
+        <mxCell id="phase3" value="Phase 3 — Provisioning Overcloud" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8fde8;strokeColor=#82b366;fontSize=13;fontStyle=1;verticalAlign=top;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="30" y="380" width="850" height="130" as="geometry" />
+        </mxCell>
+
+        <mxCell id="step3a" value="overcloud inventory discover&#xa;Découverte via IPMI/BMC" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;" vertex="1" parent="phase3">
+          <mxGeometry x="10" y="35" width="200" height="35" as="geometry" />
+        </mxCell>
+
+        <mxCell id="step3b" value="Introspection matérielle&#xa;CPU, RAM, disques, réseau" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=9;" vertex="1" parent="phase3">
+          <mxGeometry x="300" y="35" width="200" height="35" as="geometry" />
+        </mxCell>
+
+        <mxCell id="step3c" value="overcloud provision&#xa;Boot PXE → Rocky Linux 9" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=9;" vertex="1" parent="phase3">
+          <mxGeometry x="600" y="35" width="200" height="35" as="geometry" />
+        </mxCell>
+
+        <mxCell id="edge-3a-3b" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=8;" edge="1" source="step3a" target="step3b" parent="phase3"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="edge-3b-3c" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=8;" edge="1" source="step3b" target="step3c" parent="phase3"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- ===== PHASE 4 — Configuration ===== -->
+        <mxCell id="phase4" value="Phase 4 — Configuration Overcloud" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0e8fd;strokeColor=#9673a6;fontSize=13;fontStyle=1;verticalAlign=top;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="30" y="550" width="850" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="step4" value="kayobe overcloud host configure&#xa;Bonding, VLANs, MTU, NTP, Docker, SELinux, CIS" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;" vertex="1" parent="phase4">
+          <mxGeometry x="250" y="35" width="350" height="35" as="geometry" />
+        </mxCell>
+
+        <!-- ===== PHASE 5 — Déploiement Services ===== -->
+        <mxCell id="phase5" value="Phase 5 — Déploiement Services (kolla-ansible deploy)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fde8f0;strokeColor=#b85450;fontSize=13;fontStyle=1;verticalAlign=top;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="30" y="670" width="1150" height="200" as="geometry" />
+        </mxCell>
+
+        <mxCell id="svc-mariadb" value="MariaDB&#xa;Galera" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;" vertex="1" parent="phase5">
+          <mxGeometry x="10" y="40" width="80" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="svc-rabbitmq" value="RabbitMQ" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=9;" vertex="1" parent="phase5">
+          <mxGeometry x="100" y="40" width="80" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="svc-haproxy" value="HAProxy&#xa;Keepalived" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=9;" vertex="1" parent="phase5">
+          <mxGeometry x="190" y="40" width="80" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="svc-keystone" value="Keystone" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=9;" vertex="1" parent="phase5">
+          <mxGeometry x="280" y="40" width="80" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="svc-glance" value="Glance" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=9;" vertex="1" parent="phase5">
+          <mxGeometry x="370" y="40" width="80" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="svc-nova" value="Nova" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=9;" vertex="1" parent="phase5">
+          <mxGeometry x="460" y="40" width="80" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="svc-neutron" value="Neutron&#xa;OVN" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;" vertex="1" parent="phase5">
+          <mxGeometry x="550" y="40" width="80" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="svc-cinder" value="Cinder" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=9;" vertex="1" parent="phase5">
+          <mxGeometry x="640" y="40" width="80" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="svc-horizon" value="Horizon" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=9;" vertex="1" parent="phase5">
+          <mxGeometry x="730" y="40" width="80" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="svc-barbican" value="Barbican" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=9;" vertex="1" parent="phase5">
+          <mxGeometry x="820" y="40" width="80" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="svc-prometheus" value="Prometheus&#xa;Grafana" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d0e0f0;strokeColor=#5090c0;fontSize=9;" vertex="1" parent="phase5">
+          <mxGeometry x="910" y="40" width="80" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="svc-opensearch" value="OpenSearch" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d0e0f0;strokeColor=#5090c0;fontSize=9;" vertex="1" parent="phase5">
+          <mxGeometry x="1000" y="40" width="80" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Flèches séquentielles entre services -->
+        <mxCell id="e-svc1" style="html=1;fontSize=8;strokeColor=#999;" edge="1" source="svc-mariadb" target="svc-rabbitmq" parent="phase5"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e-svc2" style="html=1;fontSize=8;strokeColor=#999;" edge="1" source="svc-rabbitmq" target="svc-haproxy" parent="phase5"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e-svc3" style="html=1;fontSize=8;strokeColor=#999;" edge="1" source="svc-haproxy" target="svc-keystone" parent="phase5"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e-svc4" style="html=1;fontSize=8;strokeColor=#999;" edge="1" source="svc-keystone" target="svc-glance" parent="phase5"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e-svc5" style="html=1;fontSize=8;strokeColor=#999;" edge="1" source="svc-glance" target="svc-nova" parent="phase5"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e-svc6" style="html=1;fontSize=8;strokeColor=#999;" edge="1" source="svc-nova" target="svc-neutron" parent="phase5"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e-svc7" style="html=1;fontSize=8;strokeColor=#999;" edge="1" source="svc-neutron" target="svc-cinder" parent="phase5"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e-svc8" style="html=1;fontSize=8;strokeColor=#999;" edge="1" source="svc-cinder" target="svc-horizon" parent="phase5"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e-svc9" style="html=1;fontSize=8;strokeColor=#999;" edge="1" source="svc-horizon" target="svc-barbican" parent="phase5"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e-svc10" style="html=1;fontSize=8;strokeColor=#999;" edge="1" source="svc-barbican" target="svc-prometheus" parent="phase5"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e-svc11" style="html=1;fontSize=8;strokeColor=#999;" edge="1" source="svc-prometheus" target="svc-opensearch" parent="phase5"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- ===== PHASE 6 — Post-déploiement ===== -->
+        <mxCell id="phase6" value="Phase 6 — Post-déploiement" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8fde8;strokeColor=#82b366;fontSize=13;fontStyle=1;verticalAlign=top;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="30" y="910" width="850" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="step6a" value="Playbooks custom Kayobe&#xa;Vault PKI, Ceph, SIEM, Fail2ban" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;" vertex="1" parent="phase6">
+          <mxGeometry x="100" y="35" width="250" height="35" as="geometry" />
+        </mxCell>
+
+        <mxCell id="step6b" value="Tests de validation&#xa;Tempest, smoke tests" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=9;" vertex="1" parent="phase6">
+          <mxGeometry x="500" y="35" width="250" height="35" as="geometry" />
+        </mxCell>
+
+        <mxCell id="edge-6a-6b" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=8;" edge="1" source="step6a" target="step6b" parent="phase6"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- ===== FLÈCHES INTER-PHASES ===== -->
+        <mxCell id="e-p1-p2" value="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10;fontStyle=1;strokeWidth=2;strokeColor=#6c8ebf;" edge="1" source="phase1" target="phase2" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e-p2-p3" value="2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10;fontStyle=1;strokeWidth=2;strokeColor=#d6b656;" edge="1" source="phase2" target="phase3" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e-p3-p4" value="3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10;fontStyle=1;strokeWidth=2;strokeColor=#82b366;" edge="1" source="phase3" target="phase4" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e-p4-p5" value="4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10;fontStyle=1;strokeWidth=2;strokeColor=#9673a6;" edge="1" source="phase4" target="phase5" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e-p5-p6" value="5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10;fontStyle=1;strokeWidth=2;strokeColor=#b85450;" edge="1" source="phase5" target="phase6" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

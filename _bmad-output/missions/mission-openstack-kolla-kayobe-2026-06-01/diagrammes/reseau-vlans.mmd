@@ -1,0 +1,76 @@
+---
+title: "Architecture Réseau VLANs — Segmentation et Connectivité"
+---
+flowchart LR
+    subgraph ZONE0["Zone 0 — Out-of-Band"]
+        vlan10["VLAN 10 — IPMI/BMC\n10.0.10.0/24\nGestion matérielle"]
+    end
+
+    subgraph ZONE1["Zone 1 — Management (confiance élevée)"]
+        vlan100["VLAN 100 — Management\n10.0.100.0/24\nSSH, Ansible, Kayobe"]
+        vlan110["VLAN 110 — API Interne\n10.0.110.0/24\nVIP interne: 10.0.110.100"]
+        vlan141["VLAN 141 — Ceph Cluster\n10.0.141.0/24\nRéplication inter-OSD"]
+    end
+
+    subgraph ZONE2["Zone 2 — Données (confiance moyenne)"]
+        vlan130["VLAN 130 — Tunnel Overlay\n10.0.130.0/24\nGeneve/VXLAN OVN\nMTU 9000"]
+        vlan140["VLAN 140 — Ceph Public\n10.0.140.0/24\nTrafic client → OSD\nMTU 9000"]
+    end
+
+    subgraph ZONE3["Zone 3 — Exposition (confiance faible)"]
+        vlan120["VLAN 120 — API Externe\n172.16.120.0/24\nVIP externe: 172.16.120.100\nHorizon, endpoints publics"]
+        vlan200["VLAN 200-299 — Provider Networks\n172.16.200.0/22\nRéseaux tenant"]
+        vlan300["VLAN 300 — Floating IP\n172.16.100.0/24\nPool IP routables"]
+    end
+
+    subgraph NOEUDS["Types de nœuds"]
+        seed["Seed (1)"]
+        ctrl["Contrôleurs (3)"]
+        compute["Compute (10)"]
+        osdnode["Ceph OSD (5)"]
+        netnode["Réseau (2)"]
+    end
+
+    %% Connexions IPMI - tous les nœuds
+    seed -.->|IPMI| vlan10
+    ctrl -.->|IPMI| vlan10
+    compute -.->|IPMI| vlan10
+    osdnode -.->|IPMI| vlan10
+    netnode -.->|IPMI| vlan10
+
+    %% Management - tous les nœuds
+    seed -->|mgmt| vlan100
+    ctrl -->|mgmt| vlan100
+    compute -->|mgmt| vlan100
+    osdnode -->|mgmt| vlan100
+    netnode -->|mgmt| vlan100
+
+    %% API interne - contrôleurs + seed
+    ctrl -->|api int| vlan110
+    seed -->|api int| vlan110
+
+    %% API externe - contrôleurs + réseau
+    ctrl -->|api ext| vlan120
+    netnode -->|api ext| vlan120
+
+    %% Tunnel overlay - compute + réseau
+    compute -->|overlay| vlan130
+    netnode -->|overlay| vlan130
+
+    %% Ceph public - contrôleurs + compute + OSD
+    ctrl -->|ceph pub| vlan140
+    compute -->|ceph pub| vlan140
+    osdnode -->|ceph pub| vlan140
+
+    %% Ceph cluster - OSD uniquement
+    osdnode -->|ceph repl| vlan141
+
+    %% Provider - réseau
+    netnode -->|provider| vlan200
+    netnode -->|floating| vlan300
+
+    style ZONE0 fill:#1a1a2e,color:#e0e0e0
+    style ZONE1 fill:#16213e,color:#e0e0e0
+    style ZONE2 fill:#0f3460,color:#e0e0e0
+    style ZONE3 fill:#533483,color:#e0e0e0
+    style NOEUDS fill:#f8f9fa,color:#333

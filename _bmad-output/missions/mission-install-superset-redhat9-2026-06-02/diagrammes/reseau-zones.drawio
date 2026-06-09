@@ -1,0 +1,133 @@
+<mxfile host="Samourai ArchiKit" modified="2026-06-02T00:00:00.000Z" type="device">
+  <diagram id="reseau-zones" name="Architecture Réseau - 4 Zones">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1100">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Titre -->
+        <mxCell id="title" value="&lt;b&gt;Architecture Réseau&lt;/b&gt;&lt;br&gt;4 zones, VLANs, flux inter-zones avec ports" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="500" y="10" width="500" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Réseau externe / Utilisateurs -->
+        <mxCell id="ext-users" value="&lt;b&gt;Réseau Utilisateurs&lt;/b&gt;&lt;br&gt;Postes de travail analystes / admins" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="550" y="70" width="300" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Firewall -->
+        <mxCell id="fw-ext" value="&lt;b&gt;Firewall&lt;/b&gt;" style="shape=mxgraph.cisco.firewalls.firewall;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="660" y="160" width="80" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Zone DMZ -->
+        <mxCell id="zone-dmz" value="&lt;b&gt;ZONE DMZ INTERNE&lt;/b&gt;&lt;br&gt;VLAN 10 — 10.10.10.0/24" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#6c8ebf;dashed=1;dashPattern=5 5;fontSize=13;fontStyle=1;verticalAlign=top;align=center;spacingTop=5;arcSize=3;" vertex="1" parent="1">
+          <mxGeometry x="350" y="250" width="700" height="130" as="geometry" />
+        </mxCell>
+
+        <mxCell id="dmz-nginx1" value="Nginx #1&lt;br&gt;10.10.10.11" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="420" y="300" width="130" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="dmz-vip" value="&lt;b&gt;VIP&lt;/b&gt;&lt;br&gt;10.10.10.10" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="630" y="290" width="100" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="dmz-nginx2" value="Nginx #2&lt;br&gt;10.10.10.12" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="830" y="300" width="130" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Firewall inter-zones DMZ-APP -->
+        <mxCell id="fw-dmz-app" value="&lt;b&gt;FW&lt;/b&gt;" style="shape=mxgraph.cisco.firewalls.firewall;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="660" y="400" width="60" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Zone Applicative -->
+        <mxCell id="zone-app" value="&lt;b&gt;ZONE APPLICATIVE&lt;/b&gt;&lt;br&gt;VLAN 20 — 10.10.20.0/24" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#82b366;dashed=1;dashPattern=5 5;fontSize=13;fontStyle=1;verticalAlign=top;align=center;spacingTop=5;arcSize=3;" vertex="1" parent="1">
+          <mxGeometry x="200" y="460" width="1000" height="150" as="geometry" />
+        </mxCell>
+
+        <mxCell id="app-web1" value="Superset Web #1&lt;br&gt;10.10.20.11" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="230" y="510" width="140" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="app-web2" value="Superset Web #2&lt;br&gt;10.10.20.12" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="400" y="510" width="140" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="app-worker1" value="Celery Worker #1&lt;br&gt;10.10.20.21" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="570" y="510" width="140" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="app-worker2" value="Celery Worker #2&lt;br&gt;10.10.20.22" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="740" y="510" width="140" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="app-beat" value="Celery Beat&lt;br&gt;10.10.20.31" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="920" y="510" width="140" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Firewall inter-zones APP-DATA -->
+        <mxCell id="fw-app-data" value="&lt;b&gt;FW&lt;/b&gt;" style="shape=mxgraph.cisco.firewalls.firewall;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="660" y="630" width="60" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Zone Données -->
+        <mxCell id="zone-data" value="&lt;b&gt;ZONE DONNÉES&lt;/b&gt;&lt;br&gt;VLAN 30 — 10.10.30.0/24" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#d6b656;dashed=1;dashPattern=5 5;fontSize=13;fontStyle=1;verticalAlign=top;align=center;spacingTop=5;arcSize=3;" vertex="1" parent="1">
+          <mxGeometry x="100" y="690" width="1200" height="150" as="geometry" />
+        </mxCell>
+
+        <mxCell id="data-pg1" value="PostgreSQL #1&lt;br&gt;10.10.30.11" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d6b656;fontSize=10;size=10;" vertex="1" parent="1">
+          <mxGeometry x="150" y="740" width="120" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="data-pg2" value="PostgreSQL #2&lt;br&gt;10.10.30.12" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d6b656;fontSize=10;size=10;" vertex="1" parent="1">
+          <mxGeometry x="300" y="740" width="120" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="data-pg3" value="PostgreSQL #3&lt;br&gt;10.10.30.13" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d6b656;fontSize=10;size=10;" vertex="1" parent="1">
+          <mxGeometry x="450" y="740" width="120" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="data-redis1" value="Redis #1&lt;br&gt;10.10.30.21" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d6b656;fontSize=10;size=10;" vertex="1" parent="1">
+          <mxGeometry x="700" y="740" width="120" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="data-redis2" value="Redis #2&lt;br&gt;10.10.30.22" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d6b656;fontSize=10;size=10;" vertex="1" parent="1">
+          <mxGeometry x="850" y="740" width="120" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="data-redis3" value="Redis #3&lt;br&gt;10.10.30.23" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d6b656;fontSize=10;size=10;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="740" width="120" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Zone Management -->
+        <mxCell id="zone-mgmt" value="&lt;b&gt;ZONE MANAGEMENT&lt;/b&gt;&lt;br&gt;VLAN 40 — 10.10.40.0/24" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#9673a6;dashed=1;dashPattern=5 5;fontSize=13;fontStyle=1;verticalAlign=top;align=center;spacingTop=5;arcSize=3;" vertex="1" parent="1">
+          <mxGeometry x="100" y="880" width="500" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="mgmt-prom" value="Prometheus + Grafana&lt;br&gt;10.10.40.11" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="230" y="930" width="180" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Flux inter-zones -->
+        <mxCell id="flux-user-dmz" value="HTTPS :443" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10;strokeWidth=2;strokeColor=#6c8ebf;" edge="1" parent="1" source="ext-users" target="fw-ext">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flux-fw-dmz" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10;strokeWidth=2;strokeColor=#6c8ebf;" edge="1" parent="1" source="fw-ext" target="dmz-vip">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flux-dmz-app" value="HTTP :8088" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10;strokeWidth=2;strokeColor=#82b366;" edge="1" parent="1" source="dmz-vip" target="fw-dmz-app">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flux-fw-app" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#82b366;strokeWidth=2;" edge="1" parent="1" source="fw-dmz-app" target="app-worker1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flux-app-data" value="TCP :6432, :6379" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10;strokeWidth=2;strokeColor=#d6b656;" edge="1" parent="1" source="app-worker1" target="fw-app-data">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flux-fw-data" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#d6b656;strokeWidth=2;" edge="1" parent="1" source="fw-app-data" target="data-pg1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flux-mgmt-all" value="Prometheus scrape :9100, :9090&lt;br&gt;SSH :22 (Ansible)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=9;strokeColor=#9673a6;dashed=1;strokeWidth=1;" edge="1" parent="1" source="mgmt-prom" target="zone-app">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Légende -->
+        <mxCell id="legend" value="&lt;b&gt;Légende des flux&lt;/b&gt;&lt;br&gt;━━ HTTPS/TLS (port 443)&lt;br&gt;━━ HTTP interne (port 8088)&lt;br&gt;━━ PostgreSQL (6432) / Redis (6379)&lt;br&gt;┅┅ Supervision (9090/9100)" style="text;html=1;align=left;verticalAlign=top;fillColor=#f5f5f5;strokeColor=#666666;rounded=1;fontSize=10;spacingLeft=5;" vertex="1" parent="1">
+          <mxGeometry x="1320" y="80" width="250" height="100" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

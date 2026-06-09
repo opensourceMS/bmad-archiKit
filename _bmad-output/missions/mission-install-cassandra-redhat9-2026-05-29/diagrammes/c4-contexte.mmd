@@ -1,0 +1,27 @@
+C4Context
+    title Diagramme de Contexte C4 — Plateforme Cassandra IoT/SCADA
+
+    Person(operateur, "Opérateur OT", "Supervise le processus industriel via synoptiques et alarmes")
+    Person(admin, "Administrateur infra", "Gère le cluster Cassandra, monitoring, backups")
+
+    System(cassandra, "Cluster Cassandra 5.0", "6 noeuds RF=3, 3 racks<br>Stockage time-series IoT/SCADA<br>RHEL 9, air-gapped")
+
+    System_Ext(scada, "Système SCADA/DCS", "Automates, IHM, historisation<br>Flux capteurs temps-réel")
+    System_Ext(gateway, "Passerelle IoT", "Collecte et normalise les données<br>capteurs terrain (OPC-UA, Modbus)")
+    System_Ext(appli_lecture, "Applications de lecture", "Dashboards trending, rapports,<br>agrégats, analyse incidents")
+
+    System(monitoring, "Monitoring<br>Prometheus + Grafana", "Métriques cluster, alerting,<br>dashboards opérationnels")
+    System(backup, "Backup Medusa", "Sauvegarde coordonnée du cluster<br>+ copie vers NAS")
+    System(bastion, "Bastion Ansible", "Déploiement, configuration,<br>durcissement CIS, PKI")
+
+    Rel(scada, gateway, "Données capteurs", "OPC-UA / Modbus")
+    Rel(gateway, cassandra, "Ingestion time-series", "CQL / TLS port 9042")
+    Rel(cassandra, appli_lecture, "Lectures CQL", "TLS port 9042")
+    Rel(operateur, appli_lecture, "Consultation", "HTTPS")
+    Rel(admin, monitoring, "Supervision", "HTTPS")
+    Rel(admin, bastion, "Administration", "SSH")
+    Rel(monitoring, cassandra, "Scraping métriques", "HTTP port 9103")
+    Rel(backup, cassandra, "Snapshot + copie SSTables", "SSH / local")
+    Rel(bastion, cassandra, "Déploiement / config", "SSH / Ansible")
+
+    UpdateLayoutConfig($c4ShapeInRow="3", $c4BoundaryInRow="1")

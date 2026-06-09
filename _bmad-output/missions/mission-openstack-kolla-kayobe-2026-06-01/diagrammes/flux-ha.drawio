@@ -1,0 +1,163 @@
+<mxfile host="Samourai ArchiKit" modified="2026-06-01T00:00:00.000Z" type="device">
+  <diagram id="flux-ha" name="Architecture Haute Disponibilité (HA)">
+    <mxGraphModel dx="1800" dy="1200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ===== HAProxy + Keepalived — VIP ===== -->
+        <mxCell id="group-vip" value="HAProxy + Keepalived — VIP flottante" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=14;fontStyle=1;fontColor=#b85450;verticalAlign=top;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="50" y="30" width="600" height="200" as="geometry" />
+        </mxCell>
+
+        <mxCell id="vip-int" value="VIP Interne&#xa;10.0.110.100&#xa;APIs internes" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;fontStyle=1;" vertex="1" parent="group-vip">
+          <mxGeometry x="20" y="40" width="150" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="vip-ext" value="VIP Externe&#xa;172.16.120.100&#xa;Horizon, APIs publiques" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;fontStyle=1;" vertex="1" parent="group-vip">
+          <mxGeometry x="200" y="40" width="170" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ha1" value="HAProxy&#xa;ctrl-01&#xa;(MASTER)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e67e22;strokeColor=#d35400;fontSize=10;fontColor=#fff;fontStyle=1;" vertex="1" parent="group-vip">
+          <mxGeometry x="50" y="120" width="120" height="55" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ha2" value="HAProxy&#xa;ctrl-02&#xa;(BACKUP)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f39c12;strokeColor=#d35400;fontSize=10;fontColor=#fff;" vertex="1" parent="group-vip">
+          <mxGeometry x="220" y="120" width="120" height="55" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ha3" value="HAProxy&#xa;ctrl-03&#xa;(BACKUP)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f39c12;strokeColor=#d35400;fontSize=10;fontColor=#fff;" vertex="1" parent="group-vip">
+          <mxGeometry x="400" y="120" width="120" height="55" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e-vip-ha1" style="html=1;fontSize=8;" edge="1" source="vip-int" target="ha1" parent="group-vip"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e-vip-ha1b" style="html=1;fontSize=8;" edge="1" source="vip-ext" target="ha1" parent="group-vip"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e-ha1-ha2" value="VRRP" style="dashed=1;html=1;fontSize=8;fontColor=#999;" edge="1" source="ha1" target="ha2" parent="group-vip"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e-ha1-ha3" value="VRRP" style="dashed=1;html=1;fontSize=8;fontColor=#999;" edge="1" source="ha1" target="ha3" parent="group-vip"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- ===== MariaDB Galera ===== -->
+        <mxCell id="group-galera" value="MariaDB Galera Cluster" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#2980b9;fontSize=14;fontStyle=1;fontColor=#2980b9;verticalAlign=top;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="50" y="280" width="500" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="db1" value="MariaDB&#xa;ctrl-01&#xa;Primaire" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#dae8fc;strokeColor=#2980b9;fontSize=10;" vertex="1" parent="group-galera">
+          <mxGeometry x="30" y="35" width="100" height="65" as="geometry" />
+        </mxCell>
+
+        <mxCell id="db2" value="MariaDB&#xa;ctrl-02&#xa;Primaire" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#dae8fc;strokeColor=#2980b9;fontSize=10;" vertex="1" parent="group-galera">
+          <mxGeometry x="190" y="35" width="100" height="65" as="geometry" />
+        </mxCell>
+
+        <mxCell id="db3" value="MariaDB&#xa;ctrl-03&#xa;Primaire" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#dae8fc;strokeColor=#2980b9;fontSize=10;" vertex="1" parent="group-galera">
+          <mxGeometry x="350" y="35" width="100" height="65" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e-db1-db2" value="wsrep sync" style="html=1;startArrow=classic;endArrow=classic;fontSize=8;strokeColor=#2980b9;" edge="1" source="db1" target="db2" parent="group-galera"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e-db2-db3" value="wsrep sync" style="html=1;startArrow=classic;endArrow=classic;fontSize=8;strokeColor=#2980b9;" edge="1" source="db2" target="db3" parent="group-galera"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- ===== RabbitMQ ===== -->
+        <mxCell id="group-rabbit" value="RabbitMQ Cluster" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#27ae60;fontSize=14;fontStyle=1;fontColor=#27ae60;verticalAlign=top;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="600" y="280" width="500" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="mq1" value="RabbitMQ&#xa;ctrl-01" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#27ae60;fontSize=10;" vertex="1" parent="group-rabbit">
+          <mxGeometry x="30" y="40" width="100" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="mq2" value="RabbitMQ&#xa;ctrl-02" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#27ae60;fontSize=10;" vertex="1" parent="group-rabbit">
+          <mxGeometry x="190" y="40" width="100" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="mq3" value="RabbitMQ&#xa;ctrl-03" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#27ae60;fontSize=10;" vertex="1" parent="group-rabbit">
+          <mxGeometry x="350" y="40" width="100" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e-mq1-mq2" value="Quorum/Raft" style="html=1;startArrow=classic;endArrow=classic;fontSize=8;strokeColor=#27ae60;" edge="1" source="mq1" target="mq2" parent="group-rabbit"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e-mq2-mq3" value="Quorum/Raft" style="html=1;startArrow=classic;endArrow=classic;fontSize=8;strokeColor=#27ae60;" edge="1" source="mq2" target="mq3" parent="group-rabbit"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- ===== OVN HA ===== -->
+        <mxCell id="group-ovn" value="OVN HA — Gateway Chassis" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#8e44ad;fontSize=14;fontStyle=1;fontColor=#8e44ad;verticalAlign=top;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="50" y="450" width="500" height="150" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ovn-nb" value="OVN Northbound DB&#xa;3 instances (Raft)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#8e44ad;fontSize=10;" vertex="1" parent="group-ovn">
+          <mxGeometry x="30" y="35" width="170" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ovn-sb" value="OVN Southbound DB&#xa;3 instances (Raft)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#8e44ad;fontSize=10;" vertex="1" parent="group-ovn">
+          <mxGeometry x="280" y="35" width="170" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="gw1" value="Gateway Chassis&#xa;net-01 (actif)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#8e44ad;fontSize=10;fontStyle=1;" vertex="1" parent="group-ovn">
+          <mxGeometry x="80" y="95" width="140" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="gw2" value="Gateway Chassis&#xa;net-02 (standby)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#8e44ad;fontSize=10;" vertex="1" parent="group-ovn">
+          <mxGeometry x="280" y="95" width="140" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e-ovn-nb-sb" value="Raft" style="html=1;startArrow=classic;endArrow=classic;fontSize=8;strokeColor=#8e44ad;" edge="1" source="ovn-nb" target="ovn-sb" parent="group-ovn"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e-gw1-gw2" value="BFD failover" style="dashed=1;html=1;startArrow=classic;endArrow=classic;fontSize=8;fontColor=#8e44ad;strokeColor=#8e44ad;" edge="1" source="gw1" target="gw2" parent="group-ovn"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- ===== Ceph HA ===== -->
+        <mxCell id="group-ceph" value="Ceph HA" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#f39c12;fontSize=14;fontStyle=1;fontColor=#f39c12;verticalAlign=top;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="600" y="450" width="500" height="150" as="geometry" />
+        </mxCell>
+
+        <mxCell id="mon1" value="Ceph MON&#xa;ctrl-01" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#f39c12;fontSize=10;" vertex="1" parent="group-ceph">
+          <mxGeometry x="20" y="35" width="90" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="mon2" value="Ceph MON&#xa;ctrl-02" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#f39c12;fontSize=10;" vertex="1" parent="group-ceph">
+          <mxGeometry x="130" y="35" width="90" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="mon3" value="Ceph MON&#xa;ctrl-03" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#f39c12;fontSize=10;" vertex="1" parent="group-ceph">
+          <mxGeometry x="240" y="35" width="90" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="mgr1" value="MGR ctrl-01&#xa;(actif)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=9;fontStyle=1;" vertex="1" parent="group-ceph">
+          <mxGeometry x="360" y="35" width="90" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="mgr2" value="MGR ctrl-02&#xa;(standby)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=9;" vertex="1" parent="group-ceph">
+          <mxGeometry x="360" y="85" width="90" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="osd-pool" value="5 nœuds OSD&#xa;Réplication ×3&#xa;Auto-healing" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#fff2cc;strokeColor=#f39c12;fontSize=10;fontStyle=1;" vertex="1" parent="group-ceph">
+          <mxGeometry x="100" y="85" width="150" height="55" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e-mon1-mon2" value="Paxos" style="html=1;startArrow=classic;endArrow=classic;fontSize=8;strokeColor=#f39c12;" edge="1" source="mon1" target="mon2" parent="group-ceph"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e-mon2-mon3" value="Paxos" style="html=1;startArrow=classic;endArrow=classic;fontSize=8;strokeColor=#f39c12;" edge="1" source="mon2" target="mon3" parent="group-ceph"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e-mgr1-mgr2" value="actif/standby" style="dashed=1;html=1;fontSize=8;strokeColor=#d6b656;" edge="1" source="mgr1" target="mgr2" parent="group-ceph"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e-mon1-osd" style="html=1;fontSize=8;strokeColor=#f39c12;" edge="1" source="mon1" target="osd-pool" parent="group-ceph"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- ===== RÈGLES DE QUORUM ===== -->
+        <mxCell id="group-quorum" value="Règles de quorum" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666;fontSize=13;fontStyle=1;verticalAlign=top;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="50" y="650" width="1050" height="90" as="geometry" />
+        </mxCell>
+
+        <mxCell id="q1" value="MariaDB Galera&#xa;Quorum: 2/3&#xa;Tolérance: 1 panne" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#2980b9;fontSize=9;" vertex="1" parent="group-quorum">
+          <mxGeometry x="20" y="30" width="150" height="45" as="geometry" />
+        </mxCell>
+
+        <mxCell id="q2" value="RabbitMQ&#xa;Quorum: 2/3&#xa;Tolérance: 1 panne" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#27ae60;fontSize=9;" vertex="1" parent="group-quorum">
+          <mxGeometry x="200" y="30" width="150" height="45" as="geometry" />
+        </mxCell>
+
+        <mxCell id="q3" value="Ceph MON&#xa;Quorum: 2/3&#xa;Tolérance: 1 panne" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#f39c12;fontSize=9;" vertex="1" parent="group-quorum">
+          <mxGeometry x="380" y="30" width="150" height="45" as="geometry" />
+        </mxCell>
+
+        <mxCell id="q4" value="OVN NB/SB DB&#xa;Quorum: 2/3&#xa;Tolérance: 1 panne" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#8e44ad;fontSize=9;" vertex="1" parent="group-quorum">
+          <mxGeometry x="560" y="30" width="150" height="45" as="geometry" />
+        </mxCell>
+
+        <!-- HAProxy → Galera / RabbitMQ -->
+        <mxCell id="e-ha-galera" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=8;strokeWidth=2;" edge="1" source="ha1" target="group-galera" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e-ha-rabbit" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=8;strokeWidth=2;" edge="1" source="ha1" target="group-rabbit" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

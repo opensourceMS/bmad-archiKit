@@ -1,0 +1,32 @@
+C4Context
+    title Diagramme de Contexte C4 - Systeme Bancaire
+
+    Person(client, "Client Bancaire", "Utilise les services bancaires en ligne et mobile")
+    Person(operateur, "Operateur Back-Office", "Gere les operations bancaires internes")
+    Person(admin, "Administrateur IT", "Supervise la plateforme")
+
+    Enterprise_Boundary(banque, "Perimetre Bancaire") {
+        System(monolithe, "Monolithe Legacy", "Application Java EE monolithique existante - en cours de decommissionnement")
+        System(microservices, "Plateforme Microservices", "9 microservices Spring Boot sur Kubernetes EKS")
+        System(acl, "Anti-Corruption Layer", "Facade Strangler Fig - routage progressif du trafic")
+    }
+
+    System_Ext(swift, "Reseau SWIFT", "Messagerie interbancaire internationale")
+    System_Ext(corebanking, "Core Banking (Mainframe)", "Systeme central de tenue de comptes")
+    System_Ext(dsp2, "Passerelle DSP2/PSD2", "Open Banking - acces comptes et paiements tiers")
+    System_Ext(cb, "Reseaux Cartes Bancaires", "Visa / Mastercard - autorisation et compensation")
+    System_Ext(bdf, "Banque de France", "Reporting reglementaire et conformite")
+
+    Rel(client, acl, "Utilise", "HTTPS/REST")
+    Rel(operateur, acl, "Administre", "HTTPS/REST")
+    Rel(admin, microservices, "Supervise", "HTTPS/gRPC")
+
+    Rel(acl, monolithe, "Route trafic legacy", "HTTP interne")
+    Rel(acl, microservices, "Route trafic migre", "HTTP/Istio mesh")
+
+    Rel(microservices, swift, "Envoie/recoit virements", "MQ/SWIFT FIN")
+    Rel(microservices, corebanking, "Synchronise comptes", "MQ/API")
+    Rel(microservices, dsp2, "Expose APIs Open Banking", "REST/OAuth2")
+    Rel(microservices, cb, "Autorise paiements carte", "ISO 8583")
+    Rel(microservices, bdf, "Transmet rapports", "SFTP/API")
+    Rel(monolithe, corebanking, "Acces comptes legacy", "JDBC/MQ")

@@ -1,0 +1,55 @@
+flowchart LR
+    subgraph terrain["Terrain industriel"]
+        cap1["Capteur température<br>1 Hz"]
+        cap2["Capteur pression<br>1 Hz"]
+        cap3["Vibromètre<br>100 Hz"]
+        plc["Automate PLC<br>OPC-UA Server"]
+    end
+
+    subgraph collecte["Couche de collecte"]
+        gw["Passerelle IoT<br>OPC-UA Client<br>Normalisation"]
+        buf["Buffer local<br>Store & Forward"]
+    end
+
+    subgraph cassandra_cluster["Cluster Cassandra 5.0"]
+        direction TB
+        cql["Driver CQL<br>mTLS port 9042<br>LOCAL_QUORUM"]
+        ks_ts[("iot_timeseries<br>sensor_readings<br>TWCS, TTL 90j")]
+        ks_al[("iot_alarms<br>active_alarms<br>alarm_history")]
+        ks_md[("iot_metadata<br>sensors<br>LCS")]
+    end
+
+    subgraph lecture["Applications de lecture"]
+        dash["Dashboard temps-réel<br>Synoptique / Trending"]
+        rapport["Rapports<br>Agrégats pré-calculés"]
+        alarmes["Gestion des alarmes<br>Acquittement"]
+        export["Export données<br>CSV / API"]
+    end
+
+    subgraph aggregation["Pré-calcul"]
+        agg["Job agrégation<br>min/max/avg par heure"]
+    end
+
+    cap1 --> plc
+    cap2 --> plc
+    cap3 --> plc
+    plc -->|"OPC-UA / Modbus"| gw
+    gw --> buf
+    buf -->|"Batch CQL<br>INSERT ... USING TTL"| cql
+
+    cql --> ks_ts
+    cql --> ks_al
+    cql --> ks_md
+
+    ks_ts -->|"SELECT ... LIMIT 1"| dash
+    ks_ts -->|"Range scan par jour"| rapport
+    ks_al -->|"Alarmes actives"| alarmes
+    ks_ts --> agg
+    agg -->|"INSERT agrégats"| ks_ts
+    ks_ts -->|"Export plage"| export
+
+    style terrain fill:#4a6741,color:#fff
+    style collecte fill:#6b5b3a,color:#fff
+    style cassandra_cluster fill:#1a3a5c,color:#fff
+    style lecture fill:#3a1a5c,color:#fff
+    style aggregation fill:#5c3a1a,color:#fff

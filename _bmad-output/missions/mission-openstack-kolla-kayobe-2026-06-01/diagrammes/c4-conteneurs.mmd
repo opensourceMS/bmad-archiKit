@@ -1,0 +1,60 @@
+---
+title: "C4 Conteneurs — Services internes du Cloud Privé OpenStack"
+---
+C4Container
+    title Diagramme de Conteneurs — Cloud Privé OpenStack
+
+    Person(user, "Utilisateur", "Équipes applicatives / Admins")
+
+    System_Boundary(cloud, "Cloud Privé OpenStack (21 nœuds)") {
+
+        Container(horizon, "Horizon", "Django / Apache", "Interface web d'administration")
+        Container(haproxy, "HAProxy + Keepalived", "Load Balancer", "VIP interne + externe\nReverse proxy API")
+
+        Container(keystone, "Keystone", "API Identité", "Authentification, RBAC\nTokens Fernet, fédération OIDC")
+        Container(nova, "Nova", "API + Scheduler + Compute", "Gestion du cycle de vie des VMs\n10 hyperviseurs KVM")
+        Container(neutron, "Neutron / OVN", "API Réseau + SDN", "Réseaux overlay Geneve\nSecurity Groups, L3 distribué")
+        Container(cinder, "Cinder", "API Stockage Bloc", "Volumes persistants\nBackend Ceph RBD")
+        Container(glance, "Glance", "API Images", "Stockage des images OS\nBackend Ceph RBD")
+        Container(heat, "Heat", "API Orchestration", "Templates HOT\nProvisioning automatisé")
+        Container(barbican, "Barbican", "API Secrets", "Gestion des clés de chiffrement\nBackend HashiCorp Vault")
+
+        Container(ceph, "Ceph", "Stockage distribué", "5 nœuds OSD all-flash NVMe\nRéplication ×3, RBD, CephFS")
+        Container(mariadb, "MariaDB Galera", "Base de données", "Cluster 3 nœuds\nRéplication synchrone multi-master")
+        Container(rabbitmq, "RabbitMQ", "Message Queue", "Cluster 3 nœuds\nQuorum queues")
+        Container(memcached, "Memcached", "Cache", "Cache tokens Keystone\n3 instances")
+
+        Container(vault, "HashiCorp Vault", "Gestion secrets / PKI", "PKI automatisée, rotation certificats\nBackend Raft")
+        Container(prometheus, "Prometheus + Grafana", "Monitoring", "Métriques infrastructure et services\nAlerting via Alertmanager")
+        Container(opensearch, "OpenSearch", "Logs centralisés", "Agrégation logs, audit trail\nDashboards, ILM")
+    }
+
+    Rel(user, horizon, "Accède via navigateur", "HTTPS 443")
+    Rel(user, haproxy, "Appels API", "HTTPS 5000, 8774, 9696...")
+
+    Rel(haproxy, keystone, "Proxy", "HTTPS")
+    Rel(haproxy, nova, "Proxy", "HTTPS")
+    Rel(haproxy, neutron, "Proxy", "HTTPS")
+    Rel(haproxy, cinder, "Proxy", "HTTPS")
+    Rel(haproxy, glance, "Proxy", "HTTPS")
+    Rel(haproxy, heat, "Proxy", "HTTPS")
+    Rel(haproxy, barbican, "Proxy", "HTTPS")
+    Rel(haproxy, horizon, "Proxy", "HTTPS")
+
+    Rel(nova, keystone, "Authentification", "HTTPS")
+    Rel(nova, neutron, "Création ports réseau", "HTTPS")
+    Rel(nova, cinder, "Attachement volumes", "HTTPS")
+    Rel(nova, glance, "Téléchargement images", "HTTPS")
+    Rel(nova, ceph, "Disques éphémères + volumes", "librbd")
+
+    Rel(cinder, ceph, "Stockage bloc RBD", "librbd")
+    Rel(glance, ceph, "Stockage images RBD", "librbd")
+    Rel(barbican, vault, "Stockage clés", "HTTPS API")
+
+    Rel(keystone, mariadb, "Persistance", "TLS 3306")
+    Rel(nova, mariadb, "Persistance", "TLS 3306")
+    Rel(nova, rabbitmq, "Messaging", "AMQPS 5671")
+    Rel(neutron, rabbitmq, "Messaging", "AMQPS 5671")
+    Rel(cinder, rabbitmq, "Messaging", "AMQPS 5671")
+
+    Rel(keystone, memcached, "Cache tokens", "11211")

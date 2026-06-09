@@ -1,0 +1,134 @@
+<mxfile host="Samourai ArchiKit" modified="2026-06-02T00:00:00.000Z" type="device">
+  <diagram id="ha-architecture" name="Architecture Haute Disponibilité">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1100">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Titre -->
+        <mxCell id="title" value="&lt;b&gt;Architecture Haute Disponibilité&lt;/b&gt;&lt;br&gt;Keepalived, Patroni, Redis Sentinel" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="500" y="10" width="500" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- ===== COUCHE 1 : KEEPALIVED ===== -->
+        <mxCell id="group-keepalived" value="&lt;b&gt;Couche Reverse Proxy — Keepalived (VRRP)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#6c8ebf;dashed=1;dashPattern=5 5;fontSize=13;fontStyle=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=5;arcSize=3;" vertex="1" parent="1">
+          <mxGeometry x="200" y="70" width="1100" height="200" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ha-vip" value="&lt;b&gt;VIP&lt;/b&gt;&lt;br&gt;10.10.10.10&lt;br&gt;(adresse flottante)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="650" y="100" width="150" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ha-nginx1" value="&lt;b&gt;Nginx #1&lt;/b&gt;&lt;br&gt;Keepalived MASTER&lt;br&gt;priority=100" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="300" y="120" width="180" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ha-nginx2" value="&lt;b&gt;Nginx #2&lt;/b&gt;&lt;br&gt;Keepalived BACKUP&lt;br&gt;priority=90" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="970" y="120" width="180" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="edge-vip-nginx1" value="VRRP&lt;br&gt;actif" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=9;strokeColor=#008800;strokeWidth=3;" edge="1" parent="1" source="ha-vip" target="ha-nginx1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-vip-nginx2" value="VRRP&lt;br&gt;standby" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=9;strokeColor=#999999;dashed=1;" edge="1" parent="1" source="ha-vip" target="ha-nginx2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-heartbeat" value="Heartbeat VRRP&lt;br&gt;multicast 224.0.0.18" style="endArrow=block;startArrow=block;html=1;fontSize=9;strokeColor=#FF0000;dashed=1;endFill=1;startFill=1;" edge="1" parent="1" source="ha-nginx1" target="ha-nginx2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Failover note -->
+        <mxCell id="note-failover" value="&lt;b&gt;Failover automatique&lt;/b&gt;&lt;br&gt;Si Nginx #1 tombe :&lt;br&gt;1. Keepalived détecte l'absence&lt;br&gt;2. VIP bascule sur Nginx #2&lt;br&gt;3. Temps de bascule &amp;lt; 3s" style="shape=note;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;size=12;" vertex="1" parent="1">
+          <mxGeometry x="620" y="190" width="220" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- ===== COUCHE 2 : SUPERSET WEB ===== -->
+        <mxCell id="group-web" value="&lt;b&gt;Couche Applicative — Superset Web (sans état)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#82b366;dashed=1;dashPattern=5 5;fontSize=13;fontStyle=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=5;arcSize=3;" vertex="1" parent="1">
+          <mxGeometry x="200" y="300" width="1100" height="130" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ha-web1" value="&lt;b&gt;Superset Web #1&lt;/b&gt;&lt;br&gt;Gunicorn (actif)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="350" y="340" width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ha-web2" value="&lt;b&gt;Superset Web #2&lt;/b&gt;&lt;br&gt;Gunicorn (actif)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="920" y="340" width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="note-web" value="Active/Active&lt;br&gt;Load balanced par Nginx&lt;br&gt;Sessions dans Redis" style="text;html=1;align=center;verticalAlign=middle;fillColor=#d5e8d4;strokeColor=#82b366;rounded=1;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="610" y="340" width="170" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- ===== COUCHE 3 : PATRONI ===== -->
+        <mxCell id="group-patroni" value="&lt;b&gt;Couche Données — PostgreSQL Patroni (Raft/DCS)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#d6b656;dashed=1;dashPattern=5 5;fontSize=13;fontStyle=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=5;arcSize=3;" vertex="1" parent="1">
+          <mxGeometry x="80" y="470" width="700" height="280" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ha-pg1" value="&lt;b&gt;PostgreSQL #1&lt;/b&gt;&lt;br&gt;Patroni LEADER&lt;br&gt;PgBouncer :6432" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d6b656;fontSize=11;size=12;" vertex="1" parent="1">
+          <mxGeometry x="120" y="530" width="170" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="ha-pg2" value="&lt;b&gt;PostgreSQL #2&lt;/b&gt;&lt;br&gt;Patroni REPLICA&lt;br&gt;Streaming replication" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d6b656;fontSize=11;size=12;" vertex="1" parent="1">
+          <mxGeometry x="340" y="530" width="170" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="ha-pg3" value="&lt;b&gt;PostgreSQL #3&lt;/b&gt;&lt;br&gt;Patroni REPLICA&lt;br&gt;Streaming replication" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d6b656;fontSize=11;size=12;" vertex="1" parent="1">
+          <mxGeometry x="560" y="530" width="170" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="edge-pg-repl1" value="WAL streaming" style="endArrow=block;html=1;fontSize=9;strokeColor=#d6b656;endFill=1;" edge="1" parent="1" source="ha-pg1" target="ha-pg2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-pg-repl2" value="WAL streaming" style="endArrow=block;html=1;fontSize=9;strokeColor=#d6b656;endFill=1;" edge="1" parent="1" source="ha-pg1" target="ha-pg3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="note-patroni" value="&lt;b&gt;Patroni Failover&lt;/b&gt;&lt;br&gt;1. Leader health check échoue&lt;br&gt;2. Élection via DCS (etcd/consul)&lt;br&gt;3. Promotion réplica → leader&lt;br&gt;4. PgBouncer reconfigure automatiquement&lt;br&gt;5. RPO ≈ 0 (synchronous_commit)" style="shape=note;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;size=12;" vertex="1" parent="1">
+          <mxGeometry x="150" y="650" width="280" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- ===== COUCHE 4 : REDIS SENTINEL ===== -->
+        <mxCell id="group-sentinel" value="&lt;b&gt;Couche Cache/Broker — Redis Sentinel&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#9673a6;dashed=1;dashPattern=5 5;fontSize=13;fontStyle=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=5;arcSize=3;" vertex="1" parent="1">
+          <mxGeometry x="830" y="470" width="700" height="280" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ha-redis1" value="&lt;b&gt;Redis #1&lt;/b&gt;&lt;br&gt;MASTER&lt;br&gt;Sentinel :26379" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;size=12;" vertex="1" parent="1">
+          <mxGeometry x="870" y="530" width="160" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="ha-redis2" value="&lt;b&gt;Redis #2&lt;/b&gt;&lt;br&gt;REPLICA&lt;br&gt;Sentinel :26379" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;size=12;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="530" width="160" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="ha-redis3" value="&lt;b&gt;Redis #3&lt;/b&gt;&lt;br&gt;REPLICA&lt;br&gt;Sentinel :26379" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;size=12;" vertex="1" parent="1">
+          <mxGeometry x="1310" y="530" width="160" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="edge-redis-repl1" value="réplication" style="endArrow=block;html=1;fontSize=9;strokeColor=#9673a6;endFill=1;" edge="1" parent="1" source="ha-redis1" target="ha-redis2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-redis-repl2" value="réplication" style="endArrow=block;html=1;fontSize=9;strokeColor=#9673a6;endFill=1;" edge="1" parent="1" source="ha-redis1" target="ha-redis3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="note-sentinel" value="&lt;b&gt;Sentinel Failover&lt;/b&gt;&lt;br&gt;1. Quorum Sentinel (2/3) détecte panne&lt;br&gt;2. Élection du nouveau master&lt;br&gt;3. Promotion réplica → master&lt;br&gt;4. Clients notifiés via Sentinel" style="shape=note;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;size=12;" vertex="1" parent="1">
+          <mxGeometry x="920" y="650" width="260" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Flux inter-couches -->
+        <mxCell id="edge-nginx-web1" value="HTTP :8088" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=9;strokeColor=#82b366;" edge="1" parent="1" source="ha-nginx1" target="ha-web1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-nginx-web2" value="HTTP :8088" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=9;strokeColor=#82b366;" edge="1" parent="1" source="ha-nginx2" target="ha-web2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-web-pg" value="TCP :6432" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=9;strokeColor=#d6b656;" edge="1" parent="1" source="ha-web1" target="ha-pg1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-web-redis" value="TCP :6379" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=9;strokeColor=#9673a6;" edge="1" parent="1" source="ha-web2" target="ha-redis1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Légende HA -->
+        <mxCell id="legend-ha" value="&lt;b&gt;Récapitulatif HA&lt;/b&gt;&lt;br&gt;• Nginx : Keepalived VIP (actif/passif)&lt;br&gt;• Superset Web : actif/actif (stateless)&lt;br&gt;• PostgreSQL : Patroni 1 leader + 2 réplicas&lt;br&gt;• Redis : Sentinel 1 master + 2 réplicas&lt;br&gt;• Celery Workers : actif/actif&lt;br&gt;• Celery Beat : RedBeat (HA via Redis)" style="text;html=1;align=left;verticalAlign=top;fillColor=#f5f5f5;strokeColor=#666666;rounded=1;fontSize=10;spacingLeft=5;" vertex="1" parent="1">
+          <mxGeometry x="80" y="780" width="320" height="130" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

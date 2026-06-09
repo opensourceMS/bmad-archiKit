@@ -1,0 +1,119 @@
+<mxfile host="Samourai ArchiKit" modified="2026-06-01T00:00:00.000Z" type="device">
+  <diagram id="reseau-vlans" name="Architecture Réseau VLANs — Segmentation et Connectivité">
+    <mxGraphModel dx="1800" dy="1200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ===== ZONE 0 — Out-of-Band ===== -->
+        <mxCell id="zone0" value="Zone 0 — Out-of-Band" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1a1a2e;strokeColor=#333;fontSize=13;fontStyle=1;fontColor=#e0e0e0;verticalAlign=top;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="50" y="30" width="250" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="vlan10" value="VLAN 10 — IPMI/BMC&#xa;10.0.10.0/24&#xa;Gestion matérielle" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2d2d44;strokeColor=#555;fontSize=10;fontColor=#e0e0e0;" vertex="1" parent="zone0">
+          <mxGeometry x="20" y="35" width="210" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- ===== ZONE 1 — Management ===== -->
+        <mxCell id="zone1" value="Zone 1 — Management (confiance élevée)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#16213e;strokeColor=#333;fontSize=13;fontStyle=1;fontColor=#e0e0e0;verticalAlign=top;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="50" y="170" width="700" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="vlan100" value="VLAN 100 — Management&#xa;10.0.100.0/24&#xa;SSH, Ansible, Kayobe" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e3a5f;strokeColor=#4a90d9;fontSize=10;fontColor=#e0e0e0;" vertex="1" parent="zone1">
+          <mxGeometry x="20" y="40" width="200" height="55" as="geometry" />
+        </mxCell>
+
+        <mxCell id="vlan110" value="VLAN 110 — API Interne&#xa;10.0.110.0/24&#xa;VIP: 10.0.110.100" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e3a5f;strokeColor=#4a90d9;fontSize=10;fontColor=#e0e0e0;" vertex="1" parent="zone1">
+          <mxGeometry x="250" y="40" width="200" height="55" as="geometry" />
+        </mxCell>
+
+        <mxCell id="vlan141" value="VLAN 141 — Ceph Cluster&#xa;10.0.141.0/24&#xa;Réplication inter-OSD" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e3a5f;strokeColor=#d6b656;fontSize=10;fontColor=#e0e0e0;" vertex="1" parent="zone1">
+          <mxGeometry x="480" y="40" width="200" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- ===== ZONE 2 — Données ===== -->
+        <mxCell id="zone2" value="Zone 2 — Données (confiance moyenne)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0f3460;strokeColor=#333;fontSize=13;fontStyle=1;fontColor=#e0e0e0;verticalAlign=top;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="50" y="340" width="500" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="vlan130" value="VLAN 130 — Tunnel Overlay&#xa;10.0.130.0/24&#xa;Geneve/VXLAN OVN — MTU 9000" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1a4a7a;strokeColor=#6c8ebf;fontSize=10;fontColor=#e0e0e0;" vertex="1" parent="zone2">
+          <mxGeometry x="20" y="40" width="220" height="55" as="geometry" />
+        </mxCell>
+
+        <mxCell id="vlan140" value="VLAN 140 — Ceph Public&#xa;10.0.140.0/24&#xa;Client → OSD — MTU 9000" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1a4a7a;strokeColor=#d6b656;fontSize=10;fontColor=#e0e0e0;" vertex="1" parent="zone2">
+          <mxGeometry x="260" y="40" width="220" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- ===== ZONE 3 — Exposition ===== -->
+        <mxCell id="zone3" value="Zone 3 — Exposition (confiance faible)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#533483;strokeColor=#333;fontSize=13;fontStyle=1;fontColor=#e0e0e0;verticalAlign=top;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="50" y="510" width="700" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="vlan120" value="VLAN 120 — API Externe&#xa;172.16.120.0/24&#xa;VIP: 172.16.120.100&#xa;Horizon, endpoints publics" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#6a4c93;strokeColor=#9673a6;fontSize=10;fontColor=#e0e0e0;" vertex="1" parent="zone3">
+          <mxGeometry x="20" y="35" width="200" height="65" as="geometry" />
+        </mxCell>
+
+        <mxCell id="vlan200" value="VLAN 200-299&#xa;Provider Networks&#xa;172.16.200.0/22&#xa;Réseaux tenant" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#6a4c93;strokeColor=#9673a6;fontSize=10;fontColor=#e0e0e0;" vertex="1" parent="zone3">
+          <mxGeometry x="250" y="35" width="200" height="65" as="geometry" />
+        </mxCell>
+
+        <mxCell id="vlan300" value="VLAN 300 — Floating IP&#xa;172.16.100.0/24&#xa;Pool IP routables" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#6a4c93;strokeColor=#9673a6;fontSize=10;fontColor=#e0e0e0;" vertex="1" parent="zone3">
+          <mxGeometry x="480" y="35" width="200" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- ===== TYPES DE NŒUDS ===== -->
+        <mxCell id="group-nodes" value="Types de nœuds" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666;fontSize=13;fontStyle=1;verticalAlign=top;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="900" y="30" width="160" height="310" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ntype-seed" value="Seed (1)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" vertex="1" parent="group-nodes">
+          <mxGeometry x="20" y="35" width="120" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ntype-ctrl" value="Contrôleurs (3)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" vertex="1" parent="group-nodes">
+          <mxGeometry x="20" y="80" width="120" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ntype-compute" value="Compute (10)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" vertex="1" parent="group-nodes">
+          <mxGeometry x="20" y="125" width="120" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ntype-osd" value="Ceph OSD (5)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" vertex="1" parent="group-nodes">
+          <mxGeometry x="20" y="170" width="120" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ntype-net" value="Réseau (2)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;" vertex="1" parent="group-nodes">
+          <mxGeometry x="20" y="215" width="120" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- ===== CONNEXIONS NŒUDS → VLANS ===== -->
+        <!-- IPMI — tous -->
+        <mxCell id="e-seed-v10" style="edgeStyle=orthogonalEdgeStyle;rounded=1;dashed=1;html=1;fontSize=8;strokeColor=#555;" edge="1" source="ntype-seed" target="vlan10" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e-ctrl-v10" style="edgeStyle=orthogonalEdgeStyle;rounded=1;dashed=1;html=1;fontSize=8;strokeColor=#555;" edge="1" source="ntype-ctrl" target="vlan10" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- Management — tous -->
+        <mxCell id="e-seed-v100" value="mgmt" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=8;" edge="1" source="ntype-seed" target="vlan100" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e-ctrl-v100" value="mgmt" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=8;" edge="1" source="ntype-ctrl" target="vlan100" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e-compute-v100" value="mgmt" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=8;" edge="1" source="ntype-compute" target="vlan100" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- API interne — ctrl + seed -->
+        <mxCell id="e-ctrl-v110" value="api int" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=8;strokeColor=#4a90d9;" edge="1" source="ntype-ctrl" target="vlan110" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- Overlay — compute + net -->
+        <mxCell id="e-compute-v130" value="overlay" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=8;strokeColor=#6c8ebf;" edge="1" source="ntype-compute" target="vlan130" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e-net-v130" value="overlay" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=8;strokeColor=#6c8ebf;" edge="1" source="ntype-net" target="vlan130" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- Ceph public — ctrl + compute + osd -->
+        <mxCell id="e-osd-v140" value="ceph pub" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=8;strokeColor=#d6b656;" edge="1" source="ntype-osd" target="vlan140" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e-compute-v140" value="ceph pub" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=8;strokeColor=#d6b656;" edge="1" source="ntype-compute" target="vlan140" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- Ceph cluster — OSD only -->
+        <mxCell id="e-osd-v141" value="ceph repl" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=8;strokeColor=#d6b656;" edge="1" source="ntype-osd" target="vlan141" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- API externe — ctrl + net -->
+        <mxCell id="e-ctrl-v120" value="api ext" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=8;strokeColor=#9673a6;" edge="1" source="ntype-ctrl" target="vlan120" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e-net-v120" value="provider" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=8;strokeColor=#9673a6;" edge="1" source="ntype-net" target="vlan200" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

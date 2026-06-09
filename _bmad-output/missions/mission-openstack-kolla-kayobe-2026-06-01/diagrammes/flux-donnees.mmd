@@ -1,0 +1,80 @@
+---
+title: "Flux de Données — Circulation des données entre services"
+---
+flowchart TB
+    subgraph UTILISATEUR["Utilisateur / Tenant"]
+        user["Utilisateur\n(API / Horizon / Terraform)"]
+    end
+
+    subgraph API_LAYER["Couche API (via HAProxy VIP)"]
+        keystone["Keystone\nAuthentification\nToken Fernet"]
+        nova_api["Nova API\nScheduler"]
+        neutron_api["Neutron API\nOVN"]
+        cinder_api["Cinder API"]
+        glance_api["Glance API"]
+        heat_api["Heat API\nOrchestration"]
+    end
+
+    subgraph COMPUTE_LAYER["Couche Compute (10 nœuds)"]
+        nova_compute["nova-compute\nKVM / libvirt"]
+        ovn_ctrl["ovn-controller\n(par hyperviseur)"]
+    end
+
+    subgraph STORAGE_LAYER["Couche Stockage (Ceph)"]
+        ceph_rbd["Ceph RBD\n(pools: volumes, images,\nvms, backups)"]
+    end
+
+    subgraph SECURITY["Couche Sécurité"]
+        barbican["Barbican"]
+        vault["HashiCorp Vault\nClés AES-256\nCertificats TLS"]
+    end
+
+    subgraph MONITORING_LAYER["Couche Observabilité"]
+        prometheus["Prometheus\nMétriques"]
+        opensearch["OpenSearch\nLogs"]
+        grafana["Grafana\nTableaux de bord"]
+    end
+
+    %% Flux authentification
+    user -->|"1. Authentification\n(login/OIDC)"| keystone
+    keystone -->|"Token Fernet"| user
+
+    %% Flux création VM
+    user -->|"2. Créer VM"| nova_api
+    nova_api -->|"Vérifier token"| keystone
+    nova_api -->|"Créer port réseau"| neutron_api
+    nova_api -->|"Télécharger image"| glance_api
+    glance_api -->|"Lire image\n(pool images)"| ceph_rbd
+    nova_api -->|"Scheduler → placement\nsur hyperviseur"| nova_compute
+    nova_compute -->|"Disque éphémère\n(pool vms)"| ceph_rbd
+    nova_compute -->|"Configurer réseau\nOVN flows"| ovn_ctrl
+
+    %% Flux volumes
+    user -->|"3. Créer volume"| cinder_api
+    cinder_api -->|"Créer RBD volume\n(pool volumes)"| ceph_rbd
+    cinder_api -->|"Demander clé\nchiffrement LUKS"| barbican
+    barbican -->|"Stocker/récupérer\nclé AES-256"| vault
+    nova_compute -->|"4. Attacher volume\nlibrbd + dm-crypt"| ceph_rbd
+
+    %% Flux backup
+    cinder_api -->|"5. Backup volume\nsnapshot RBD"| ceph_rbd
+
+    %% Flux orchestration
+    user -->|"6. Déployer stack"| heat_api
+    heat_api -->|"Créer réseau"| neutron_api
+    heat_api -->|"Créer VM"| nova_api
+    heat_api -->|"Créer volume"| cinder_api
+
+    %% Flux monitoring
+    nova_compute -.->|"Métriques"| prometheus
+    ceph_rbd -.->|"Métriques Ceph"| prometheus
+    prometheus -.->|"Visualisation"| grafana
+    nova_compute -.->|"Logs"| opensearch
+    keystone -.->|"Audit CADF"| opensearch
+
+    style UTILISATEUR fill:#3498db,color:#fff
+    style API_LAYER fill:#ecf0f1,color:#333
+    style COMPUTE_LAYER fill:#2ecc71,color:#fff
+    style STORAGE_LAYER fill:#e67e22,color:#fff
+    style SECURITY fill:#e74c3c,color:#fff
+    style MONITORING_LAYER fill:#9b59b6,color:#fff

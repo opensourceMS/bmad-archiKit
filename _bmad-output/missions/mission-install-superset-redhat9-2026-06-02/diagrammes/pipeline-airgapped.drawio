@@ -1,0 +1,118 @@
+<mxfile host="Samourai ArchiKit" modified="2026-06-02T00:00:00.000Z" type="device">
+  <diagram id="pipeline-airgapped" name="Pipeline Déploiement Air-Gapped">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Titre -->
+        <mxCell id="title" value="&lt;b&gt;Pipeline de Déploiement Air-Gapped&lt;/b&gt;&lt;br&gt;DMZ Build → Sas sécurisé → Repo interne → Ansible Deploy" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="400" y="10" width="600" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- ===== ÉTAPE 1 : DMZ BUILD ===== -->
+        <mxCell id="group-dmz-build" value="&lt;b&gt;ÉTAPE 1 — Zone DMZ Build (accès Internet contrôlé)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#6c8ebf;dashed=1;dashPattern=5 5;fontSize=13;fontStyle=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=5;arcSize=3;" vertex="1" parent="1">
+          <mxGeometry x="40" y="80" width="380" height="360" as="geometry" />
+        </mxCell>
+
+        <mxCell id="internet" value="&lt;b&gt;Internet&lt;/b&gt;&lt;br&gt;(PyPI, RPM repos,&lt;br&gt;GitHub releases)" style="shape=cloud;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="80" y="120" width="160" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="build-server" value="&lt;b&gt;Serveur de Build&lt;/b&gt;&lt;br&gt;RHEL 9&lt;br&gt;&lt;br&gt;• pip download (wheels)&lt;br&gt;• repotrack (RPMs)&lt;br&gt;• npm pack (node modules)&lt;br&gt;• Vérification checksums&lt;br&gt;• Scan antivirus" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="70" y="240" width="220" height="160" as="geometry" />
+        </mxCell>
+
+        <mxCell id="edge-inet-build" value="Téléchargement&lt;br&gt;paquets" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=9;strokeColor=#6c8ebf;" edge="1" parent="1" source="internet" target="build-server">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ===== ÉTAPE 2 : SAS SÉCURISÉ ===== -->
+        <mxCell id="group-sas" value="&lt;b&gt;ÉTAPE 2 — Sas de Sécurité&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#b85450;dashed=1;dashPattern=5 5;fontSize=13;fontStyle=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=5;arcSize=3;" vertex="1" parent="1">
+          <mxGeometry x="480" y="80" width="280" height="360" as="geometry" />
+        </mxCell>
+
+        <mxCell id="sas-transfer" value="&lt;b&gt;Transfert physique&lt;/b&gt;&lt;br&gt;&lt;br&gt;• Média chiffré (LUKS)&lt;br&gt;• Double vérification&lt;br&gt;  checksums SHA256&lt;br&gt;• Journal de transfert&lt;br&gt;• Approbation sécurité" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="510" y="130" width="210" height="140" as="geometry" />
+        </mxCell>
+
+        <mxCell id="sas-scan" value="&lt;b&gt;Scan de sécurité&lt;/b&gt;&lt;br&gt;&lt;br&gt;• Antivirus (ClamAV)&lt;br&gt;• Analyse CVE&lt;br&gt;• Validation signatures" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="510" y="290" width="210" height="110" as="geometry" />
+        </mxCell>
+
+        <mxCell id="edge-build-sas" value="Média chiffré&lt;br&gt;(USB/disque)" style="endArrow=block;html=1;fontSize=10;endFill=1;strokeColor=#b85450;strokeWidth=2;" edge="1" parent="1" source="build-server" target="sas-transfer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-sas-scan" value="" style="endArrow=block;html=1;endFill=1;strokeColor=#b85450;" edge="1" parent="1" source="sas-transfer" target="sas-scan">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ===== ÉTAPE 3 : REPO INTERNE ===== -->
+        <mxCell id="group-repo" value="&lt;b&gt;ÉTAPE 3 — Dépôt Interne (réseau fermé)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#82b366;dashed=1;dashPattern=5 5;fontSize=13;fontStyle=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=5;arcSize=3;" vertex="1" parent="1">
+          <mxGeometry x="820" y="80" width="310" height="360" as="geometry" />
+        </mxCell>
+
+        <mxCell id="repo-rpm" value="&lt;b&gt;Dépôt RPM local&lt;/b&gt;&lt;br&gt;(createrepo)&lt;br&gt;&lt;br&gt;• RHEL 9 base packages&lt;br&gt;• nginx, redis, postgresql&lt;br&gt;• python3.11, gcc, etc." style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d6b656;fontSize=10;size=12;" vertex="1" parent="1">
+          <mxGeometry x="850" y="130" width="200" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="repo-pip" value="&lt;b&gt;Dépôt PyPI local&lt;/b&gt;&lt;br&gt;(devpi / pulp)&lt;br&gt;&lt;br&gt;• apache-superset wheel&lt;br&gt;• dépendances Python&lt;br&gt;• drivers DB" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d6b656;fontSize=10;size=12;" vertex="1" parent="1">
+          <mxGeometry x="850" y="280" width="200" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="edge-sas-repo" value="Import validé" style="endArrow=block;html=1;fontSize=10;endFill=1;strokeColor=#82b366;strokeWidth=2;" edge="1" parent="1" source="sas-scan" target="repo-rpm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ===== ÉTAPE 4 : ANSIBLE DEPLOY ===== -->
+        <mxCell id="group-deploy" value="&lt;b&gt;ÉTAPE 4 — Déploiement Ansible&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#9673a6;dashed=1;dashPattern=5 5;fontSize=13;fontStyle=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=5;arcSize=3;" vertex="1" parent="1">
+          <mxGeometry x="1190" y="80" width="370" height="360" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ansible-controller" value="&lt;b&gt;Ansible Controller&lt;/b&gt;&lt;br&gt;RHEL 9&lt;br&gt;&lt;br&gt;• Playbooks Ansible&lt;br&gt;• Inventaire 13 VMs&lt;br&gt;• Vault (secrets chiffrés)&lt;br&gt;• Rôles : nginx, superset,&lt;br&gt;  celery, postgres, redis" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="1220" y="130" width="220" height="160" as="geometry" />
+        </mxCell>
+
+        <mxCell id="deploy-targets" value="&lt;b&gt;13 VMs RHEL 9&lt;/b&gt;&lt;br&gt;&lt;br&gt;• dnf install (depuis repo local)&lt;br&gt;• pip install (depuis PyPI local)&lt;br&gt;• Configuration TLS/SELinux&lt;br&gt;• Démarrage services systemd&lt;br&gt;• Tests de fumée" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="1220" y="310" width="220" height="110" as="geometry" />
+        </mxCell>
+
+        <mxCell id="edge-repo-ansible" value="dnf / pip&lt;br&gt;(réseau interne)" style="endArrow=block;html=1;fontSize=10;endFill=1;strokeColor=#9673a6;" edge="1" parent="1" source="repo-rpm" target="ansible-controller">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="edge-ansible-targets" value="SSH :22&lt;br&gt;(clé + Vault)" style="endArrow=block;html=1;fontSize=10;endFill=1;strokeColor=#9673a6;strokeWidth=2;" edge="1" parent="1" source="ansible-controller" target="deploy-targets">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Flèche globale du flux -->
+        <mxCell id="flow-arrow" value="" style="shape=flexArrow;endArrow=classic;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;width=15;endSize=5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="100" y="480" as="sourcePoint" />
+            <mxPoint x="1450" y="480" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Étiquettes du flux -->
+        <mxCell id="label-step1" value="&lt;b&gt;1. Téléchargement&lt;/b&gt;" style="text;html=1;align=center;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="100" y="490" width="150" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="label-step2" value="&lt;b&gt;2. Transfert sécurisé&lt;/b&gt;" style="text;html=1;align=center;fontSize=11;fillColor=#f8cecc;strokeColor=#b85450;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="500" y="490" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="label-step3" value="&lt;b&gt;3. Publication repo&lt;/b&gt;" style="text;html=1;align=center;fontSize=11;fillColor=#ffe6cc;strokeColor=#d6b656;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="870" y="490" width="150" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="label-step4" value="&lt;b&gt;4. Déploiement&lt;/b&gt;" style="text;html=1;align=center;fontSize=11;fillColor=#e1d5e7;strokeColor=#9673a6;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="490" width="140" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Sécurité note -->
+        <mxCell id="note-security" value="&lt;b&gt;Contraintes sécurité&lt;/b&gt;&lt;br&gt;• Aucune connexion Internet depuis le réseau de production&lt;br&gt;• Transfert via média physique chiffré uniquement&lt;br&gt;• Double vérification intégrité (SHA256)&lt;br&gt;• Traçabilité complète (journal de transfert RGPD)&lt;br&gt;• SELinux enforcing sur toutes les VMs" style="shape=note;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;size=12;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="540" width="380" height="110" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

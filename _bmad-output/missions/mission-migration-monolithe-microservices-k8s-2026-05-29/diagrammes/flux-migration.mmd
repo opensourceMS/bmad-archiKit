@@ -1,0 +1,57 @@
+graph LR
+    subgraph phase0["Phase 0 - Preparation"]
+        p0_1["Mise en place EKS<br/>Istio + Kong + Kafka"]
+        p0_2["Deploiement ACL<br/>Anti-Corruption Layer"]
+        p0_3["Mise en place CDC<br/>Debezium sur DB Legacy"]
+        p0_1 --> p0_2 --> p0_3
+    end
+
+    subgraph phase1["Phase 1 - Fondations"]
+        p1_1["Migration Service Clients"]
+        p1_2["Migration Service Comptes"]
+        p1_3["Double ecriture<br/>Legacy + Nouveau"]
+        p1_1 --> p1_3
+        p1_2 --> p1_3
+    end
+
+    subgraph phase2["Phase 2 - Transactions"]
+        p2_1["Migration Service Paiements"]
+        p2_2["Migration Service Cartes<br/>Isolation CDE PCI-DSS"]
+        p2_3["Deploiement Temporal<br/>Sagas de paiement"]
+        p2_1 --> p2_3
+        p2_2 --> p2_3
+    end
+
+    subgraph phase3["Phase 3 - Support"]
+        p3_1["Migration Service Notifications"]
+        p3_2["Migration Service Fraude"]
+        p3_3["Migration Service Autorisation"]
+        p3_4["Migration Service Audit"]
+        p3_5["Migration Service Reporting"]
+    end
+
+    subgraph phase4["Phase 4 - Bascule"]
+        p4_1["Bascule trafic 100%<br/>vers microservices"]
+        p4_2["Arret double ecriture"]
+        p4_3["Decommissionnement<br/>monolithe"]
+        p4_1 --> p4_2 --> p4_3
+    end
+
+    phase0 --> phase1 --> phase2 --> phase3 --> phase4
+
+    subgraph acl_detail["Detail ACL - Strangler Fig"]
+        direction TB
+        requete["Requete entrante"]
+        routeur["Routeur ACL<br/>Kong + Feature Flags"]
+        legacy["Monolithe Legacy"]
+        nouveau["Microservice"]
+        requete --> routeur
+        routeur -->|"Fonctionnalite non migree"| legacy
+        routeur -->|"Fonctionnalite migree"| nouveau
+    end
+
+    style phase0 fill:#e3f2fd,stroke:#1565c0
+    style phase1 fill:#e8f5e9,stroke:#2e7d32
+    style phase2 fill:#fff3e0,stroke:#e65100
+    style phase3 fill:#f3e5f5,stroke:#6a1b9a
+    style phase4 fill:#ffebee,stroke:#b71c1c
