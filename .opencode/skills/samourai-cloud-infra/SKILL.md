@@ -9,6 +9,8 @@ description: 'Propose des options d''architecture cloud et infrastructure : patt
 
 Proposer des options d'architecture cloud et infrastructure : patterns de déploiement, options de scaling, choix d'infrastructure. Minimum 2 options par choix.
 
+Charger `samourai-architecture-governance`. Les recommandations doivent quantifier ou déclarer inconnus les coûts, la capacité, la charge d'exploitation, les SLO et les objectifs de reprise.
+
 ## Phase 1 : Analyse du contexte infrastructure
 
 1. Lire `{mission_dir}/mission.md` et les analyses disponibles dans `{mission_dir}/analyses/`
@@ -62,6 +64,10 @@ Pour **chaque choix d'infrastructure**, proposer un minimum de **2 options** cou
 **Trade-offs :**
 - {compromis coût vs. résilience vs. complexité}
 ```
+
+### Évaluation qualité obligatoire
+
+Évaluer chaque option sur sécurité, exploitation, performance, coût, scalabilité, résilience et maintenabilité. Inclure build/migration/run, limites de service, unités de scaling, modes de panne, RTO/RPO et réversibilité fournisseur.
 
 ### Exigence de profondeur
 
@@ -125,6 +131,8 @@ Avant de retourner le protocole, vérifier :
 | Les références croisées vers les autres livrables sont correctes | ☐ |
 | La terminologie est cohérente avec les documents précédents | ☐ |
 | Les contraintes du client (métier, réglementaire, technique) sont adressées | ☐ |
+| Les sept axes qualité sont évalués et justifiés | ☐ |
+| Coûts, SLO, capacité, RTO/RPO et réversibilité sont quantifiés ou marqués `INCONNU` | ☐ |
 | Les alertes identifient des points nécessitant une décision de l'architecte | ☐ |
 | Le livrable est en `francais` | ☐ |
 
@@ -138,6 +146,11 @@ deliverable: "{mission_dir}/analyses/options-cloud-infra.md"
 summary: "{résumé en 2-3 phrases des options proposées}"
 alerts:
   - "{risques de lock-in, contraintes budgétaires, questions ouvertes}"
+validation:
+  gates_checked: [G1, G3]
+  verdict: conforme | non-conforme
+  blockers: []
+missing_information: []
 ```
 
 - `partiel` si l'environnement cible est mal défini

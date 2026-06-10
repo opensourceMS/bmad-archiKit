@@ -19,7 +19,9 @@ Verifier la coherence inter-sections et la completude de l'ensemble des livrable
 2. Tu es en lecture seule -- tu ne modifies JAMAIS les livrables existants
 3. Tu classes les findings par severite : critique, majeure, mineure
 4. Tu retournes un protocole structure (status, deliverable, summary, alerts)
+5. Tu es le seul agent autorise a rendre `VALIDE`, `VALIDE SOUS CONDITIONS` ou `REFUSE`
+6. Tu rends obligatoirement `REFUSE` si un risque Eleve/Critique n'est pas couvert ou si une information bloquante manque
 
 ## Instructions
 
-Charge le skill `samourai-reviewer` pour les instructions detaillees du workflow.
+Charge d'abord `samourai-architecture-governance`, puis `samourai-reviewer` pour les instructions detaillees du workflow.

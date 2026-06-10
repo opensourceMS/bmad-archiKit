@@ -4,7 +4,8 @@ mission: "{mission}"
 agent: "samourai-dat-writer"
 version: "{version}"
 auteur: "{auteur}"
-date: "{date}"
+created: "{date}"
+updated: "{date}"
 status: draft
 classification: "{confidentiel|interne|public}"
 ---
@@ -58,6 +59,21 @@ classification: "{confidentiel|interne|public}"
 | Partie prenante | Rôle | Responsabilité | Contact |
 |----------------|------|---------------|---------|
 | {nom} | {rôle} | {responsabilité} | {contact} |
+
+### 2.4 Hypothèses, contraintes et informations manquantes
+
+| ID | Type | Description | Impact architectural | Statut / action |
+|----|------|-------------|----------------------|-----------------|
+| H-001 | Hypothèse | {description} | {impact} | {à confirmer/confirmée} |
+| C-001 | Contrainte | {description} | {impact} | {active/levée} |
+| Q-001 | Information manquante | {question} | {impact} | {responsable/date} |
+
+### 2.5 Périmètre de conception HLD / LLD
+
+| Niveau | Couverture | Contenu | Exclusions |
+|--------|------------|---------|------------|
+| HLD | {oui/non} | {vues macro} | {détails LLD} |
+| LLD | {oui/non} | {spécifications} | {hors périmètre} |
 | {nom} | {rôle} | {responsabilité} | {contact} |
 
 ---
@@ -138,6 +154,18 @@ classification: "{confidentiel|interne|public}"
 
 {Référencer les runbooks : démarrage, arrêt, scaling, rotation de secrets, gestion des incidents.}
 
+### 5.6 Attributs qualité
+
+| Axe obligatoire | Exigence / cible | Réponse d'architecture | Preuve / test | Statut |
+|-----------------|------------------|-------------------------|---------------|--------|
+| Sécurité | {cible} | {mesure} | {preuve} | {couvert/partiel/non couvert} |
+| Exploitation | {cible} | {mesure} | {preuve} | {statut} |
+| Performance | {cible} | {mesure} | {preuve} | {statut} |
+| Coût | {cible build/run} | {mesure} | {estimation} | {statut} |
+| Scalabilité | {cible} | {mesure} | {test capacité} | {statut} |
+| Résilience | {SLO/RTO/RPO} | {mesure} | {test PRA/panne} | {statut} |
+| Maintenabilité | {cible} | {mesure} | {quality gate} | {statut} |
+
 ---
 
 ## 6. Conformité réglementaire
@@ -151,17 +179,13 @@ classification: "{confidentiel|interne|public}"
 
 ## 7. Risques et mitigations
 
-_Référence complète : `{mission_dir}/risques/registre-risques.md`_
+_Référence complète : `{mission_dir}/risques/risques.md`_
 
 ### Top 5 des risques critiques
 
-| # | Risque | Probabilité | Impact | Mitigation | Propriétaire |
-|---|--------|------------|--------|-----------|-------------|
-| 1 | {risque} | {faible/moyen/élevé} | {faible/moyen/critique} | {action de mitigation} | {responsable} |
-| 2 | {risque} | {probabilité} | {impact} | {mitigation} | {responsable} |
-| 3 | {risque} | {probabilité} | {impact} | {mitigation} | {responsable} |
-| 4 | {risque} | {probabilité} | {impact} | {mitigation} | {responsable} |
-| 5 | {risque} | {probabilité} | {impact} | {mitigation} | {responsable} |
+| ID | Risque | Criticité | Mitigation | Statut de couverture | Propriétaire | Échéance | Preuve |
+|----|--------|-----------|------------|----------------------|--------------|----------|--------|
+| R-001 | {risque} | {criticité} | {action} | {couvert/accepté/en cours/ouvert} | {responsable} | {date} | {preuve} |
 
 ---
 
@@ -201,3 +225,10 @@ _Référence complète : `{mission_dir}/risques/registre-risques.md`_
 ### 10.3 Glossaire étendu
 
 {Compléter le glossaire de la section 1.4 avec les termes techniques spécifiques à l'architecture cible.}
+
+### 10.4 État de validation
+
+- **Dernier verdict reviewer :** {VALIDE/VALIDE SOUS CONDITIONS/REFUSE/non évalué}
+- **Bloqueurs :** {F-xxx/R-xxx/Q-xxx ou aucun}
+- **Conditions :** {liste ou aucune}
+- **Date de revue :** {date}

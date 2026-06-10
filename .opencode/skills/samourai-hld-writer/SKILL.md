@@ -9,6 +9,8 @@ description: 'Produit un document High-Level Design presentant la vue macro de l
 
 Produire un document High-Level Design présentant la vue macro de l'architecture : composants majeurs, flux principaux et stack technologique, sans détail d'implémentation.
 
+Charger `samourai-architecture-governance`. Le HLD doit rendre visibles G0-G3, les sept axes qualité et les informations manquantes. Il ne peut pas déclarer l'architecture validée.
+
 ## Execution
 
 ### Cohérence inter-agents
@@ -25,11 +27,12 @@ Lire dans le répertoire mission :
 - `{mission_dir}/mission.md`
 - Résultats des agents d'architecture
 - `{mission_dir}/adr/*.md` — pour les choix technologiques
+- `{mission_dir}/risques/risques.md` — pour la couverture des risques
 - `{mission_dir}/diagrammes/*.mmd`
 
 ### Étape 3 : Rédaction du HLD
 
-Charger le template depuis `.agents/skills/samourai-hld-writer/assets/hld-template.md`.
+Charger le template depuis `.opencode/skills/samourai-hld-writer/assets/hld-template.md`.
 
 Remplir le template avec une vue macro uniquement :
 
@@ -39,6 +42,8 @@ Remplir le template avec une vue macro uniquement :
 4. **Flux principaux** — Scénarios clés avec diagrammes de séquence par référence.
 5. **Stack technologique** — Technologies retenues avec référence aux ADR correspondants.
 6. **Vue de déploiement** — Topologie macro, zones, disponibilité.
+7. **Attributs qualité** — Stratégies et cibles pour sécurité, exploitation, performance, coût, scalabilité, résilience et maintenabilité.
+8. **Limites** — Détails explicitement réservés au LLD et informations `Q-xxx` restant à confirmer.
 
 ### Exigence de profondeur
 
@@ -55,7 +60,7 @@ Utiliser le **Write tool** pour créer le fichier.
 
 ### Mode mise à jour
 
-En mode mise à jour (Phase 5) : lire la version existante, modifier uniquement les sections impactées, mettre à jour le frontmatter (`updated: {date}`, `status: mis-à-jour`), ajouter `_Modifié le {date} — Raison : {raison}_` en début de section modifiée, vérifier la cohérence globale.
+En mode mise à jour (Phase 5) : lire la version existante, modifier uniquement les sections impactées, mettre à jour le frontmatter (`updated: {date}`, `status: draft`), ajouter `_Modifié le {date} — Raison : {raison}_` en début de section modifiée, vérifier la cohérence globale et relancer la revue.
 
 ### Checklist de validation avant retour
 
@@ -67,6 +72,9 @@ En mode mise à jour (Phase 5) : lire la version existante, modifier uniquement 
 | La numérotation des sections est continue | ☐ |
 | Le frontmatter est complet et correct | ☐ |
 | Le document est exploitable en l'état (pas de placeholder {variable} résiduel) | ☐ |
+| Les sept axes qualité ont une cible, une stratégie et une preuve attendue | ☐ |
+| La frontière HLD/LLD et les informations manquantes sont explicites | ☐ |
+| Aucun risque majeur non couvert n'est masqué | ☐ |
 | Le contenu est en `francais` | ☐ |
 
 ### Étape 5 : Retour
@@ -77,6 +85,11 @@ deliverable: "{mission_dir}/hld/hld.md"
 summary: "HLD produit — vue macro en {n} sections."
 alerts:
   - "{alertes éventuelles}"
+validation:
+  gates_checked: [G0, G2, G3]
+  verdict: conforme | non-conforme
+  blockers: []
+missing_information: []
 ```
 
 ## Règles

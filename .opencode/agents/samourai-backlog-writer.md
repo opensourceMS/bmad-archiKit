@@ -21,4 +21,4 @@ Produire un backlog technique derive de l'architecture : taches ordonnees par de
 
 ## Instructions
 
-Charge le skill `samourai-backlog-writer` pour les instructions detaillees du workflow.
+Charge d'abord `samourai-architecture-governance`, puis `samourai-backlog-writer`. Ne transforme pas en implementation une ADR non proposee ou un risque majeur non couvert.

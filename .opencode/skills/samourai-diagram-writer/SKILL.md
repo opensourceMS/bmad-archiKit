@@ -5,6 +5,8 @@ description: 'Genere des diagrammes d''architecture en Mermaid, Draw.io XML ou D
 
 # Samourai ArchiKit — Générateur de diagrammes
 
+Charger `samourai-architecture-governance`. Un diagramme est une vue traçable de l'architecture, pas une source de décision : ne jamais inventer un composant, un flux, une zone de confiance ou une technologie absente des analyses, HLD, LLD ou ADR.
+
 ## Overview
 
 Générer des diagrammes d'architecture en trois modes : Mermaid (`.mmd`), Draw.io XML (`.drawio`), et Draw.io MCP (interactif). Les diagrammes sont référencés dans les livrables DAT/HLD/LLD et peuvent être exportés en PNG/SVG.
@@ -18,7 +20,7 @@ Ne charger ces fichiers que quand ils sont nécessaires — ils ne doivent pas �
 | `references/diagram-types.md` | L'architecte demande un type spécifique (ERD, UML class, séquence, C4, réseau, ML/DL, flowchart, Gantt) |
 | `references/shapes.md` + `scripts/shapesearch.py` | Le diagramme nécessite un **shape spécifique** — icône cloud (AWS/Azure/GCP), symbole Cisco/K8s, élément UML/BPMN/ER — ou tout `style=` non trivial |
 | `references/drawio-patterns.md` | Génération Draw.io (XML ou MCP) — structure XML, containers, edges, stencils vendeur |
-| `.agents/skills/samourai-diagram-writer/references/mermaid-patterns.md` | Génération Mermaid — patterns de référence par type |
+| `.opencode/skills/samourai-diagram-writer/references/mermaid-patterns.md` | Génération Mermaid — patterns de référence par type |
 | `references/autolayout.md` | Diagramme volumineux (>15 nœuds) ou layout-heavy |
 | `references/troubleshooting.md` | Un rendu est incorrect, un export échoue, ou un layout est cassé |
 | `scripts/aiicons.py` | Le diagramme implique une **marque AI/LLM** (OpenAI, Claude, Gemini, etc.) |
@@ -62,14 +64,14 @@ Avant de générer un diagramme Draw.io, identifier les shapes nécessaires :
 1. **Shapes standard** (rectangles, cylindres, clouds) → utiliser les styles du cheatsheet dans `references/shapes.md`.
 2. **Shapes vendeur** (AWS, Azure, GCP, Cisco, Kubernetes) → **ne jamais deviner** un `shape=mxgraph.*`. Utiliser :
    - **Mode MCP** : `drawio_get-shape-by-name` ou `drawio_get-shapes-in-category`
-   - **Mode XML** : `python3 .agents/skills/samourai-diagram-writer/scripts/shapesearch.py "aws lambda" --limit 5`
-3. **Logos AI/LLM** → `python3 .agents/skills/samourai-diagram-writer/scripts/aiicons.py "claude" --json`
+   - **Mode XML** : `python3 .opencode/skills/samourai-diagram-writer/scripts/shapesearch.py "aws lambda" --limit 5`
+3. **Logos AI/LLM** → `python3 .opencode/skills/samourai-diagram-writer/scripts/aiicons.py "claude" --json`
 
 ### Étape 4 : Génération Mermaid (mode `mermaid` ou `dual`)
 
 Pour chaque diagramme en mode Mermaid :
 
-1. Charger `.agents/skills/samourai-diagram-writer/references/mermaid-patterns.md` pour le pattern correspondant.
+1. Charger `.opencode/skills/samourai-diagram-writer/references/mermaid-patterns.md` pour le pattern correspondant.
 2. Choisir le type Mermaid approprié.
 3. Produire le code Mermaid.
 4. **Valider la syntaxe** : parenthèses fermées, mots-clés corrects, pas de caractères invalides.
@@ -220,8 +222,8 @@ Charger `references/autolayout.md` et :
   ]
 }
 ```
-2. `python3 .agents/skills/samourai-diagram-writer/scripts/autolayout.py graph.json -o diagramme.drawio`
-3. Valider : `python3 .agents/skills/samourai-diagram-writer/scripts/validate.py diagramme.drawio`
+2. `python3 .opencode/skills/samourai-diagram-writer/scripts/autolayout.py graph.json -o diagramme.drawio`
+3. Valider : `python3 .opencode/skills/samourai-diagram-writer/scripts/validate.py diagramme.drawio`
 
 ### Étape 7 : Validation
 
@@ -229,7 +231,7 @@ Valider automatiquement après chaque génération Draw.io (XML ou MCP) :
 
 **Mode XML** :
 ```bash
-python3 .agents/skills/samourai-diagram-writer/scripts/validate.py {fichier}.drawio
+python3 .opencode/skills/samourai-diagram-writer/scripts/validate.py {fichier}.drawio
 ```
 Détecte : edges orphelins, IDs dupliqués, parents cassés, chevauchements, coordonnées négatives.
 
@@ -272,7 +274,7 @@ drawio -x -f png --width 2000 -o {nom}.png {nom}.drawio
 
 # Final haute qualité avec XML embarqué
 drawio -x -f png -e -s 2 -o {nom}.drawio.png {nom}.drawio
-python3 .agents/skills/samourai-diagram-writer/scripts/repair_png.py {nom}.drawio.png
+python3 .opencode/skills/samourai-diagram-writer/scripts/repair_png.py {nom}.drawio.png
 ```
 
 ### Étape 9 : Écriture et retour
@@ -352,7 +354,7 @@ alerts:
 
 ### Règles Mermaid
 - **Mermaid valide obligatoire** : chaque diagramme doit être parseable sans erreur.
-- Utiliser les patterns de `.agents/skills/samourai-diagram-writer/references/mermaid-patterns.md` comme base.
+- Utiliser les patterns de `.opencode/skills/samourai-diagram-writer/references/mermaid-patterns.md` comme base.
 - Extension : `.mmd`
 
 ### Règles Draw.io

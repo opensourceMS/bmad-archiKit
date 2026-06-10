@@ -9,11 +9,15 @@ description: 'Propose des options d''architecture pour chaque choix structurant 
 
 Proposer des options d'architecture pour chaque choix structurant identifié, avec analyse comparative (avantages, inconvénients, trade-offs) et matrice de décision pondérée. Minimum 2 options par choix.
 
+Charger `samourai-architecture-governance`. Ce skill est responsable de G1. La recommandation produite est préliminaire et ne constitue jamais un verdict final.
+
 ## Phase 1 : Compréhension du contexte
 
 1. Lire `{mission_dir}/mission.md` et les analyses disponibles dans `{mission_dir}/analyses/`
 2. Identifier les choix structurants à traiter (patterns d'architecture, frameworks, styles applicatifs, découpage en composants, etc.)
 3. Extraire les contraintes et critères de décision depuis le contexte métier et technique
+4. Vérifier G0 dans `mission.md` et `analyses/contexte-metier.md`; référencer chaque inconnue par `Q-xxx`
+5. Identifier explicitement le niveau HLD/LLD traité
 
 ### Recherche technique obligatoire
 
@@ -22,6 +26,8 @@ Utiliser **WebFetch** pour vérifier documentation officielle, best practices, r
 ## Phase 2 : Élaboration des options
 
 Pour **chaque choix structurant**, proposer un minimum de **2 options** :
+
+Inclure le maintien de l'existant ou le statu quo lorsqu'il constitue une alternative réaliste. Écarter une option uniquement avec une justification traçable.
 
 ### Structure par option
 
@@ -74,9 +80,11 @@ Pour chaque choix structurant, générer une **matrice de décision pondérée**
 
 Les critères sont adaptés au contexte : performance, coût, sécurité, maintenabilité, scalabilité, time-to-market, compétences équipe, etc.
 
+Les sept critères suivants sont obligatoires et ne peuvent pas être supprimés : sécurité, exploitation, performance, coût, scalabilité, résilience et maintenabilité. Chaque score doit avoir une justification, une source, une mesure ou une hypothèse `H-xxx`. Ajouter les critères contextuels en complément.
+
 ## Phase 4 : Production du livrable
 
-Écrire le fichier `{mission_dir}/analyses/options-solution.md` :
+Charger le template `.opencode/skills/samourai-solution-architect/assets/architecture-analysis-template.md` et écrire `{mission_dir}/analyses/options-solution.md`.
 
 ```markdown
 ---
@@ -115,7 +123,7 @@ status: draft
 
 ## Synthèse et alertes
 
-{Points d'attention, dépendances entre choix, risques transversaux}
+{Points d'attention, dépendances entre choix, risques transversaux, informations manquantes et conditions avant ADR}
 ```
 
 ## Phase 5 : Retour à l'orchestrateur
@@ -131,6 +139,10 @@ Avant de retourner le protocole, vérifier :
 | Les références croisées vers les autres livrables sont correctes | ☐ |
 | La terminologie est cohérente avec les documents précédents | ☐ |
 | Les contraintes du client (métier, réglementaire, technique) sont adressées | ☐ |
+| Au moins deux options réalistes sont comparées pour chaque choix | ☐ |
+| Les sept axes obligatoires sont scorés et justifiés | ☐ |
+| Les hypothèses et informations manquantes sont référencées par ID | ☐ |
+| La frontière HLD/LLD est explicite | ☐ |
 | Les alertes identifient des points nécessitant une décision de l'architecte | ☐ |
 | Le livrable est en `francais` | ☐ |
 
@@ -144,6 +156,15 @@ deliverable: "{mission_dir}/analyses/options-solution.md"
 summary: "{résumé en 2-3 phrases des options proposées}"
 alerts:
   - "{dépendances entre choix, risques identifiés, questions ouvertes}"
+validation:
+  gates_checked: [G1]
+  verdict: conforme | non-conforme
+  blockers:
+    - "{choix sans deux options, axe non évalué ou Q-xxx bloquante}"
+missing_information:
+  - id: Q-xxx
+    question: "{information requise}"
+    blocking: true | false
 ```
 
 - `partiel` si certains choix manquent de contexte pour proposer des options solides

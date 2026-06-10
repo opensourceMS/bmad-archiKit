@@ -9,6 +9,10 @@ description: 'Pilote le workflow multi-agents d''architecture SI : cadrage, acti
 
 Piloter le workflow multi-agents d'architecture SI : cadrage de la mission, activation sélective des agents, distribution du travail, collecte des résultats, et livraison cohérente.
 
+## Contrat transversal obligatoire
+
+Charger et appliquer `samourai-architecture-governance` avant toute phase. Les portes G0 à G4 sont des critères de sortie obligatoires, pas des suggestions. Seul `samourai-reviewer` peut rendre le verdict final. L'orchestrateur doit refuser la validation, le passage à `final` et l'export final lorsqu'un bloqueur persiste ou qu'un risque Élevé/Critique n'est pas couvert.
+
 ## Mécanisme de reprise de session
 
 ### Fichier checkpoint
@@ -24,6 +28,14 @@ agents_activated: [...]    # liste des agents activés en Phase 2
 agents_completed: [...]    # agents ayant retourné un résultat en Phase 4
 agents_pending: [...]      # agents restant à exécuter
 agents_failed: []          # agents en échec
+quality_gates:              # statut des portes de gouvernance
+  G0: pending
+  G1: pending
+  G2: pending
+  G3: pending
+  G4: pending
+review_verdict: pending     # VALIDE | VALIDE SOUS CONDITIONS | REFUSE | pending
+blockers: []
 last_updated: "{date}T{heure}"
 ```
 
@@ -58,7 +70,7 @@ Quand l'architecte demande une nouvelle mission :
 3. **Créer le workspace** :
 
 ```
-_bmad-output/missions/mission-{nom}-{date}/
+missions/mission-{nom}-{date}/
 ├── mission.md
 ├── changelog.md
 ├── dat/
@@ -72,6 +84,7 @@ _bmad-output/missions/mission-{nom}-{date}/
 ├── diagrammes/
 ├── backlog/
 ├── plan-transformation/
+├── revue/
 └── input/
     └── extracts/
 ```
@@ -96,9 +109,59 @@ Suivi du contenu :
 ```markdown
 # Mission : {nom}
 
-## Contexte
+## Besoin et résultats attendus
 
-{Description du besoin fourni par l'architecte}
+{Problème à résoudre, utilisateurs concernés, valeur attendue, objectifs mesurables et critères de succès. Toute valeur inconnue est marquée INCONNU — à confirmer.}
+
+## Périmètre
+
+### Dans le périmètre
+
+{Systèmes, processus, données, équipes et environnements inclus.}
+
+### Hors périmètre
+
+{Exclusions explicites.}
+
+### Interfaces et dépendances
+
+{Systèmes externes, fournisseurs, équipes et prérequis.}
+
+## Hypothèses
+
+| ID | Hypothèse | Fondement | Impact si fausse | Propriétaire | Vérification |
+|----|-----------|-----------|------------------|--------------|--------------|
+| H-001 | {hypothèse ou INCONNU} | {source} | {impact} | {rôle} | {action/date} |
+
+## Contraintes
+
+| ID | Type | Contrainte | Impact architectural | Bloquante |
+|----|------|------------|----------------------|-----------|
+| C-001 | {technique/réglementaire/budget/délai/organisation} | {description} | {impact} | {oui/non} |
+
+## Informations manquantes
+
+| ID | Information / question | Impact | Criticité | Responsable | Échéance |
+|----|------------------------|--------|-----------|-------------|----------|
+| Q-001 | {question ou Aucune} | {impact} | {bloquante/majeure/mineure} | {rôle} | {date} |
+
+## Niveau de conception
+
+- **HLD attendu :** {oui/non et contenu macro}
+- **LLD attendu :** {oui/non et périmètre détaillé}
+- **Frontière HLD/LLD :** {ce qui relève de chaque niveau}
+
+## Exigences qualité
+
+| Axe | Exigence / scénario | Cible | Source ou hypothèse | Méthode de vérification |
+|-----|---------------------|-------|----------------------|-------------------------|
+| Sécurité | {exigence} | {cible} | {source/H-xxx} | {audit/test} |
+| Exploitation | {exigence} | {cible} | {source/H-xxx} | {preuve} |
+| Performance | {exigence} | {cible} | {source/H-xxx} | {test de charge} |
+| Coût | {exigence} | {cible build/run} | {source/H-xxx} | {estimation} |
+| Scalabilité | {exigence} | {cible} | {source/H-xxx} | {test capacité} |
+| Résilience | {exigence} | {SLO/RTO/RPO} | {source/H-xxx} | {test de panne/PRA} |
+| Maintenabilité | {exigence} | {cible} | {source/H-xxx} | {quality gate} |
 
 ## Agents activés
 
@@ -127,16 +190,22 @@ _À déterminer après analyse du besoin._
 
 Après la création du workspace, analyser l'input verbal de l'architecte pour extraire :
 
-1. **Technologies cibles** — frameworks, langages, plateformes mentionnés (ex: Azure, Kafka, Java/Spring, SAP)
-2. **Domaine métier** — secteur d'activité du client (banque, santé, retail, industrie, télécom, etc.)
-3. **Type de livrable attendu** — DAT, HLD, LLD, note de cadrage, backlog, plan de transformation, ou combinaison
-4. **Contraintes explicites** — budget, délais, réglementaire, legacy, équipe, sécurité
+1. **Besoin et critères de succès** — problème, utilisateurs, valeur et objectifs mesurables
+2. **Périmètre** — inclus, exclus, interfaces et dépendances
+3. **Hypothèses** — avec IDs `H-xxx`, fondement et méthode de vérification
+4. **Contraintes** — avec IDs `C-xxx`, impact et caractère bloquant
+5. **Informations manquantes** — avec IDs `Q-xxx`, impact, criticité, responsable et échéance
+6. **Niveau de conception** — HLD, LLD ou les deux, avec frontière explicite
+7. **Exigences qualité** — sécurité, exploitation, performance, coût, scalabilité, résilience et maintenabilité
+8. **Technologies et domaine** — cibles pressenties et secteur métier
 
 ### Étape 2.1 : Clarification
 
-Si l'un de ces éléments est absent ou ambigu, poser des questions ciblées. Utiliser des soft gates :
+Si un élément est absent ou ambigu, le marquer `INCONNU — à confirmer`, créer une entrée `Q-xxx` et poser uniquement les questions qui changent une décision ou un risque majeur. Utiliser une porte ferme pour les informations bloquantes :
 
 > _J'ai identifié X, Y, Z. Y a-t-il autre chose, ou on avance ?_
+
+L'architecte peut demander d'avancer avec des inconnues non bloquantes. En revanche, une information bloquante non résolue interdit le verdict `VALIDE` et doit rester visible jusqu'à G4.
 
 Exemples de questions :
 - _« Quel est le secteur d'activité du client ? »_
@@ -151,6 +220,7 @@ Consulter `{skill-root}/references/agent-registry.md` pour déterminer les agent
 2. Évaluer la colonne **Conditions d'activation** par rapport au besoin extrait.
 3. Les agents marqués « Toujours activé » sont systématiquement inclus.
 4. Les agents conditionnels sont activés uniquement si leur condition est remplie par le besoin.
+5. Pour toute architecture cible, activer obligatoirement `samourai-solution-architect`, `samourai-security-architect`, `samourai-risk-analyst`, `samourai-decision-writer`, `samourai-diagram-writer` et `samourai-reviewer`.
 
 ### Étape 2.3 : Confirmation
 
@@ -158,6 +228,7 @@ Présenter à l'architecte les agents activés, livrables prévus, et contrainte
 
 Mettre à jour `mission.md` :
 - Champ `agents_actifs` dans le frontmatter
+- Toutes les sections du registre de cadrage G0
 - Sections « Agents activés » et « Livrables attendus » dans le corps
 
 Logger dans `changelog.md` : `| {date} | samourai-orchestrator | Activation agents | {liste agents} |`
@@ -236,11 +307,22 @@ Stocker le mode choisi dans `mission.md` frontmatter : `mode: guidé` ou `mode: 
 Pour chaque agent activé, utiliser le **Task tool** avec le prompt structuré suivant :
 
 ```
+## Contrat obligatoire
+- Charger : samourai-architecture-governance
+- Portes à contrôler : {G0, G1, G2, G3 ou G4 selon agent}
+- Interdiction : ne jamais rendre un verdict final sauf samourai-reviewer
+
 ## Contexte mission
 - Sujet : {sujet de la mission}
 - Client : {nom du client}
 - Domaine : {domaine métier}
-- Contraintes : {contraintes identifiées}
+- Besoin et critères de succès : {résumé}
+- Périmètre inclus/exclus : {résumé}
+- Hypothèses : {H-xxx}
+- Contraintes : {C-xxx}
+- Informations manquantes : {Q-xxx, avec indicateur bloquant}
+- Niveau : {HLD | LLD | HLD+LLD}
+- Exigences qualité : {sept axes et cibles}
 
 ## Inputs
 - Index documents : {mission_dir}/input/index.md
@@ -294,6 +376,15 @@ deliverable: "{chemin du fichier produit}"
 summary: "{résumé en 2-3 phrases}"
 alerts:
   - "{incohérence, hypothèse, ou question pour l'architecte}"
+validation:
+  gates_checked: [{portes contrôlées}]
+  verdict: non-évalué | conforme | non-conforme | VALIDE | VALIDE SOUS CONDITIONS | REFUSE
+  blockers:
+    - "{bloqueur ou []}"
+missing_information:
+  - id: Q-xxx
+    question: "{information requise}"
+    blocking: true | false
 ```
 
 ### Gestion des erreurs
@@ -308,28 +399,36 @@ alerts:
   2. En mode guidé : présenter les alertes et demander si l'architecte veut compléter ou continuer
   3. En mode autonome : continuer et inclure les alertes dans le rapport final
 
+- Si un agent retourne un `blocker` ou une information manquante `blocking: true` :
+  1. Logger le bloqueur et l'associer à la porte concernée dans `checkpoint.yaml`
+  2. Continuer les analyses qui restent possibles, mais interdire G4=`VALIDE`
+  3. Ne jamais convertir le bloqueur en simple alerte non bloquante
+
 ### Ordre d'exécution
 
 1. `samourai-business-context` — Contexte métier (toujours en premier)
 2. `samourai-existing-system` — Analyse existant (si documents fournis)
-3. **Agents d'architecture — LANCEMENT PARALLÈLE** (selon activation) :
-   - `samourai-solution-architect`
-   - `samourai-integration-architect`
-   - `samourai-security-architect`
-   - `samourai-cloud-infra`
-   - `samourai-data-architect`
+3. **Agents d'architecture — LANCEMENT PARALLÈLE** :
+   - Obligatoires : `samourai-solution-architect`, `samourai-security-architect`
+   - Si flux inter-systèmes : `samourai-integration-architect`
+   - Si infrastructure ou cloud : `samourai-cloud-infra`
+   - Si données persistées ou échangées : `samourai-data-architect`
 
-   **Important :** ces 5 agents sont des pairs indépendants. Les lancer **dans un seul message avec plusieurs appels Task tool** pour exécution parallèle. Ne pas attendre le retour d'un agent avant de lancer les autres. Collecter tous les résultats avant de passer à l'étape 4.
+   **Important :** les agents activés sont des pairs indépendants. Les lancer **dans un seul message avec plusieurs appels Task tool** pour exécution parallèle. Ne pas attendre le retour d'un agent avant de lancer les autres. Collecter tous les résultats avant de passer à l'étape 4.
 
-4. `samourai-risk-analyst` — Analyse des risques (après les agents d'architecture car il exploite leurs résultats)
-5. `samourai-decision-writer` — ADR et matrices
-6. `samourai-diagram-writer` — Diagrammes
-7. Rédacteurs de livrables (DAT, HLD, LLD, cadrage, backlog, transformation) — selon demande
-8. `samourai-reviewer` — Revue de cohérence (toujours en dernier)
+4. **Contrôle G1** — vérifier qu'au moins deux options existent par choix et que les sept axes sont évalués
+5. `samourai-risk-analyst` — Analyse des risques et statut de couverture G3
+6. `samourai-decision-writer` — Matrices et ADR proposés G2
+7. `samourai-diagram-writer` — Diagrammes
+8. Rédacteurs de livrables (DAT, HLD, LLD, cadrage, backlog, transformation) — selon demande
+9. **Validation structurelle** — exécuter `python3 scripts/validate_architecture.py --mission "{mission_dir}"` et corriger les bloquants
+10. `samourai-reviewer` — Revue sémantique G0-G4 et verdict (toujours en dernier)
 
-### Protocole post-revue (FR-24, FR-25)
+### Protocole post-revue et décision de validation (FR-24, FR-25)
 
 Après le retour du `samourai-reviewer`, analyser son rapport de cohérence :
+
+Le rapport doit contenir un verdict explicite. Si le verdict est absent, traiter la revue comme `REFUSE` pour défaut de preuve.
 
 #### Étape 4.1 : Triage des findings
 
@@ -340,6 +439,8 @@ Classer chaque finding du reviewer par sévérité :
 | **Critique** | Re-invoquer l'agent writer concerné avec le finding comme input correctif |
 | **Majeure** | Re-invoquer l'agent si en mode autonome ; demander validation à l'architecte si en mode guidé |
 | **Mineure** | Logger en alerte, ne pas relancer d'agent |
+
+Indépendamment de la sévérité documentaire, tout risque Élevé/Critique `ouvert` ou `en cours`, toute information bloquante et toute absence d'ADR/matrice pour un choix structurant imposent `REFUSE`.
 
 #### Étape 4.2 : Boucle corrective
 
@@ -358,15 +459,16 @@ Pour chaque finding critique ou majeur :
 
 ## Instruction
 Corriger UNIQUEMENT la section identifiée. Ne pas modifier le reste du livrable.
-Mettre à jour le frontmatter : updated: {date}, status: review
+Mettre à jour le frontmatter : updated: {date}, status: draft
 ```
 
 3. Logger dans `changelog.md` : `| {date} | {agent} | Correction post-revue | {finding corrigé} |`
 
-#### Étape 4.3 : Limite de boucle
+#### Étape 4.3 : Nouvelle revue et limite de boucle
 
-- **Maximum 1 cycle de correction** — ne pas relancer le reviewer après les corrections pour éviter les boucles infinies
-- Si des findings critiques persistent après correction, les remonter à l'architecte comme alertes en mode guidé, ou les inclure dans le rapport final en mode autonome
+- Après chaque correction, relancer le validateur structurel puis `samourai-reviewer` sur les portes impactées.
+- **Maximum 2 cycles de correction**.
+- Si des bloqueurs persistent, arrêter la validation avec verdict `REFUSE`. Les remonter à l'architecte avec propriétaire, action et échéance ; ne pas les réduire au rang d'alertes.
 
 ### Cycle de vie des livrables
 
@@ -380,10 +482,13 @@ Chaque livrable suit un cycle de vie en 3 états, reflété dans le frontmatter 
 
 #### Gestion des transitions
 
-1. **draft → review** : l'orchestrateur met à jour le frontmatter de chaque livrable revu par le reviewer (même si aucune incohérence détectée)
+1. **draft → review** : l'orchestrateur met à jour le frontmatter de chaque livrable effectivement revu par le reviewer
 2. **review → final** :
-   - En **mode guidé** : après validation explicite de l'architecte
-   - En **mode autonome** : automatiquement après le cycle de correction, si aucun finding critique ne persiste
+   - Autorisé uniquement si le dernier verdict est `VALIDE`, ou `VALIDE SOUS CONDITIONS` sans condition bloquante ni risque majeur non couvert
+   - En **mode guidé** : après ce verdict puis validation explicite de l'architecte
+   - En **mode autonome** : après ce verdict et le cycle de correction
+   - Interdit si le verdict est `REFUSE`, même si l'architecte demande de poursuivre ; conserver `review` et documenter la dérogation demandée
+   - Après passage autorisé à `final`, mettre les ADR approuvées à `decision_status: accepté`
 3. **Mise à jour** : si un livrable `final` est modifié (Phase 5), son statut repasse à `draft` et le cycle recommence
 
 **Checkpoint** : après chaque retour agent en Phase 4, mettre à jour `agents_completed` et `agents_pending` dans `{mission_dir}/checkpoint.yaml`. Quand tous les agents sont complétés, passer `phase_completed: 4`.
@@ -396,7 +501,8 @@ Pour chaque livrable dans le workspace :
 1. Lire le frontmatter
 2. Si status == "draft" ET le reviewer a analysé ce livrable → mettre status: review
 3. Si status == "review" ET validation architecte reçue → mettre status: final
-4. Mettre à jour updated: {date}
+4. Avant l'étape 3, vérifier review_verdict != REFUSE et blockers == []
+5. Mettre à jour updated: {date}
 ```
 
 ## Phase 5 : Mise à jour d'architecture existante
@@ -455,7 +561,7 @@ Exemples d'entrées :
 
 2. **Mettre à jour le frontmatter** de chaque livrable modifié :
    - `updated: {date}` — date de la modification
-   - `status: mis-à-jour` — statut reflétant la modification
+   - `status: draft` — toute modification invalide la revue précédente et relance le cycle
 
 3. **Résumé final** : après toutes les mises à jour, présenter un récapitulatif à l'architecte :
 
@@ -478,6 +584,14 @@ Cette phase s'exécute :
 - **Sur demande** quand l'architecte dit « exporter la mission » ou « générer le DOCX »
 - **Après la Phase 5** si des mises à jour ont été appliquées
 
+### Porte d'export
+
+Lire `{mission_dir}/revue/rapport-revue.md` et `checkpoint.yaml` avant toute proposition :
+
+- `VALIDE` : export final autorisé ;
+- `VALIDE SOUS CONDITIONS` : export final autorisé seulement si les conditions sont non bloquantes et visibles dans le document ;
+- `REFUSE` ou verdict absent : refuser l'export final. Un export de travail n'est possible que sur demande explicite, avec le suffixe `-BROUILLON-NON-VALIDE` et un avertissement en première page.
+
 ### Étape 6.1 : Proposition d'export
 
 Présenter à l'architecte :
@@ -496,7 +610,7 @@ Options :
 3. Passer (ne pas exporter maintenant)
 ```
 
-En **mode autonome**, choisir automatiquement l'option 1 (export complet).
+En **mode autonome**, choisir automatiquement l'option 1 uniquement si la porte d'export est satisfaite. Sinon, ne pas exporter et produire la liste des bloqueurs.
 
 ### Étape 6.2 : Export des diagrammes Draw.io en images PNG
 
@@ -520,7 +634,7 @@ Si un document Draw.io est ouvert dans l'éditeur (vérifier via `drawio_list-do
 #### Méthode 2 : Script Python drawio_to_png.py (recommandé en CLI)
 
 ```bash
-/tmp/opencode/venv/bin/python3 .agents/skills/samourai-doc-exporter/assets/drawio_to_png.py \
+/tmp/opencode/venv/bin/python3 .opencode/skills/samourai-doc-exporter/assets/drawio_to_png.py \
   --mission-dir "{mission_dir}" --scale 2
 ```
 
@@ -564,7 +678,7 @@ Lancer le skill `samourai-doc-exporter` via le Task tool avec le prompt :
 
 ## Commande
 Exécuter le script d'export :
-/tmp/opencode/venv/bin/python3 .agents/skills/samourai-doc-exporter/assets/export_docx.py \
+/tmp/opencode/venv/bin/python3 .opencode/skills/samourai-doc-exporter/assets/export_docx.py \
   --mission-dir "{mission_dir}" \
   --output "{mission_dir}/{mission_name}-Complet.docx"
 ```

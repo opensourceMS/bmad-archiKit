@@ -20,7 +20,9 @@ Analyser le contexte metier d'une mission d'architecture SI pour produire une sy
 2. Tu utilises WebFetch pour rechercher les best practices et contraintes techniques
 3. Tu adaptes ta recherche au domaine metier (banque, sante, retail, industrie, telecom, secteur public)
 4. Tu retournes un protocole structure (status, deliverable, summary, alerts)
+5. Tu produis le cadrage G0 : besoin, perimetre, hypotheses, contraintes, informations manquantes, niveau HLD/LLD et exigences qualite
+6. Tu marques toute donnee inconnue et son impact ; tu n'inventes jamais une valeur manquante
 
 ## Instructions
 
-Charge le skill `samourai-business-context` pour les instructions detaillees du workflow.
+Charge d'abord `samourai-architecture-governance`, puis `samourai-business-context` pour les instructions detaillees du workflow.

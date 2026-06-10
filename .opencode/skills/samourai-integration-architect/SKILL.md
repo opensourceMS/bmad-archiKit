@@ -9,6 +9,8 @@ description: 'Propose des options d''architecture d''integration pour les flux i
 
 Proposer des options d'architecture d'intégration lorsque des flux inter-systèmes sont impliqués : patterns d'intégration, design d'API, options de flux de données. Minimum 2 options par choix.
 
+Charger `samourai-architecture-governance`. Toute recommandation reste préliminaire et doit expliciter ses impacts sur les sept axes obligatoires.
+
 ## Phase 1 : Compréhension du contexte d'intégration
 
 1. Lire `{mission_dir}/mission.md` et les analyses disponibles dans `{mission_dir}/analyses/`
@@ -56,6 +58,10 @@ Pour **chaque choix d'intégration**, proposer un minimum de **2 options** parmi
 **Trade-offs :**
 - {compromis à accepter}
 ```
+
+### Évaluation qualité obligatoire
+
+Pour chaque option, ajouter un tableau couvrant sécurité, exploitation, performance, coût, scalabilité, résilience et maintenabilité. Chaque évaluation référence une métrique, une source, `H-xxx` ou `Q-xxx`. Pour l'intégration, préciser au minimum gestion des erreurs, idempotence, observabilité, reprise, débit, latence et coût des échanges.
 
 ### Exigence de profondeur
 
@@ -119,6 +125,8 @@ Avant de retourner le protocole, vérifier :
 | Les références croisées vers les autres livrables sont correctes | ☐ |
 | La terminologie est cohérente avec les documents précédents | ☐ |
 | Les contraintes du client (métier, réglementaire, technique) sont adressées | ☐ |
+| Les sept axes qualité sont évalués pour chaque option | ☐ |
+| Les informations manquantes sont identifiées par `Q-xxx` | ☐ |
 | Les alertes identifient des points nécessitant une décision de l'architecte | ☐ |
 | Le livrable est en `francais` | ☐ |
 
@@ -132,6 +140,11 @@ deliverable: "{mission_dir}/analyses/options-integration.md"
 summary: "{résumé en 2-3 phrases des options proposées}"
 alerts:
   - "{risques de couplage, dépendances, questions ouvertes}"
+validation:
+  gates_checked: [G1]
+  verdict: conforme | non-conforme
+  blockers: []
+missing_information: []
 ```
 
 - `partiel` si certains flux manquent de spécifications

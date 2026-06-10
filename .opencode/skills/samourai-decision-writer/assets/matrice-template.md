@@ -20,16 +20,18 @@ status: draft
 
 ## Matrice de décision
 
-| Critère | Poids (/5) | Option A | Option B |
-|---------|-----------|----------|----------|
-| Performance | /5 | | |
-| Coût (build + run) | /5 | | |
-| Sécurité / conformité | /5 | | |
-| Maintenabilité | /5 | | |
-| Scalabilité | /5 | | |
-| Time-to-market | /5 | | |
-| Compétences équipe | /5 | | |
-| **Total pondéré** | | **{total A}** | **{total B}** |
+| Critère | Poids (/5) | Option A (/5) | Justification A | Option B (/5) | Justification B |
+|---------|------------|---------------|-----------------|---------------|-----------------|
+| Sécurité | {1-5} | {1-5} | {preuve/H-xxx} | {1-5} | {preuve/H-xxx} |
+| Exploitation | {1-5} | {1-5} | {preuve/H-xxx} | {1-5} | {preuve/H-xxx} |
+| Performance | {1-5} | {1-5} | {preuve/H-xxx} | {1-5} | {preuve/H-xxx} |
+| Coût (build + migration + run) | {1-5} | {1-5} | {preuve/H-xxx} | {1-5} | {preuve/H-xxx} |
+| Scalabilité | {1-5} | {1-5} | {preuve/H-xxx} | {1-5} | {preuve/H-xxx} |
+| Résilience | {1-5} | {1-5} | {preuve/H-xxx} | {1-5} | {preuve/H-xxx} |
+| Maintenabilité | {1-5} | {1-5} | {preuve/H-xxx} | {1-5} | {preuve/H-xxx} |
+| Time-to-market | {1-5} | {1-5} | {preuve/H-xxx} | {1-5} | {preuve/H-xxx} |
+| Compétences équipe | {1-5} | {1-5} | {preuve/H-xxx} | {1-5} | {preuve/H-xxx} |
+| **Total pondéré** | | **{total A}** | | **{total B}** | |
 
 ## Analyse
 
@@ -38,3 +40,13 @@ status: draft
 ## Recommandation
 
 {Option recommandée avec justification basée sur la matrice}
+
+## Sensibilité et limites
+
+{Variation des poids testée, hypothèses de scoring, informations Q-xxx et conséquences possibles sur le classement.}
+
+## Risques et conditions
+
+| ID | Risque / condition | Criticité | Statut de couverture | Impact sur la décision |
+|----|---------------------|-----------|----------------------|------------------------|
+| R-001 | {risque} | {criticité} | {couvert/accepté/en cours/ouvert} | {bloquant/non bloquant} |

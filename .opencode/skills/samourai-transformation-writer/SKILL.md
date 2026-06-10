@@ -5,6 +5,8 @@ description: 'Produit un plan de transformation structure en phases avec jalons,
 
 # Samourai ArchiKit — Rédacteur Plan de transformation
 
+Charger `samourai-architecture-governance`. Le séquencement doit placer les conditions ADR, preuves qualité et mitigations des risques majeurs avant les vagues qui en dépendent.
+
 ## Overview
 
 Produire un plan de transformation pour les projets de migration ou d'évolution, structuré en phases avec jalons, dépendances et critères de passage.
@@ -67,7 +69,7 @@ Utiliser le **Write tool** pour créer le fichier.
 
 ### Mode mise à jour
 
-En mode mise à jour (Phase 5) : lire la version existante, modifier uniquement les sections impactées, mettre à jour le frontmatter (`updated: {date}`, `status: mis-à-jour`), ajouter `_Modifié le {date} — Raison : {raison}_` en début de section modifiée, vérifier la cohérence globale.
+En mode mise à jour (Phase 5) : lire la version existante, modifier uniquement les sections impactées, mettre à jour le frontmatter (`updated: {date}`, `status: draft`), ajouter `_Modifié le {date} — Raison : {raison}_` en début de section modifiée, vérifier la cohérence globale et relancer la revue.
 
 ### Checklist de validation avant retour
 

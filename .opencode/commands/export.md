@@ -5,4 +5,4 @@ agent: samourai-doc-exporter
 
 Exporter la mission $ARGUMENTS en DOCX.
 
-Charge le skill `samourai-doc-exporter` et genere le document Word consolide.
+Charge les skills `samourai-architecture-governance` puis `samourai-doc-exporter`. Verifie le dernier verdict du reviewer avant de generer un export final ; si le verdict est `REFUSE`, refuse l'export final et n'autorise qu'un brouillon explicitement marque.

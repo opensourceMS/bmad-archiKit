@@ -5,6 +5,8 @@ description: 'Produit un backlog technique derive de l''architecture avec des ta
 
 # Samourai ArchiKit — Rédacteur de backlog technique
 
+Charger `samourai-architecture-governance`. Les bloqueurs G0-G3 deviennent des stories de levée préalables ; ne pas planifier comme certaine une décision non formalisée en ADR.
+
 ## Overview
 
 Produire un backlog technique dérivé de l'architecture, avec des tâches ordonnées par dépendances et chacune référençant le composant d'architecture concerné.
@@ -51,7 +53,7 @@ Utiliser le **Write tool** pour créer le fichier.
 
 ### Mode mise à jour
 
-En mode mise à jour (Phase 5) : lire la version existante, modifier uniquement les sections impactées, mettre à jour le frontmatter (`updated: {date}`, `status: mis-à-jour`), ajouter `_Modifié le {date} — Raison : {raison}_` en début de section modifiée, vérifier la cohérence globale.
+En mode mise à jour (Phase 5) : lire la version existante, modifier uniquement les sections impactées, mettre à jour le frontmatter (`updated: {date}`, `status: draft`), ajouter `_Modifié le {date} — Raison : {raison}_` en début de section modifiée, vérifier la cohérence globale et relancer la revue.
 
 ### Checklist de validation avant retour
 

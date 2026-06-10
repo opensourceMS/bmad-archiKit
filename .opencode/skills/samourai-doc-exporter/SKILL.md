@@ -9,13 +9,31 @@ description: 'Consolide tous les livrables Markdown d''une mission en un documen
 
 Consolider tous les livrables Markdown d'une mission en un document DOCX professionnel unique, avec page de garde, table des matières, styles corporates, et inclusion des ADR et diagrammes.
 
+Charger `samourai-architecture-governance`. L'exporteur ne valide pas l'architecture et doit appliquer la porte d'export avant toute génération finale.
+
 ## Phase 1 : Identifier la mission
 
 Si l'utilisateur n'a pas spécifié de mission :
-1. Lister les missions disponibles dans `{project-root}/_bmad-output/missions/`
+1. Lister les missions disponibles dans `{project-root}/missions/`
 2. Demander à l'utilisateur laquelle exporter
 
 Sinon, valider que le répertoire mission existe.
+
+### Porte d'export obligatoire
+
+Lire `{mission_dir}/revue/rapport-revue.md` et rechercher le frontmatter `verdict` :
+
+- `VALIDE` : export final autorisé ;
+- `VALIDE SOUS CONDITIONS` : export final autorisé uniquement si le rapport confirme zéro bloqueur et zéro risque majeur non couvert ; les conditions sont incluses dans le document ;
+- `REFUSE` ou rapport absent : refuser l'export final.
+
+En cas de refus, un export de travail est possible seulement sur demande explicite. Il doit :
+
+1. utiliser le suffixe `-BROUILLON-NON-VALIDE.docx` ;
+2. afficher en page de garde `ARCHITECTURE NON VALIDÉE` ;
+3. inclure le verdict, les bloqueurs et les risques majeurs en tête du document ;
+4. appeler le script avec `--draft` ;
+5. retourner `status: partiel`.
 
 ## Phase 2 : Inventorier les livrables
 
@@ -59,7 +77,7 @@ Construire la liste ordonnée des fichiers à inclure en suivant cet ordre :
 Exécuter le script Python d'export :
 
 ```bash
-{venv}/bin/python3 .agents/skills/samourai-doc-exporter/assets/export_docx.py \
+{venv}/bin/python3 .opencode/skills/samourai-doc-exporter/assets/export_docx.py \
   --mission-dir "{mission_dir}" \
   --output "{mission_dir}/{mission_name}-Complet.docx" \
   --reference "{workflow.reference_docx}"
@@ -114,6 +132,7 @@ Le script accepte les options suivantes :
 | `--no-adr` | Exclure les ADR | `false` |
 | `--no-diagrams` | Exclure les diagrammes | `false` |
 | `--no-changelog` | Exclure le changelog | `false` |
+| `--draft` | Autoriser un export de travail marqué non validé | `false` |
 
 ## Dépendances
 

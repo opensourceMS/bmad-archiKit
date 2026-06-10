@@ -4,7 +4,8 @@ mission: "{mission}"
 agent: "samourai-cadrage-writer"
 version: "{version}"
 auteur: "{auteur}"
-date: "{date}"
+created: "{date}"
+updated: "{date}"
 status: draft
 classification: "{confidentiel|interne|public}"
 ---
@@ -131,9 +132,33 @@ classification: "{confidentiel|interne|public}"
 
 {Lister les dépendances externes : projets tiers, contrats fournisseurs, décisions en attente, livrables attendus.}
 
+### 9.3 Informations manquantes
+
+| ID | Information / question | Impact | Bloquante | Responsable | Échéance |
+|----|------------------------|--------|-----------|-------------|----------|
+| Q-001 | {question} | {impact} | {oui/non} | {rôle} | {date} |
+
+## 10. Niveau de conception et critères qualité
+
+### 10.1 Frontière HLD / LLD
+
+{Préciser les vues macro attendues dans le HLD et les spécifications détaillées attendues dans le LLD.}
+
+### 10.2 Critères qualité obligatoires
+
+| Axe | Cible ou information manquante | Méthode de validation |
+|-----|--------------------------------|-----------------------|
+| Sécurité | {cible/Q-xxx} | {audit/test} |
+| Exploitation | {cible/Q-xxx} | {revue/runbook} |
+| Performance | {cible/Q-xxx} | {test de charge} |
+| Coût | {cible/Q-xxx} | {estimation} |
+| Scalabilité | {cible/Q-xxx} | {test capacité} |
+| Résilience | {SLO/RTO/RPO/Q-xxx} | {test PRA/panne} |
+| Maintenabilité | {cible/Q-xxx} | {quality gate} |
+
 ---
 
-## 10. Prochaines étapes et décisions attendues
+## 11. Prochaines étapes et décisions attendues
 
 | # | Action | Responsable | Échéance | Statut |
 |---|--------|-----------|---------|--------|

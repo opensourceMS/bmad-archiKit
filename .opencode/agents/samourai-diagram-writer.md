@@ -22,4 +22,4 @@ Generer des diagrammes d'architecture en Mermaid et/ou Draw.io : C4 (contexte, c
 
 ## Instructions
 
-Charge le skill `samourai-diagram-writer` pour les instructions detaillees du workflow.
+Charge d'abord `samourai-architecture-governance`, puis `samourai-diagram-writer`. Ne represente aucun composant ou flux non trace a un HLD, un LLD, une analyse ou une ADR.

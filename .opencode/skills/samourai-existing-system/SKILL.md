@@ -5,6 +5,8 @@ description: 'Analyse le systeme existant a partir des documents parses pour pro
 
 # Samourai ArchiKit — Analyse de l'existant
 
+Charger `samourai-architecture-governance`. Toute lacune documentaire, métrique inconnue ou contradiction susceptible d'affecter G0-G3 doit être enregistrée comme `Q-xxx` avec son impact.
+
 ## Overview
 
 Analyser le système existant à partir des documents parsés pour produire une synthèse structurée : composants, flux, technologies, points de douleur.
@@ -120,7 +122,7 @@ Utiliser le **Write tool** pour créer le fichier.
 
 ### Mode mise à jour
 
-En mode mise à jour (Phase 5) : lire la version existante de `existant.md`, modifier uniquement les sections impactées, mettre à jour le frontmatter (`updated: {date}`, `status: mis-à-jour`), ajouter `_Modifié le {date} — Raison : {raison}_` en début de section modifiée, vérifier la cohérence globale.
+En mode mise à jour (Phase 5) : lire la version existante de `existant.md`, modifier uniquement les sections impactées, mettre à jour le frontmatter (`updated: {date}`, `status: draft`), ajouter `_Modifié le {date} — Raison : {raison}_` en début de section modifiée, vérifier la cohérence globale et relancer la revue.
 
 ## Phase 4 : Validation et retour
 

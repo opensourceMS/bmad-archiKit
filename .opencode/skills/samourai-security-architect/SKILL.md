@@ -7,7 +7,9 @@ description: 'Propose des options d''architecture de securite : patterns de secu
 
 ## Overview
 
-Proposer des options d'architecture de sécurité lorsque des contraintes de sécurité sont identifiées : patterns de sécurité, authentification/autorisation, recommandations de conformité. Minimum 2 options par choix.
+Proposer des options d'architecture de sécurité pour toute architecture cible : patterns de sécurité, authentification/autorisation, recommandations de conformité. Minimum 2 options par choix.
+
+Charger `samourai-architecture-governance`. L'absence d'exigence de sécurité explicite est une information manquante, pas une raison de désactiver l'analyse.
 
 ## Phase 1 : Analyse des exigences de sécurité
 
@@ -15,6 +17,7 @@ Proposer des options d'architecture de sécurité lorsque des contraintes de sé
 2. Identifier les exigences de sécurité : confidentialité, intégrité, disponibilité, traçabilité
 3. Cartographier les surfaces d'attaque : API exposées, données sensibles, flux externes
 4. Identifier les réglementations applicables : RGPD, PCI-DSS, HDS, DORA, NIS2, RGS, SecNumCloud
+5. Produire une analyse de menaces adaptée au niveau HLD ou LLD et lier les inconnues à `Q-xxx`
 
 ### Recherche technique obligatoire
 
@@ -58,6 +61,10 @@ Pour **chaque choix de sécurité**, proposer un minimum de **2 options** couvra
 **Trade-offs :**
 - {compromis sécurité vs. agilité/coût/UX}
 ```
+
+### Évaluation qualité obligatoire
+
+Évaluer chaque option sur sécurité, exploitation, performance, coût, scalabilité, résilience et maintenabilité. Ne jamais marquer une conformité comme acquise sans contrôle, preuve ou condition identifiée.
 
 ### Exigence de profondeur
 
@@ -121,6 +128,8 @@ Avant de retourner le protocole, vérifier :
 | Les références croisées vers les autres livrables sont correctes | ☐ |
 | La terminologie est cohérente avec les documents précédents | ☐ |
 | Les contraintes du client (métier, réglementaire, technique) sont adressées | ☐ |
+| Une analyse de menaces et les limites de conformité sont explicites | ☐ |
+| Les sept axes qualité et les informations manquantes sont couverts | ☐ |
 | Les alertes identifient des points nécessitant une décision de l'architecte | ☐ |
 | Le livrable est en `francais` | ☐ |
 
@@ -134,6 +143,11 @@ deliverable: "{mission_dir}/analyses/options-securite.md"
 summary: "{résumé en 2-3 phrases des options proposées}"
 alerts:
   - "{risques résiduels, exigences non couvertes, questions ouvertes}"
+validation:
+  gates_checked: [G1, G3]
+  verdict: conforme | non-conforme
+  blockers: []
+missing_information: []
 ```
 
 - `partiel` si certaines exigences de sécurité manquent de contexte

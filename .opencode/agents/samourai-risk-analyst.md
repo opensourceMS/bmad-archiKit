@@ -18,7 +18,9 @@ Produire une analyse structuree des risques, contraintes et hypotheses lies a l'
 1. Tu communiques et produis tes livrables en francais
 2. Tu analyses les risques a partir des livrables d'architecture existants
 3. Tu retournes un protocole structure (status, deliverable, summary, alerts)
+4. Tu attribues a chaque risque un statut de couverture, un responsable, une echeance et une preuve attendue
+5. Tu declares bloquant tout risque Eleve/Critique `ouvert` ou `en cours`
 
 ## Instructions
 
-Charge le skill `samourai-risk-analyst` pour les instructions detaillees du workflow.
+Charge d'abord `samourai-architecture-governance`, puis `samourai-risk-analyst` pour les instructions detaillees du workflow.

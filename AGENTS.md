@@ -8,7 +8,7 @@ Concu pour les architectes SI en ESN (societes de conseil IT).
 - **Utilisateur** : Simo
 - **Langue de communication** : francais
 - **Langue des livrables** : francais
-- **Repertoire des missions** : `_bmad-output/missions`
+- **Repertoire des missions** : `missions`
 
 ## Structure du projet
 
@@ -31,13 +31,13 @@ L'orchestrateur (`samourai`) est l'agent principal. Il coordonne 18 sub-agents s
 |-------|------|------------|
 | samourai-business-context | Analyse du contexte metier | Toujours |
 | samourai-existing-system | Analyse de l'existant | Si documents fournis |
-| samourai-solution-architect | Architecture solution | Si choix d'architecture requis |
+| samourai-solution-architect | Architecture solution | Toujours pour une architecture cible |
 | samourai-integration-architect | Architecture integration | Si flux inter-systemes |
-| samourai-security-architect | Architecture securite | Si contraintes securite |
+| samourai-security-architect | Architecture securite | Toujours pour une architecture cible |
 | samourai-cloud-infra | Architecture cloud/infra | Si composants cloud |
 | samourai-data-architect | Architecture donnees | Si flux de donnees |
 | samourai-risk-analyst | Analyse des risques | Toujours |
-| samourai-decision-writer | ADR + matrices de decision | Decisions structurantes |
+| samourai-decision-writer | ADR + matrices de decision | Toujours apres comparaison des options |
 | samourai-diagram-writer | Diagrammes Mermaid/Draw.io | Toujours |
 | samourai-dat-writer | Dossier d'Architecture Technique | Si DAT demande |
 | samourai-hld-writer | High Level Design | Si HLD demande |
@@ -45,16 +45,28 @@ L'orchestrateur (`samourai`) est l'agent principal. Il coordonne 18 sub-agents s
 | samourai-cadrage-writer | Note de cadrage | Si note cadrage demandee |
 | samourai-backlog-writer | Backlog technique | Si backlog demande |
 | samourai-transformation-writer | Plan de transformation | Si migration/evolution |
-| samourai-reviewer | Revue de coherence | Toujours en fin de workflow |
-| samourai-doc-exporter | Export DOCX | Sur demande ou fin de mission |
+| samourai-reviewer | Revue G0-G4 et verdict | Toujours en fin de workflow et apres correction |
+| samourai-doc-exporter | Export DOCX | Export final seulement si le verdict l'autorise |
 
 ## Conventions
 
 - Communication et livrables en **francais**
 - Chaque livrable utilise un frontmatter YAML (`title`, `mission`, `agent`, `created`, `updated`, `status`)
 - Cycle de vie des livrables : `draft` -> `review` -> `final`
-- Les missions sont stockees dans `_bmad-output/missions/mission-{nom}-{date}/`
-- Les agents retournent un protocole structure : `status`, `deliverable`, `summary`, `alerts`
+- Les missions sont stockees dans `missions/mission-{nom}-{date}/`
+- Les agents retournent un protocole structure : `status`, `deliverable`, `summary`, `validation`, `missing_information`, `alerts`
+
+## Contrat obligatoire d'analyse d'architecture
+
+Toute mission d'architecture charge le skill `samourai-architecture-governance` et applique les portes G0 a G4 :
+
+- **G0 Cadrage** : besoin, objectifs mesurables, perimetre inclus/exclus, hypotheses, contraintes, informations manquantes et niveau HLD/LLD explicites.
+- **G1 Options** : au moins deux options par choix structurant, comparees sur securite, exploitation, performance, cout, scalabilite, resilience et maintenabilite.
+- **G2 Decision** : une matrice ponderee et une ADR avec `decision_status: propose` par choix structurant, avec consequences, risques et reversibilite.
+- **G3 Risques** : statut de couverture, responsable, echeance et preuve pour chaque risque.
+- **G4 Revue** : verdict final `VALIDE`, `VALIDE SOUS CONDITIONS` ou `REFUSE` rendu uniquement par `samourai-reviewer`.
+
+Un risque `Eleve` ou `Critique` avec un statut `ouvert` ou `en cours` impose le verdict `REFUSE`. Dans ce cas, les livrables ne passent pas a `final`, les ADR ne passent pas a `decision_status: accepte` et aucun export final ne doit etre presente comme une architecture validee.
 
 ## Scripts Python
 
@@ -67,7 +79,8 @@ Les parsers et outils sont dans les repertoires des skills qui les utilisent :
 | `parser_drawio.py` | `scripts/` | Parse les fichiers Draw.io |
 | `parser_archimate.py` | `scripts/` | Parse les modeles Archimate |
 | `build_index.py` | `scripts/` | Construit l'index des extraits |
-| `export_docx.py` | `.agents/skills/samourai-doc-exporter/assets/` | Genere le DOCX final |
+| `validate_architecture.py` | `scripts/` | Controle automatiquement la structure des portes G0-G3 |
+| `export_docx.py` | `.opencode/skills/samourai-doc-exporter/assets/` | Genere le DOCX final avec porte de validation |
 
 ## Dependances Python
 

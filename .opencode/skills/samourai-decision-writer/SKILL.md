@@ -9,13 +9,18 @@ description: 'Genere des matrices de decision ponderees et des Architecture Deci
 
 Générer des matrices de décision pondérées et des Architecture Decision Records (ADR) à partir des options d'architecture validées.
 
+Charger `samourai-architecture-governance`. Cet agent formalise G2 mais ne prononce pas le verdict final. Toute ADR nouvelle reste `status: draft` et `decision_status: proposé` jusqu'au verdict du reviewer et à l'approbation de l'architecte.
+
 ## Phase 1 : Lecture des options
 
 1. Lire les fichiers d'options dans `{mission_dir}/analyses/options-*.md`
 2. Identifier chaque choix structurant et ses options
 3. Vérifier que chaque option a : description, avantages, inconvénients, trade-offs
+4. Vérifier qu'au moins deux options réalistes existent pour chaque choix
+5. Vérifier que les sept axes obligatoires sont évalués et justifiés
+6. Lire `{mission_dir}/risques/risques.md` et identifier les risques bloquants liés au choix
 
-Si des options sont incomplètes, retourner `status: partiel` avec les éléments manquants en alerte.
+Si une précondition manque, ne pas fabriquer de score ni de décision : retourner `status: partiel` ou `échec`, avec les éléments manquants dans `validation.blockers`.
 
 ## Phase 2 : Génération des matrices de décision
 
@@ -32,6 +37,8 @@ Adapter les critères au contexte. Critères courants :
 | Opérationnel | Complexité opérationnelle, compétences requises, maturité |
 | Sécurité | Conformité, surface d'attaque, auditabilité |
 | Risque | Vendor lock-in, pérennité, réversibilité |
+
+Les critères sécurité, exploitation, performance, coût, scalabilité, résilience et maintenabilité sont obligatoires. Ils peuvent être complétés mais jamais remplacés. Chaque score doit être accompagné d'une justification traçable.
 
 ### Format de la matrice
 
@@ -83,6 +90,10 @@ status: draft
 ## Recommandation
 
 {Option recommandée avec justification basée sur la matrice}
+
+## Sensibilité et limites
+
+{Impact d'une variation des poids, hypothèses de scoring et informations manquantes}
 ```
 
 ## Phase 3 : Génération des ADR
@@ -105,7 +116,8 @@ mission: "{mission_name}"
 agent: "samourai-decision-writer"
 created: {date}
 updated: {date}
-status: proposé
+status: draft
+decision_status: proposé
 ---
 
 # ADR-{NNN} : {titre de la décision}
@@ -117,6 +129,14 @@ Proposé
 ## Contexte
 
 {Contexte métier et technique qui motive cette décision. Pourquoi ce choix est nécessaire.}
+
+## Drivers de décision
+
+{Critères de succès et priorités qui pilotent le choix.}
+
+## Hypothèses et contraintes
+
+{Références H-xxx, C-xxx et Q-xxx.}
 
 ## Options considérées
 
@@ -146,6 +166,22 @@ Voir : `{mission_dir}/matrices/matrice-{sujet}.md`
 
 ### Neutres
 - {impact neutre ou changement à prévoir}
+
+## Évaluation des attributs qualité
+
+{Impacts de la décision sur sécurité, exploitation, performance, coût, scalabilité, résilience et maintenabilité.}
+
+## Risques associés
+
+{Références R-xxx, statut de couverture et risques résiduels.}
+
+## Conditions de validation
+
+{Preuves, tests, informations ou mitigations nécessaires avant acceptation.}
+
+## Réversibilité
+
+{Déclencheurs de remise en cause, stratégie de rollback/migration et coût de sortie.}
 ```
 
 ## Phase 4 : Retour à l'orchestrateur
@@ -163,7 +199,14 @@ deliverables:
 summary: "{résumé en 2-3 phrases des matrices et ADR produits}"
 alerts:
   - "{options incomplètes, décisions nécessitant validation, questions ouvertes}"
+validation:
+  gates_checked: [G2]
+  verdict: conforme | non-conforme
+  blockers:
+    - "{choix sans options/matrice, risque majeur non couvert ou Q-xxx bloquante}"
+missing_information: []
 ```
 
 - `partiel` si certaines options manquent d'informations pour scorer
 - `échec` si aucune option exploitable n'est disponible
+- Ne jamais passer une ADR à `decision_status: accepté` dans ce skill ; cette transition dépend du verdict G4 et de l'approbation de l'architecte.

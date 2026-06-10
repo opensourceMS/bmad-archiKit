@@ -9,6 +9,8 @@ description: 'Produit une note de cadrage synthetique couvrant objectifs, perime
 
 Produire une note de cadrage synthétique (max {workflow.max_pages} pages) couvrant objectifs, périmètre, contraintes, macro-planning et gouvernance.
 
+Charger `samourai-architecture-governance`. La note doit reprendre G0, la frontière HLD/LLD, les sept axes qualité et les informations `Q-xxx` ; elle ne doit jamais présenter une architecture comme validée.
+
 ## Execution
 
 ### Cohérence inter-agents
@@ -51,7 +53,7 @@ Utiliser le **Write tool** pour créer le fichier.
 
 ### Mode mise à jour
 
-En mode mise à jour (Phase 5) : lire la version existante, modifier uniquement les sections impactées, mettre à jour le frontmatter (`updated: {date}`, `status: mis-à-jour`), ajouter `_Modifié le {date} — Raison : {raison}_` en début de section modifiée, vérifier la cohérence globale.
+En mode mise à jour (Phase 5) : lire la version existante, modifier uniquement les sections impactées, mettre à jour le frontmatter (`updated: {date}`, `status: draft`), ajouter `_Modifié le {date} — Raison : {raison}_` en début de section modifiée, vérifier la cohérence globale et relancer la revue.
 
 ### Checklist de validation avant retour
 
@@ -59,6 +61,8 @@ En mode mise à jour (Phase 5) : lire la version existante, modifier uniquement 
 |---------|---------|
 | Le template est intégralement rempli (aucune section vide) | ☐ |
 | Les références ADR sont correctes et à jour | ☐ |
+| Le besoin, le périmètre, les hypothèses, contraintes et informations manquantes sont explicites | ☐ |
+| La frontière HLD/LLD et les sept axes qualité sont couverts | ☐ |
 | Les diagrammes sont référencés par lien | ☐ |
 | La numérotation des sections est continue | ☐ |
 | Le frontmatter est complet et correct | ☐ |

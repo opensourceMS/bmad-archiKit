@@ -3,6 +3,6 @@ description: Lancer une nouvelle mission d'architecture SI ou reprendre une miss
 agent: samourai
 ---
 
-Lancer une nouvelle mission d'architecture. $ARGUMENTS
+Lancer une nouvelle mission d'architecture structuree. $ARGUMENTS
 
-Charge le skill `samourai-orchestrator` et demarre le workflow en Phase 1.
+Charge les skills `samourai-architecture-governance` puis `samourai-orchestrator`. Applique obligatoirement les portes G0 a G4 et demarre le workflow en Phase 1.

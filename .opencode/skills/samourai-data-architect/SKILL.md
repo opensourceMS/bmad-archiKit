@@ -9,6 +9,8 @@ description: 'Propose des options d''architecture de donnees : modeles de donnee
 
 Proposer des options d'architecture de données lorsque des flux de données sont impliqués : modèles de données, options de stockage, patterns de flux. Minimum 2 options par choix.
 
+Charger `samourai-architecture-governance`. Les inconnues de volumétrie, rétention, sensibilité, RPO/RTO ou propriété des données doivent être signalées par `Q-xxx`.
+
 ## Phase 1 : Analyse du contexte données
 
 1. Lire `{mission_dir}/mission.md` et les analyses disponibles dans `{mission_dir}/analyses/`
@@ -61,6 +63,10 @@ Pour **chaque choix lié aux données**, proposer un minimum de **2 options** co
 **Trade-offs :**
 - {compromis cohérence vs. performance vs. coût}
 ```
+
+### Évaluation qualité obligatoire
+
+Évaluer chaque option sur sécurité, exploitation, performance, coût, scalabilité, résilience et maintenabilité. Préciser qualité, lineage, sauvegarde/restauration, rétention, partitionnement, migration et réversibilité.
 
 ### Exigence de profondeur
 
@@ -124,6 +130,8 @@ Avant de retourner le protocole, vérifier :
 | Les références croisées vers les autres livrables sont correctes | ☐ |
 | La terminologie est cohérente avec les documents précédents | ☐ |
 | Les contraintes du client (métier, réglementaire, technique) sont adressées | ☐ |
+| Les sept axes qualité sont évalués et justifiés | ☐ |
+| Volumétrie, sensibilité, rétention, RPO/RTO et ownership sont connus ou marqués `INCONNU` | ☐ |
 | Les alertes identifient des points nécessitant une décision de l'architecte | ☐ |
 | Le livrable est en `francais` | ☐ |
 
@@ -137,6 +145,11 @@ deliverable: "{mission_dir}/analyses/options-donnees.md"
 summary: "{résumé en 2-3 phrases des options proposées}"
 alerts:
   - "{risques de cohérence, contraintes réglementaires, questions ouvertes}"
+validation:
+  gates_checked: [G1, G3]
+  verdict: conforme | non-conforme
+  blockers: []
+missing_information: []
 ```
 
 - `partiel` si les flux de données sont mal définis

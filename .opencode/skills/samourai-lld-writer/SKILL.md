@@ -9,6 +9,8 @@ description: 'Produit un document Low-Level Design detaillant contrats d''API, m
 
 Produire un document Low-Level Design détaillant les spécifications techniques de chaque composant : contrats d'API, modèles de données, diagrammes de séquence et configuration.
 
+Charger `samourai-architecture-governance`. Le LLD doit être une traduction implémentable et traçable du HLD et des ADR, sans rouvrir silencieusement une décision.
+
 ## Execution
 
 ### Cohérence inter-agents
@@ -32,7 +34,7 @@ Si le HLD n'existe pas, retourner `status: échec` avec alerte « HLD requis ava
 
 ### Étape 3 : Rédaction du LLD
 
-Charger le template depuis `.agents/skills/samourai-lld-writer/assets/lld-template.md`.
+Charger le template depuis `.opencode/skills/samourai-lld-writer/assets/lld-template.md`.
 
 Remplir le template :
 
@@ -41,6 +43,8 @@ Remplir le template :
 3. **Modèles de données** — Schémas, entités, relations, contraintes d'intégrité.
 4. **Diagrammes de séquence** — Flux détaillés par référence aux fichiers `.mmd`.
 5. **Détails de configuration** — Paramètres clés, variables d'environnement, seuils.
+6. **Vérification qualité** — Contrôles concrets de sécurité, exploitation, performance, coût, scalabilité, résilience et maintenabilité.
+7. **Traçabilité** — Chaque composant et choix détaillé référence le HLD et l'ADR correspondante.
 
 ### Exigence de profondeur
 
@@ -57,7 +61,7 @@ Utiliser le **Write tool** pour créer le fichier.
 
 ### Mode mise à jour
 
-En mode mise à jour (Phase 5) : lire la version existante, modifier uniquement les sections impactées, mettre à jour le frontmatter (`updated: {date}`, `status: mis-à-jour`), ajouter `_Modifié le {date} — Raison : {raison}_` en début de section modifiée, vérifier la cohérence globale.
+En mode mise à jour (Phase 5) : lire la version existante, modifier uniquement les sections impactées, mettre à jour le frontmatter (`updated: {date}`, `status: draft`), ajouter `_Modifié le {date} — Raison : {raison}_` en début de section modifiée, vérifier la cohérence globale et relancer la revue.
 
 ### Checklist de validation avant retour
 
@@ -69,6 +73,9 @@ En mode mise à jour (Phase 5) : lire la version existante, modifier uniquement 
 | La numérotation des sections est continue | ☐ |
 | Le frontmatter est complet et correct | ☐ |
 | Le document est exploitable en l'état (pas de placeholder {variable} résiduel) | ☐ |
+| Chaque composant est traçable vers le HLD et une ADR | ☐ |
+| Les sept axes qualité ont des paramètres et tests vérifiables | ☐ |
+| Les écarts ou inconnues sont signalés par `Q-xxx` | ☐ |
 | Le contenu est en `francais` | ☐ |
 
 ### Étape 5 : Retour
@@ -79,6 +86,11 @@ deliverable: "{mission_dir}/lld/lld.md"
 summary: "LLD produit — {n} composants spécifiés."
 alerts:
   - "{alertes éventuelles}"
+validation:
+  gates_checked: [G2, G3, G4]
+  verdict: conforme | non-conforme
+  blockers: []
+missing_information: []
 ```
 
 ## Règles

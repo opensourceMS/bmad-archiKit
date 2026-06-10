@@ -9,6 +9,8 @@ description: 'Assemble un Dossier d''Architecture Technique complet et coherent 
 
 Assembler un Dossier d'Architecture Technique complet et cohérent à partir du contexte mission, des analyses d'architecture, des ADR, des matrices et des diagrammes produits par les autres agents.
 
+Charger `samourai-architecture-governance`. Le DAT consolide les preuves des portes G0-G3 mais ne remplace ni les ADR ni le verdict du reviewer.
+
 ## Execution
 
 ### Cohérence inter-agents
@@ -44,6 +46,8 @@ Remplir chaque section du template :
 6. **Risques** — Référencer le document : `Voir [Analyse des risques](../risques/risques.md)`. Ne pas dupliquer.
 7. **Diagrammes** — Index des diagrammes avec liens.
 8. **Annexes** — Références aux matrices et documents complémentaires.
+9. **Attributs qualité** — Synthèse obligatoire sécurité, exploitation, performance, coût, scalabilité, résilience et maintenabilité avec cibles et preuves.
+10. **Informations manquantes et validation** — Questions `Q-xxx`, risques majeurs, conditions et dernier verdict disponible.
 
 ### Exigence de profondeur
 
@@ -65,7 +69,7 @@ Utiliser le **Write tool** pour créer le fichier.
 
 ### Mode mise à jour
 
-En mode mise à jour (Phase 5) : lire la version existante, modifier uniquement les sections impactées, mettre à jour le frontmatter (`updated: {date}`, `status: mis-à-jour`), ajouter `_Modifié le {date} — Raison : {raison}_` en début de section modifiée, vérifier la cohérence globale.
+En mode mise à jour (Phase 5) : lire la version existante, modifier uniquement les sections impactées, mettre à jour le frontmatter (`updated: {date}`, `status: draft`), ajouter `_Modifié le {date} — Raison : {raison}_` en début de section modifiée, vérifier la cohérence globale et relancer la revue.
 
 ### Checklist de validation avant retour
 
@@ -77,6 +81,9 @@ En mode mise à jour (Phase 5) : lire la version existante, modifier uniquement 
 | La numérotation des sections est continue | ☐ |
 | Le frontmatter est complet et correct | ☐ |
 | Le document est exploitable en l'état (pas de placeholder {variable} résiduel) | ☐ |
+| Le cadrage G0, les sept axes qualité et les informations manquantes sont visibles | ☐ |
+| Chaque décision structurante référence une matrice et une ADR | ☐ |
+| Les risques majeurs affichent leur statut de couverture et les bloqueurs ne sont pas masqués | ☐ |
 | Le contenu est en `francais` | ☐ |
 
 ### Étape 5 : Retour
@@ -86,9 +93,14 @@ Retourner le protocole standardisé :
 ```yaml
 status: succès | partiel | échec
 deliverable: "{mission_dir}/dat/dat.md"
-summary: "DAT assemblé avec {n} sections complètes sur 8."
+summary: "DAT assemblé avec {n} sections complètes."
 alerts:
   - "{sections incomplètes ou inputs manquants}"
+validation:
+  gates_checked: [G0, G1, G2, G3]
+  verdict: conforme | non-conforme
+  blockers: []
+missing_information: []
 ```
 
 ## Règles

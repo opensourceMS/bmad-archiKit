@@ -4,12 +4,33 @@ mission: "{mission}"
 agent: "samourai-lld-writer"
 version: "{version}"
 auteur: "{auteur}"
-date: "{date}"
+created: "{date}"
+updated: "{date}"
 status: draft
 classification: "{confidentiel|interne|public}"
 ---
 
 # Low-Level Design — {sujet}
+
+## 0. Traçabilité et limites
+
+### 0.1 Références HLD et ADR
+
+| Élément LLD | Composant HLD | ADR | Exigence / risque couvert |
+|-------------|---------------|-----|---------------------------|
+| {composant} | {HLD §x} | {ADR-NNN} | {exigence/R-xxx} |
+
+### 0.2 Hypothèses, contraintes et informations manquantes
+
+| ID | Type | Description | Impact implémentation | Action |
+|----|------|-------------|-----------------------|--------|
+| H-001 | Hypothèse | {description} | {impact} | {vérification} |
+| C-001 | Contrainte | {description} | {impact} | {respect/écart} |
+| Q-001 | Information manquante | {question} | {impact} | {responsable/date} |
+
+### 0.3 Hors périmètre LLD
+
+{Décisions non stabilisées, composants externes et détails volontairement exclus.}
 
 ## 1. Prérequis système
 
@@ -196,3 +217,22 @@ classification: "{confidentiel|interne|public}"
 | 6 | Backup testé et fonctionnel | {OK/KO/N/A} | {commentaire} |
 | 7 | Tests de charge réalisés | {OK/KO/N/A} | {commentaire} |
 | 8 | Documentation opérationnelle à jour | {OK/KO/N/A} | {commentaire} |
+
+### 12.1 Vérification des attributs qualité
+
+| Axe obligatoire | Paramètre / mécanisme LLD | Test ou preuve | Cible | Statut |
+|-----------------|---------------------------|----------------|-------|--------|
+| Sécurité | {configuration/contrôle} | {test/audit} | {cible} | {OK/KO} |
+| Exploitation | {logs/métriques/runbook} | {exercice} | {cible} | {OK/KO} |
+| Performance | {timeout/pool/cache} | {test de charge} | {cible} | {OK/KO} |
+| Coût | {ressources/licences} | {estimation} | {budget} | {OK/KO} |
+| Scalabilité | {autoscaling/partitionnement} | {test capacité} | {cible} | {OK/KO} |
+| Résilience | {retry/circuit breaker/backup} | {chaos/PRA} | {RTO/RPO} | {OK/KO} |
+| Maintenabilité | {modularité/tests/mise à jour} | {quality gate} | {cible} | {OK/KO} |
+
+### 12.2 État de validation
+
+- **Écarts au HLD/ADR :** {aucun ou liste}
+- **Risques Élevés/Critiques non couverts :** {aucun ou liste}
+- **Informations bloquantes :** {aucune ou Q-xxx}
+- **Avis du rédacteur :** {conforme/non conforme pour revue, jamais VALIDE}

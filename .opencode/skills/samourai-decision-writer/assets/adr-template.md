@@ -2,8 +2,10 @@
 title: "ADR-{NNN} — {titre de la décision}"
 mission: "{mission}"
 agent: "samourai-decision-writer"
-date: "{date}"
-status: "{proposé|accepté|déprécié|remplacé}"
+created: "{date}"
+updated: "{date}"
+status: draft
+decision_status: proposé
 domaine: "{domaine}"
 supersedes: "{ADR-XXX ou N/A}"
 ---
@@ -12,7 +14,7 @@ supersedes: "{ADR-XXX ou N/A}"
 
 ## Statut
 
-{proposé|accepté|déprécié|remplacé}
+Proposé
 
 {Si remplacé, indiquer : Remplacé par ADR-{XXX}.}
 
@@ -27,6 +29,20 @@ supersedes: "{ADR-XXX ou N/A}"
 ### Contexte technique
 
 {Décrire les contraintes techniques, l'état actuel du système, et pourquoi une décision architecturale est nécessaire maintenant.}
+
+## Drivers de décision
+
+| Driver | Priorité | Critère de succès | Source |
+|--------|----------|-------------------|--------|
+| {driver} | {haute/moyenne/faible} | {mesure} | {mission/H-xxx/C-xxx} |
+
+## Hypothèses et contraintes
+
+| ID | Type | Description | Impact sur la décision | Statut |
+|----|------|-------------|------------------------|--------|
+| H-001 | Hypothèse | {description} | {impact} | {confirmée/à confirmer} |
+| C-001 | Contrainte | {description} | {impact} | {active/levée} |
+| Q-001 | Information manquante | {question} | {impact} | {bloquante/non bloquante} |
 
 ---
 
@@ -61,11 +77,14 @@ supersedes: "{ADR-XXX ou N/A}"
 ## Matrice de décision
 
 | Critère | Poids | Option A | Option B | Option C |
-|---------|-------|---------|---------|---------|
-| {critère 1} | {1-5} | {score /5} | {score /5} | {score /5} |
-| {critère 2} | {1-5} | {score /5} | {score /5} | {score /5} |
-| {critère 3} | {1-5} | {score /5} | {score /5} | {score /5} |
-| {critère 4} | {1-5} | {score /5} | {score /5} | {score /5} |
+|---------|-------|----------|----------|----------|
+| Sécurité | {1-5} | {score /5 + justification} | {score /5 + justification} | {score /5 + justification} |
+| Exploitation | {1-5} | {score /5 + justification} | {score /5 + justification} | {score /5 + justification} |
+| Performance | {1-5} | {score /5 + justification} | {score /5 + justification} | {score /5 + justification} |
+| Coût | {1-5} | {score /5 + justification} | {score /5 + justification} | {score /5 + justification} |
+| Scalabilité | {1-5} | {score /5 + justification} | {score /5 + justification} | {score /5 + justification} |
+| Résilience | {1-5} | {score /5 + justification} | {score /5 + justification} | {score /5 + justification} |
+| Maintenabilité | {1-5} | {score /5 + justification} | {score /5 + justification} | {score /5 + justification} |
 | **Total pondéré** | | **{total}** | **{total}** | **{total}** |
 
 ---
@@ -98,10 +117,31 @@ supersedes: "{ADR-XXX ou N/A}"
 
 ## Risques associés
 
-| Risque | Probabilité | Impact | Mitigation |
-|--------|------------|--------|-----------|
-| {risque 1} | {faible/moyen/élevé} | {faible/moyen/critique} | {action} |
-| {risque 2} | {probabilité} | {impact} | {action} |
+| ID | Risque | Criticité | Mitigation | Statut de couverture | Responsable | Échéance | Preuve |
+|----|--------|-----------|------------|----------------------|-------------|----------|--------|
+| R-001 | {risque} | {criticité} | {action} | {couvert/accepté/en cours/ouvert} | {rôle} | {date} | {preuve} |
+
+## Évaluation des attributs qualité
+
+| Axe | Impact de la décision | Mesure / preuve | Risque résiduel |
+|-----|-----------------------|-----------------|-----------------|
+| Sécurité | {impact} | {preuve} | {risque} |
+| Exploitation | {impact} | {preuve} | {risque} |
+| Performance | {impact} | {preuve} | {risque} |
+| Coût | {impact} | {preuve} | {risque} |
+| Scalabilité | {impact} | {preuve} | {risque} |
+| Résilience | {impact} | {preuve} | {risque} |
+| Maintenabilité | {impact} | {preuve} | {risque} |
+
+## Conditions de validation
+
+| Condition | Type | Responsable | Échéance | Preuve attendue | Bloquante |
+|-----------|------|-------------|----------|-----------------|-----------|
+| {condition} | {test/mitigation/information/approbation} | {rôle} | {date} | {preuve} | {oui/non} |
+
+## Réversibilité
+
+{Décrire les déclencheurs de remise en cause, la stratégie de rollback ou migration, les dépendances de sortie et le coût estimé.}
 
 ---
 

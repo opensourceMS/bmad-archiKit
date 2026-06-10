@@ -9,6 +9,8 @@ description: 'Produit une analyse structuree des risques, contraintes et hypothe
 
 Produire une analyse structurée des risques, contraintes et hypothèses liés à l'architecture, avec évaluation de probabilité, impact et stratégies de mitigation.
 
+Charger `samourai-architecture-governance`. Cet agent est responsable de G3. Il ne valide pas l'architecture, mais il doit déclarer comme bloqueur tout risque Élevé/Critique non couvert.
+
 ## Cohérence inter-agents
 
 Avant de produire : lire `{mission_dir}/analyses/`, `{mission_dir}/adr/` et `{mission_dir}/matrices/`, vérifier la cohérence avec les ADR et options retenues, maintenir la terminologie, référencer par lien, croiser les risques avec les contraintes des autres agents.
@@ -51,7 +53,12 @@ Pour chaque risque, fournir une fiche structurée :
 | **Stratégie de mitigation** | Actions concrètes pour réduire le risque (minimum 3 lignes) |
 | **Risque résiduel** | Risque restant après mitigation |
 | **Responsable suggéré** | Rôle ou équipe responsable de la mitigation |
+| **Échéance** | Date ou jalon de couverture |
+| **Statut de couverture** | couvert / accepté / en cours / ouvert |
+| **Preuve attendue** | Test, audit, configuration, décision ou document démontrant la couverture |
 | **Lien ADR** | Référence à l'ADR ou décision ayant introduit ce risque |
+
+Un statut `couvert` exige une preuve disponible. Un statut `accepté` exige un responsable nommé, une justification, une date d'expiration et un plan de contingence. Pour une criticité Élevée ou Critique, `en cours` et `ouvert` sont bloquants.
 
 ### 3.2 Matrice de criticité
 
@@ -101,6 +108,10 @@ Actions de mitigation ordonnées par criticité, avec échéancier :
 |----------|--------|---------------|-------------|-------------------|
 | P1       | {action} | R-{NNN}      | {rôle}      | {délai}           |
 ```
+
+### 3.6 Informations manquantes
+
+Recenser les `Q-xxx` qui empêchent de mesurer la probabilité, l'impact ou l'efficacité d'une mitigation. Indiquer si chaque information est bloquante pour G3.
 
 ### Exigence de profondeur
 
@@ -166,13 +177,23 @@ sources:
 ## 7. Synthèse et recommandations
 
 {Points d'attention majeurs, vision consolidée des risques, recommandations pour l'architecte}
+
+## 8. Informations manquantes
+
+{Tableau Q-xxx avec impact, caractère bloquant, responsable et échéance}
+
+## 9. Avis G3
+
+- **Risques Élevés/Critiques non couverts :** {liste ou aucun}
+- **Statut G3 :** {conforme/non conforme}
+- **Bloqueurs à transmettre au reviewer :** {R-xxx/Q-xxx}
 ```
 
 Utiliser le **Write tool** pour créer le fichier.
 
 ### Mode mise à jour
 
-En mode mise à jour (Phase 5) : lire la version existante de `risques.md`, identifier les risques impactés et modifier uniquement les fiches concernées, ajouter les nouveaux risques (numérotation continue), reclasser la criticité, mettre à jour le frontmatter (`updated: {date}`, `status: mis-à-jour`), ajouter `_Modifié le {date} — Raison : {raison}_`, recalculer la matrice de criticité.
+En mode mise à jour (Phase 5) : lire la version existante de `risques.md`, identifier les risques impactés et modifier uniquement les fiches concernées, ajouter les nouveaux risques (numérotation continue), reclasser la criticité, mettre à jour le frontmatter (`updated: {date}`, `status: draft`), ajouter `_Modifié le {date} — Raison : {raison}_`, recalculer la matrice de criticité et relancer la revue.
 
 ## Phase 5 : Validation et retour
 
@@ -190,6 +211,9 @@ Avant de retourner le protocole, vérifier :
 | La terminologie est cohérente avec les documents précédents | ☐ |
 | Les contraintes réglementaires applicables sont couvertes | ☐ |
 | Le plan d'actions est ordonné par criticité | ☐ |
+| Chaque risque a un statut de couverture, une échéance et une preuve attendue | ☐ |
+| Chaque risque Élevé/Critique ouvert ou en cours est déclaré bloquant | ☐ |
+| Les acceptations de risque ont responsable, justification, expiration et contingence | ☐ |
 | Le livrable est en francais | ☐ |
 
 Si un critère n'est pas satisfait, retourner `status: partiel` avec l'explication.
@@ -203,6 +227,15 @@ summary: "{n} risques identifiés ({m} critiques, {p} élevés), {k} contraintes
 alerts:
   - "{risques critiques nécessitant une décision immédiate de l'architecte}"
   - "{hypothèses non vérifiables sans input supplémentaire}"
+validation:
+  gates_checked: [G3]
+  verdict: conforme | non-conforme
+  blockers:
+    - "{R-xxx Élevé/Critique non couvert ou Q-xxx bloquante}"
+missing_information:
+  - id: Q-xxx
+    question: "{information nécessaire}"
+    blocking: true | false
 ```
 
 - `partiel` si certaines analyses d'agents sont manquantes et limitent la couverture des risques
@@ -212,6 +245,7 @@ alerts:
 
 - Chaque risque doit avoir probabilité, impact, mitigation et responsable.
 - Les risques critiques doivent être signalés en alerte et détaillés en profondeur.
+- Les risques Élevés/Critiques `ouvert` ou `en cours` doivent aussi être retournés dans `validation.blockers`.
 - Ne jamais inventer de risques non fondés — chaque risque doit être traçable à un composant, une décision ou une contrainte.
 - Référencer les ADR par lien : `Voir [ADR-001](../adr/adr-001.md)`.
 - Contenu en francais.

@@ -21,4 +21,4 @@ Produire une note de cadrage synthetique couvrant : objectifs, perimetre, contra
 
 ## Instructions
 
-Charge le skill `samourai-cadrage-writer` pour les instructions detaillees du workflow.
+Charge d'abord `samourai-architecture-governance`, puis `samourai-cadrage-writer`. Le cadrage doit couvrir G0 et signaler toute information bloquante.

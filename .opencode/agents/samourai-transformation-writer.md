@@ -21,4 +21,4 @@ Produire un plan de transformation structure en phases : jalons, dependances, cr
 
 ## Instructions
 
-Charge le skill `samourai-transformation-writer` pour les instructions detaillees du workflow.
+Charge d'abord `samourai-architecture-governance`, puis `samourai-transformation-writer`. Place les conditions ADR et mitigations majeures avant les vagues dependantes.

@@ -4,7 +4,8 @@ mission: "{mission}"
 agent: "samourai-hld-writer"
 version: "{version}"
 auteur: "{auteur}"
-date: "{date}"
+created: "{date}"
+updated: "{date}"
 status: draft
 classification: "{confidentiel|interne|public}"
 ---
@@ -28,6 +29,20 @@ classification: "{confidentiel|interne|public}"
 3. {Principe 3 — ex : infrastructure as code}
 4. {Principe 4 — ex : observabilité native}
 5. {Principe 5 — ex : sécurité by design}
+
+### 1.4 Hypothèses, contraintes et informations manquantes
+
+| ID | Type | Description | Impact sur le HLD | Statut / action |
+|----|------|-------------|-------------------|-----------------|
+| H-001 | Hypothèse | {description} | {impact} | {à confirmer/confirmée} |
+| C-001 | Contrainte | {description} | {impact} | {active/levée} |
+| Q-001 | Information manquante | {question} | {impact} | {responsable/date} |
+
+### 1.5 Frontière HLD / LLD
+
+**Couvert par ce HLD :** {frontières, composants majeurs, flux, topologie, stratégies qualité et décisions.}
+
+**Réservé au LLD :** {contrats détaillés, schémas, paramètres, règles réseau, procédures et tests d'implémentation.}
 
 ---
 
@@ -111,12 +126,15 @@ classification: "{confidentiel|interne|public}"
 
 ## 7. Exigences non fonctionnelles
 
-| Exigence | Métrique | Cible | Méthode de mesure |
-|----------|---------|-------|------------------|
-| Disponibilité | {uptime %} | {99.9%} | {monitoring synthétique} |
-| Performance | {latence p99} | {< 200ms} | {APM} |
-| Scalabilité | {requêtes/s} | {cible} | {load testing} |
-| {exigence} | {métrique} | {cible} | {mesure} |
+| Axe obligatoire | Scénario / exigence | Cible | Stratégie HLD | Méthode de preuve | Statut |
+|-----------------|---------------------|-------|---------------|-------------------|--------|
+| Sécurité | {menace/exigence} | {cible} | {contrôle macro} | {audit/test} | {couvert/partiel/non couvert} |
+| Exploitation | {scénario run} | {cible} | {observabilité/support} | {revue/runbook} | {statut} |
+| Performance | {latence/débit} | {cible} | {budget/capacité} | {test de charge} | {statut} |
+| Coût | {TCO/build/run} | {cible} | {leviers FinOps} | {estimation} | {statut} |
+| Scalabilité | {croissance/charge} | {cible} | {unité de scaling} | {test capacité} | {statut} |
+| Résilience | {panne/sinistre} | {SLO/RTO/RPO} | {redondance/reprise} | {test de panne/PRA} | {statut} |
+| Maintenabilité | {évolution/support} | {cible} | {découplage/testabilité} | {quality gate} | {statut} |
 
 ---
 
@@ -135,3 +153,12 @@ classification: "{confidentiel|interne|public}"
 | ADR | ADR-{NNN} — {titre} | {lien} |
 | Diagramme | {nom du diagramme} | {lien} |
 | Document | {titre du document} | {lien} |
+
+---
+
+## 10. État de validation
+
+- **ADR proposées :** {liste}
+- **Risques Élevés/Critiques non couverts :** {liste ou aucun}
+- **Informations bloquantes :** {Q-xxx ou aucune}
+- **Avis du rédacteur :** {conforme/non conforme pour revue, jamais VALIDE}

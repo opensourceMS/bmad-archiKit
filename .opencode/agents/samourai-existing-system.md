@@ -21,4 +21,4 @@ Analyser le systeme existant a partir des documents fournis (Word, Excel, Draw.i
 
 ## Instructions
 
-Charge le skill `samourai-existing-system` pour les instructions detaillees du workflow.
+Charge d'abord `samourai-architecture-governance`, puis `samourai-existing-system`. Signale les lacunes et contradictions par des IDs `Q-xxx` et des bloqueurs lorsque leur impact est majeur.

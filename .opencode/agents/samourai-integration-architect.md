@@ -19,7 +19,8 @@ Proposer des options d'architecture d'integration pour les flux inter-systemes :
 1. Tu communiques et produis tes livrables en francais
 2. Tu analyses les flux entre systemes et proposes des patterns adaptes
 3. Tu retournes un protocole structure (status, deliverable, summary, alerts)
+4. Tu evalues chaque option sur les sept axes obligatoires et signales les informations manquantes
 
 ## Instructions
 
-Charge le skill `samourai-integration-architect` pour les instructions detaillees du workflow.
+Charge d'abord `samourai-architecture-governance`, puis `samourai-integration-architect` pour les instructions detaillees du workflow.

@@ -13,7 +13,10 @@ import argparse
 import os
 import re
 import sys
-import yaml
+try:
+    import yaml
+except ImportError:  # Le parsing minimal suffit pour les métadonnées d'export.
+    yaml = None
 from pathlib import Path
 from docx import Document
 from docx.shared import Pt, Inches, RGBColor, Cm
@@ -34,7 +37,18 @@ def strip_frontmatter(text):
             fm_text = text[3:end].strip()
             body = text[end + 3:].strip()
             try:
-                fm = yaml.safe_load(fm_text) or {}
+                if yaml is not None:
+                    fm = yaml.safe_load(fm_text) or {}
+                else:
+                    fm = {}
+                    for line in fm_text.splitlines():
+                        if ":" not in line or line.startswith((" ", "-")):
+                            continue
+                        key, value = line.split(":", 1)
+                        value = value.strip().strip('"\'')
+                        if value.isdigit():
+                            value = int(value)
+                        fm[key.strip()] = value
             except Exception:
                 fm = {}
             return fm, body
@@ -188,7 +202,13 @@ def add_markdown_content(doc, md_text):
     return stats
 
 
-def build_cover_page(doc, mission_meta, title_override=None, subtitle_override=None):
+def build_cover_page(
+    doc,
+    mission_meta,
+    title_override=None,
+    subtitle_override=None,
+    validation_notice=None,
+):
     """Generate a professional cover page."""
     title = title_override or mission_meta.get("title", "Dossier d'Architecture")
     mission_name = mission_meta.get("mission", "")
@@ -205,6 +225,14 @@ def build_cover_page(doc, mission_meta, title_override=None, subtitle_override=N
     if subtitle_override:
         sub = doc.add_heading(subtitle_override, level=1)
         sub.alignment = WD_ALIGN_PARAGRAPH.CENTER
+
+    if validation_notice:
+        warning = doc.add_paragraph()
+        warning.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        run = warning.add_run(validation_notice)
+        run.bold = True
+        run.font.size = Pt(16)
+        run.font.color.rgb = RGBColor(0xB0, 0x00, 0x20)
 
     doc.add_paragraph()
     doc.add_paragraph()
@@ -255,7 +283,7 @@ def discover_sections(mission_dir):
         ("contexte-metier", "Contexte metier"),
         ("options-solution", "Options d'architecture solution"),
         ("options-securite", "Options de securite"),
-        ("options-infra", "Options d'infrastructure"),
+        ("options-cloud-infra", "Options cloud et infrastructure"),
         ("options-donnees", "Options donnees"),
     ]
     analyses_dir = md / "analyses"
@@ -307,11 +335,41 @@ def discover_sections(mission_dir):
             sections.append(("Plan de transformation", f))
 
     # Rapport de revue (last analysis)
-    revue = analyses_dir / "rapport-revue.md" if analyses_dir.is_dir() else None
-    if revue and revue.exists():
-        sections.append(("Rapport de revue", revue))
+    revue = md / "revue" / "rapport-revue.md"
+    if revue.exists():
+        sections.append(("Rapport de validation", revue))
 
     return sections
+
+
+def load_review_gate(mission_dir):
+    """Return the review gate metadata used to authorize a final export."""
+    review_path = mission_dir / "revue" / "rapport-revue.md"
+    if not review_path.is_file():
+        return {
+            "path": review_path,
+            "verdict": "ABSENT",
+            "blockers": None,
+            "major_uncovered_risks": None,
+            "final_allowed": False,
+        }
+
+    frontmatter, _ = strip_frontmatter(review_path.read_text(encoding="utf-8"))
+    verdict = str(frontmatter.get("verdict", "ABSENT")).strip().upper()
+    blockers = frontmatter.get("blockers")
+    major_uncovered = frontmatter.get("major_uncovered_risks")
+    final_allowed = (
+        verdict in {"VALIDE", "VALIDE SOUS CONDITIONS"}
+        and blockers == 0
+        and major_uncovered == 0
+    )
+    return {
+        "path": review_path,
+        "verdict": verdict,
+        "blockers": blockers,
+        "major_uncovered_risks": major_uncovered,
+        "final_allowed": final_allowed,
+    }
 
 
 # ---------------------------------------------------------------------------
@@ -328,6 +386,11 @@ def main():
     parser.add_argument("--no-adr", action="store_true", help="Exclure les ADR")
     parser.add_argument("--no-diagrams", action="store_true", help="Exclure les diagrammes")
     parser.add_argument("--no-changelog", action="store_true", help="Exclure le changelog")
+    parser.add_argument(
+        "--draft",
+        action="store_true",
+        help="Autoriser un export de travail explicitement marqué non validé",
+    )
     args = parser.parse_args()
 
     mission_dir = Path(args.mission_dir).resolve()
@@ -343,7 +406,27 @@ def main():
         mission_meta = fm
 
     mission_name = mission_meta.get("mission", mission_dir.name)
-    output_path = Path(args.output) if args.output else mission_dir / f"{mission_name}-Complet.docx"
+    review_gate = load_review_gate(mission_dir)
+    if not review_gate["final_allowed"] and not args.draft:
+        print(
+            "ERREUR: export final refusé. "
+            f"Verdict={review_gate['verdict']}, bloqueurs={review_gate['blockers']}, "
+            f"risques_majeurs_non_couverts={review_gate['major_uncovered_risks']}. "
+            "Utiliser --draft uniquement pour un document de travail non validé.",
+            file=sys.stderr,
+        )
+        sys.exit(2)
+
+    default_name = (
+        f"{mission_name}-BROUILLON-NON-VALIDE.docx"
+        if args.draft
+        else f"{mission_name}-Complet.docx"
+    )
+    output_path = Path(args.output) if args.output else mission_dir / default_name
+    if args.draft and "BROUILLON-NON-VALIDE" not in output_path.stem.upper():
+        output_path = output_path.with_name(
+            f"{output_path.stem}-BROUILLON-NON-VALIDE{output_path.suffix or '.docx'}"
+        )
 
     # Create document (with reference template if provided)
     if args.reference and Path(args.reference).exists():
@@ -391,7 +474,21 @@ def main():
         toc_titles.append(f"{next_num}. Changelog")
 
     # --- Cover page ---
-    build_cover_page(doc, mission_meta, args.title, args.subtitle)
+    validation_notice = None
+    if args.draft:
+        validation_notice = (
+            "ARCHITECTURE NON VALIDÉE — DOCUMENT DE TRAVAIL\n"
+            f"Verdict : {review_gate['verdict']}\n"
+            f"Bloqueurs : {review_gate['blockers']} — "
+            f"Risques majeurs non couverts : {review_gate['major_uncovered_risks']}"
+        )
+    build_cover_page(
+        doc,
+        mission_meta,
+        args.title,
+        args.subtitle,
+        validation_notice=validation_notice,
+    )
 
     # --- TOC ---
     build_toc_placeholder(doc, toc_titles)
