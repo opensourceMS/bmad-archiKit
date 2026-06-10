@@ -1,0 +1,138 @@
+---
+name: samourai-doc-exporter
+description: 'Consolide tous les livrables Markdown d''une mission en un document DOCX professionnel avec page de garde, table des matieres et styles corporates.'
+---
+
+# Samourai ArchiKit — Export DOCX
+
+## Overview
+
+Consolider tous les livrables Markdown d'une mission en un document DOCX professionnel unique, avec page de garde, table des matières, styles corporates, et inclusion des ADR et diagrammes.
+
+## Phase 1 : Identifier la mission
+
+Si l'utilisateur n'a pas spécifié de mission :
+1. Lister les missions disponibles dans `{project-root}/_bmad-output/missions/`
+2. Demander à l'utilisateur laquelle exporter
+
+Sinon, valider que le répertoire mission existe.
+
+## Phase 2 : Inventorier les livrables
+
+Scanner le workspace de la mission pour identifier tous les artefacts disponibles :
+
+```
+{mission_dir}/
+├── mission.md           → Métadonnées (titre, date, statut)
+├── changelog.md         → Journal des modifications
+├── analyses/            → Contexte métier, options architecture
+├── dat/                 → Dossier d'Architecture Technique
+├── hld/                 → High Level Design
+├── lld/                 → Low Level Design
+├── note-cadrage/        → Note de cadrage
+├── adr/                 → Architecture Decision Records
+├── risques/             → Analyse des risques
+├── matrices/            → Matrices de conformité
+├── diagrammes/          → Diagrammes Mermaid (.mmd)
+├── backlog/             → Backlog de transformation
+└── plan-transformation/ → Plan de transformation
+```
+
+Construire la liste ordonnée des fichiers à inclure en suivant cet ordre :
+
+1. Page de garde (générée automatiquement depuis `mission.md`)
+2. Table des matières (placeholder Word)
+3. Note de cadrage (si présente)
+4. Contexte métier
+5. Analyses d'options (solution, sécurité, infrastructure, données)
+6. Analyse des risques
+7. DAT
+8. HLD
+9. LLD
+10. Backlog / Plan de transformation
+11. ADR (tous les fichiers `ADR-*.md`, triés)
+12. Diagrammes Mermaid (tous les `.mmd`, inclus comme blocs code)
+13. Changelog
+
+## Phase 3 : Générer le DOCX
+
+Exécuter le script Python d'export :
+
+```bash
+{venv}/bin/python3 .agents/skills/samourai-doc-exporter/assets/export_docx.py \
+  --mission-dir "{mission_dir}" \
+  --output "{mission_dir}/{mission_name}-Complet.docx" \
+  --reference "{workflow.reference_docx}"
+```
+
+Le script :
+- Charge le template `reference.docx` pour les styles (si présent)
+- Génère la page de garde depuis les métadonnées `mission.md`
+- Insère un placeholder TDM (à générer dans Word via Références > Table des matières)
+- Parcourt chaque fichier Markdown dans l'ordre défini
+- Convertit le Markdown en éléments Word : titres, paragraphes, tableaux, listes, blocs de code, citations
+- Supprime les frontmatter YAML
+- Inclut les ADR avec séparateurs visuels
+- Inclut les diagrammes Mermaid comme blocs code monospace
+- Insère le changelog en fin de document
+- Ajoute des sauts de page entre les sections principales
+
+## Phase 4 : Rapport d'export
+
+Après génération, présenter le résultat :
+
+```
+Export terminé
+
+| Métrique | Valeur |
+|----------|--------|
+| Fichier  | {chemin du DOCX} |
+| Taille   | {taille} Ko |
+| Sections | {nombre de sections} |
+| ADR      | {nombre d'ADR} |
+| Diagrammes | {nombre de diagrammes} |
+| Tableaux | {nombre de tableaux} |
+
+Prochaines étapes :
+1. Ouvrir le DOCX dans Word
+2. Générer la Table des matières : Références > Table des matières
+3. Vérifier la mise en page et les sauts de page
+4. Exporter en PDF si nécessaire
+```
+
+## Configuration
+
+Le script accepte les options suivantes :
+
+| Option | Description | Défaut |
+|--------|-------------|--------|
+| `--mission-dir` | Chemin du répertoire mission | Requis |
+| `--output` | Chemin du fichier DOCX de sortie | `{mission_dir}/{mission_name}-Complet.docx` |
+| `--reference` | Template DOCX pour les styles | `{workflow.reference_docx}` |
+| `--title` | Titre de la page de garde | Extrait de `mission.md` |
+| `--subtitle` | Sous-titre | Extrait du contexte mission |
+| `--no-adr` | Exclure les ADR | `false` |
+| `--no-diagrams` | Exclure les diagrammes | `false` |
+| `--no-changelog` | Exclure le changelog | `false` |
+
+## Dépendances
+
+- Python 3.10+
+- `python-docx` (installé dans le venv du projet)
+- Venv attendu : `/tmp/opencode/venv/bin/python3`
+
+## Limitations connues
+
+- La table des matières est un placeholder — elle doit être générée manuellement dans Word
+- Les diagrammes Mermaid sont inclus comme texte code, pas comme images rendues
+- Les diagrammes Draw.io sont embarqués en images PNG si un fichier `.png` de même nom existe dans `{mission_dir}/diagrammes/`. Sinon, un placeholder textuel est inséré avec les instructions pour exporter manuellement.
+- Le PDF doit être généré depuis Word (pas de conversion automatique)
+
+## Export des diagrammes Draw.io en images
+
+Le script cherche automatiquement pour chaque fichier `.drawio` un fichier `.png` de même nom dans le même répertoire :
+- `c4-contexte.drawio` → cherche `c4-contexte.png`
+- Si le PNG existe, il est embarqué en image (largeur 6 pouces, centré) avec une légende
+- Si le PNG n'existe pas, un message indique comment l'exporter manuellement
+
+L'orchestrateur (étape 6.2) est responsable de générer ces PNG avant de lancer l'export DOCX, via le MCP Draw.io, le CLI drawio, ou un export manuel.

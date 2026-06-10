@@ -6,5 +6,6 @@
       "command": ["npx", "-y", "drawio-mcp-server", "--editor"],
       "enabled": true
     }
-  }
+  },
+  "instructions": ["AGENTS.md"]
 }
