@@ -1,0 +1,185 @@
+<mxfile host="app.diagrams.net" modified="2026-06-11T00:00:00.000Z" agent="samourai-archikit" version="24.7.17">
+  <diagram id="page-1" name="Flux reseau Cassandra RHEL 9">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- Zone Applicative -->
+        <mxCell id="zone-app" value="Zone Applicative" style="swimlane;startSize=25;whiteSpace=wrap;html=1;fillColor=#fce4ec;strokeColor=#c62828;fontSize=12;fontStyle=1;verticalAlign=top;rounded=1;container=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="30" y="30" width="300" height="260" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="node-app1" value="App 1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8bbd0;strokeColor=#ad1457;fontSize=11;" vertex="1" parent="zone-app">
+          <mxGeometry x="30" y="40" width="110" height="50" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="node-app2" value="App 2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8bbd0;strokeColor=#ad1457;fontSize=11;" vertex="1" parent="zone-app">
+          <mxGeometry x="160" y="40" width="110" height="50" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="node-cqlsh" value="cqlsh" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8bbd0;strokeColor=#ad1457;fontSize=11;" vertex="1" parent="zone-app">
+          <mxGeometry x="90" y="120" width="110" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- VLAN-DATA -->
+        <mxCell id="zone-vlan-data" value="VLAN-DATA" style="swimlane;startSize=25;whiteSpace=wrap;html=1;fillColor=#e3f2fd;strokeColor=#1976d2;fontSize=12;fontStyle=1;verticalAlign=top;rounded=1;container=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="380" y="30" width="200" height="260" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="node-fw-data" value="firewalld&#xa;Regles CQL" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#bbdefb;strokeColor=#1565c0;fontSize=10;verticalAlign=middle;" vertex="1" parent="zone-vlan-data">
+          <mxGeometry x="30" y="80" width="140" height="70" as="geometry"/>
+        </mxCell>
+
+        <!-- Cluster Cassandra -->
+        <mxCell id="zone-cluster" value="Cluster Cassandra" style="swimlane;startSize=25;whiteSpace=wrap;html=1;fillColor=#e8f5e9;strokeColor=#4caf50;fontSize=12;fontStyle=1;verticalAlign=top;rounded=1;container=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="630" y="30" width="360" height="460" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="group-r1" value="Rack 1" style="swimlane;startSize=20;whiteSpace=wrap;html=1;fillColor=#c8e6c9;strokeColor=#2e7d32;fontSize=10;fontStyle=1;verticalAlign=top;rounded=1;container=1;collapsible=0;" vertex="1" parent="zone-cluster">
+          <mxGeometry x="20" y="40" width="150" height="170" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="node-c01" value="cass-01" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#a5d6a7;strokeColor=#2e7d32;fontSize=10;" vertex="1" parent="group-r1">
+          <mxGeometry x="20" y="30" width="110" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="node-c02" value="cass-02" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#a5d6a7;strokeColor=#2e7d32;fontSize=10;" vertex="1" parent="group-r1">
+          <mxGeometry x="20" y="90" width="110" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="group-r2" value="Rack 2" style="swimlane;startSize=20;whiteSpace=wrap;html=1;fillColor=#c8e6c9;strokeColor=#2e7d32;fontSize=10;fontStyle=1;verticalAlign=top;rounded=1;container=1;collapsible=0;" vertex="1" parent="zone-cluster">
+          <mxGeometry x="190" y="40" width="150" height="170" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="node-c03" value="cass-03" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#a5d6a7;strokeColor=#2e7d32;fontSize=10;" vertex="1" parent="group-r2">
+          <mxGeometry x="20" y="30" width="110" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="node-c04" value="cass-04" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#a5d6a7;strokeColor=#2e7d32;fontSize=10;" vertex="1" parent="group-r2">
+          <mxGeometry x="20" y="90" width="110" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="group-r3" value="Rack 3" style="swimlane;startSize=20;whiteSpace=wrap;html=1;fillColor=#c8e6c9;strokeColor=#2e7d32;fontSize=10;fontStyle=1;verticalAlign=top;rounded=1;container=1;collapsible=0;" vertex="1" parent="zone-cluster">
+          <mxGeometry x="100" y="240" width="150" height="110" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="node-c05" value="cass-05" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#a5d6a7;strokeColor=#2e7d32;fontSize=10;" vertex="1" parent="group-r3">
+          <mxGeometry x="20" y="30" width="110" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- VLAN-CLUSTER -->
+        <mxCell id="zone-vlan-cluster" value="VLAN-CLUSTER" style="swimlane;startSize=25;whiteSpace=wrap;html=1;fillColor=#e8f5e9;strokeColor=#388e3c;fontSize=12;fontStyle=1;verticalAlign=top;rounded=1;container=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="30" width="200" height="200" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="node-fw-gossip" value="firewalld&#xa;Regles Gossip&#xa;7001/tcp" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c8e6c9;strokeColor=#2e7d32;fontSize=10;verticalAlign=middle;" vertex="1" parent="zone-vlan-cluster">
+          <mxGeometry x="30" y="50" width="140" height="70" as="geometry"/>
+        </mxCell>
+
+        <!-- VLAN-MGMT -->
+        <mxCell id="zone-vlan-mgmt" value="VLAN-MGMT" style="swimlane;startSize=25;whiteSpace=wrap;html=1;fillColor=#fff3e0;strokeColor=#f57c00;fontSize=12;fontStyle=1;verticalAlign=top;rounded=1;container=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="270" width="200" height="200" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="node-fw-mgmt" value="firewalld&#xa;Regles Admin&#xa;9103,22/tcp" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe0b2;strokeColor=#e65100;fontSize=10;verticalAlign=middle;" vertex="1" parent="zone-vlan-mgmt">
+          <mxGeometry x="30" y="50" width="140" height="70" as="geometry"/>
+        </mxCell>
+
+        <!-- Zone Monitoring -->
+        <mxCell id="zone-monitoring" value="Zone Monitoring" style="swimlane;startSize=25;whiteSpace=wrap;html=1;fillColor=#e1bee7;strokeColor=#7b1fa2;fontSize=12;fontStyle=1;verticalAlign=top;rounded=1;container=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="30" y="530" width="550" height="170" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="node-prometheus" value="Prometheus" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ce93d8;strokeColor=#6a1b9a;fontSize=11;" vertex="1" parent="zone-monitoring">
+          <mxGeometry x="20" y="50" width="140" height="50" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="node-grafana" value="Grafana" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ce93d8;strokeColor=#6a1b9a;fontSize=11;" vertex="1" parent="zone-monitoring">
+          <mxGeometry x="190" y="50" width="140" height="50" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="node-alertmanager" value="Alertmanager" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ce93d8;strokeColor=#6a1b9a;fontSize=11;" vertex="1" parent="zone-monitoring">
+          <mxGeometry x="360" y="50" width="140" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- Zone Sauvegarde -->
+        <mxCell id="zone-backup" value="Zone Sauvegarde" style="swimlane;startSize=25;whiteSpace=wrap;html=1;fillColor=#f3e5f5;strokeColor=#9c27b0;fontSize=12;fontStyle=1;verticalAlign=top;rounded=1;container=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="30" y="740" width="300" height="130" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="node-medusa" value="Medusa" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1bee7;strokeColor=#6a1b9a;fontSize=11;" vertex="1" parent="zone-backup">
+          <mxGeometry x="80" y="50" width="140" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- Zone Admin -->
+        <mxCell id="zone-admin" value="Zone Admin" style="swimlane;startSize=25;whiteSpace=wrap;html=1;fillColor=#eceff1;strokeColor=#607d8b;fontSize=12;fontStyle=1;verticalAlign=top;rounded=1;container=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="380" y="740" width="300" height="130" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="node-bastion" value="Bastion SSH" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#cfd8dc;strokeColor=#455a64;fontSize=11;" vertex="1" parent="zone-admin">
+          <mxGeometry x="20" y="50" width="120" height="50" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="node-ntp" value="NTP" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#cfd8dc;strokeColor=#455a64;fontSize=11;" vertex="1" parent="zone-admin">
+          <mxGeometry x="160" y="50" width="120" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- Edges : Apps vers VLAN-DATA (CQL TLS 1.3) -->
+        <mxCell id="edge-app1-vlandata" value="CQL TLS 1.3&#xa;9142/tcp" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=9;fontColor=#1565c0;endArrow=block;" edge="1" source="node-app1" target="node-fw-data" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="edge-app2-vlandata" value="CQL TLS 1.3&#xa;9142/tcp" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=9;fontColor=#1565c0;endArrow=block;" edge="1" source="node-app2" target="node-fw-data" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="edge-cqlsh-vlandata" value="CQL TLS 1.3&#xa;9142/tcp" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=9;fontColor=#1565c0;endArrow=block;" edge="1" source="node-cqlsh" target="node-fw-data" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- VLAN-DATA vers Cluster -->
+        <mxCell id="edge-vlandata-c01" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=9;endArrow=block;strokeColor=#1976d2;" edge="1" source="node-fw-data" target="node-c01" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="edge-vlandata-c03" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=9;endArrow=block;strokeColor=#1976d2;" edge="1" source="node-fw-data" target="node-c03" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Cluster vers VLAN-CLUSTER (Gossip TLS) -->
+        <mxCell id="edge-c01-gossip" value="Gossip TLS&#xa;7001/tcp" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=9;fontColor=#388e3c;startArrow=classic;endArrow=classic;" edge="1" source="node-c01" target="node-fw-gossip" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="edge-c03-gossip" value="Gossip TLS&#xa;7001/tcp" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=9;fontColor=#388e3c;startArrow=classic;endArrow=classic;" edge="1" source="node-c03" target="node-fw-gossip" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="edge-c05-gossip" value="Gossip TLS&#xa;7001/tcp" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=9;fontColor=#388e3c;startArrow=classic;endArrow=classic;" edge="1" source="node-c05" target="node-fw-gossip" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Monitoring vers VLAN-MGMT vers noeuds -->
+        <mxCell id="edge-prom-mgmt" value="Prometheus&#xa;9103/tcp" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=8 8;fontSize=9;fontColor=#7b1fa2;endArrow=block;" edge="1" source="node-prometheus" target="node-fw-mgmt" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="edge-mgmt-c01" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=8 8;fontSize=9;endArrow=block;strokeColor=#f57c00;" edge="1" source="node-fw-mgmt" target="node-c01" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Medusa vers noeuds (SFTP) -->
+        <mxCell id="edge-medusa-c01" value="SFTP&#xa;22/tcp" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=8 8;fontSize=9;fontColor=#6a1b9a;endArrow=block;" edge="1" source="node-medusa" target="node-c01" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Bastion vers noeuds (SSH) -->
+        <mxCell id="edge-bastion-c01" value="SSH&#xa;22/tcp" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=8 8;fontSize=9;fontColor=#455a64;endArrow=block;" edge="1" source="node-bastion" target="node-c01" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

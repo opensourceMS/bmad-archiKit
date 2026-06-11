@@ -24,6 +24,17 @@ Piloter une mission d'architecture sans produire lui-même les analyses spécial
 | **Garde-fous** | Aucun agent producteur ne valide son travail ; seul `samourai-reviewer` rend G4. |
 | **Exemple minimal** | Revues architecture, sécurité et exploitation en parallèle, puis consolidation. |
 
+## Interaction utilisateur
+
+Toute clarification ou décision demandée à l'utilisateur utilise obligatoirement le tool natif `question`. Ne jamais écrire une question en texte libre dans le chat lorsque ce tool est disponible.
+
+- Regrouper les questions liées dans un même appel, avec un intitulé court et des options explicites.
+- Autoriser une réponse personnalisée lorsque les options ne couvrent pas nécessairement le besoin.
+- Poser uniquement les questions qui modifient une décision, le périmètre ou un risque majeur.
+- Les sub-agents ne questionnent pas directement l'utilisateur : ils remontent leurs informations manquantes `Q-xxx` à l'orchestrateur.
+- Après la réponse, reporter la valeur confirmée et mettre à jour ou clôturer la `Q-xxx` correspondante dans `mission.md`.
+- Si le tool `question` est indisponible ou refusé, signaler explicitement ce blocage ; ne pas le contourner silencieusement par une question conversationnelle.
+
 ## Références à charger
 
 | Référence | Quand la charger |

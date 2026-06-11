@@ -55,7 +55,9 @@ Une valeur inconnue est écrite `INCONNU — à confirmer`. Ne jamais créer une
 
 ## Clarification et activation
 
-Poser uniquement les questions qui changent une décision ou un risque majeur. Une question bloquante reste dans `mission.md` même si le mode autonome poursuit les travaux indépendants.
+Utiliser obligatoirement le tool `question` pour toute clarification adressée à l'utilisateur. Ne jamais poser ces questions en texte libre dans le chat. Regrouper les questions liées et ne poser que celles qui changent une décision, le périmètre ou un risque majeur.
+
+Une question bloquante reste dans `mission.md` tant qu'elle n'a pas reçu de réponse, même si le mode autonome poursuit les travaux indépendants. Après réponse, reporter la valeur confirmée et mettre à jour le statut de la `Q-xxx` correspondante.
 
 Consulter `agent-registry.md`, appliquer les conditions d'activation, mettre à jour `agents_actifs`, le checkpoint et le changelog. Les agents obligatoires d'une architecture cible ne peuvent pas être retirés.
 
