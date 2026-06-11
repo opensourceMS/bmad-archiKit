@@ -7,6 +7,41 @@ description: Reliable, workflow-driven PDF processing: render → verify → ope
 
 This skill is designed for **reliable, workflow-driven** PDF work: **render -> verify -> operate -> re-render verify**.
 
+## Usage contract
+
+| Field | Requirement |
+|---|---|
+| **Trigger** | A PDF must be read, extracted, compared, edited, redacted, generated, converted, or visually verified. |
+| **Primary objective** | Perform one bounded PDF operation and provide deterministic or visual evidence of the result. |
+| **Scope** | PDF extraction, forms, OCR, redaction, conversion, comparison, preflight, and rendering. |
+| **Out of scope** | Architecture reasoning, validating the truth of document content, or using PDF as the default authoring format for long structured documents. |
+| **Required inputs** | Source PDF or requested content, requested operation, pages or fields concerned, output format, and confidentiality constraints. |
+| **Stop and escalate** | Stop when the requested pages, redaction targets, passwords, or source artifact are missing; flag unreadable scans or renderer failures explicitly. |
+| **Stable output** | Requested PDF or extraction, verification evidence, missing information, limitations, open points, and confidence level. |
+| **Acceptance criteria** | The requested operation is complete, page count and intended content are preserved, sensitive data checks pass where applicable, and final pages are rendered and inspected. |
+| **Guardrails** | Never infer successful redaction from hidden text alone; never invent OCR content; separate extracted facts from interpretation. |
+| **Example trigger** | "Anonymiser ce rapport PDF et prouver qu'aucune donnée personnelle ne reste extractible." |
+
+## Output protocol
+
+```yaml
+status: succès | partiel | bloqué | échec
+deliverable: "<final PDF or extraction path>"
+summary: "<operation and result>"
+facts: []
+assumptions: []
+recommendations: []
+validation:
+  technical_checks: réussis | échec | indisponibles
+  render: réussi | échec | indisponible
+  visual_inspection: réussie | échec | indisponible
+evidence: []
+missing_information: []
+open_points: []
+confidence: faible | moyen | élevé
+alerts: []
+```
+
 ## Before you touch PDFs: should this be DOCX/PPTX instead?
 
 Even if the user asks for a PDF deliverable, the best workflow is often:

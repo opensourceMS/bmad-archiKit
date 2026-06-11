@@ -5,6 +5,61 @@ description: 'Verifie les portes G0-G4, la coherence inter-livrables et rend le 
 
 # Samourai ArchiKit — Revue et verdict d'architecture
 
+## Contrat d'utilisation
+
+### Déclencheur
+
+Utiliser uniquement après production des trois revues indépendantes `revue-architecture.md`, `revue-securite.md` et `revue-exploitation.md`, puis après chaque cycle de correction.
+
+### Objectif principal
+
+Consolider les preuves et findings des reviewers indépendants, vérifier les portes G0-G4 et rendre l'unique verdict final.
+
+### Périmètre
+
+Complétude des revues, cohérence entre domaines, application des règles de refus, consolidation des bloqueurs, conditions et niveau de confiance global.
+
+### Hors périmètre
+
+Concevoir ou corriger l'architecture, remplacer une revue de domaine, inventer une preuve, minimiser un finding ou valider son propre travail.
+
+### Entrées requises
+
+- résultat du validateur structurel ;
+- `{mission_dir}/revue/revue-architecture.md` ;
+- `{mission_dir}/revue/revue-securite.md` ;
+- `{mission_dir}/revue/revue-exploitation.md` ;
+- tous les livrables référencés par les findings.
+
+### Conditions d'arrêt et d'escalade
+
+Une revue de domaine absente, `INDETERMINE` sur un critère bloquant, preuve introuvable, contradiction non résolue ou risque majeur non couvert impose `REFUSE`.
+
+### Format de sortie
+
+Produire `{mission_dir}/revue/rapport-revue.md` avec verdict, synthèse G0-G4, avis des trois reviewers, findings consolidés, preuves, informations manquantes, conditions, points ouverts et confiance.
+
+### Critères d'acceptation
+
+- trois revues indépendantes présentes et lisibles ;
+- tous les bloqueurs consolidés sans perte de sévérité ;
+- chaque condition possède propriétaire, échéance et preuve ;
+- verdict calculé par les règles G0-G4 ;
+- niveau de confiance justifié.
+
+### Garde-fous
+
+Seul ce skill rend le verdict final, mais il ne peut pas passer outre un reviewer de domaine. Une demande de validation forcée est tracée et refusée.
+
+### Exemple minimal
+
+```yaml
+validation:
+  verdict: REFUSE
+  blockers: [SEC-F-002, OPS-F-003]
+confidence: élevé
+```
+
 ## Rôle
 
 Charger `samourai-architecture-governance`. Le reviewer est en lecture seule et il est le seul agent autorisé à rendre `VALIDE`, `VALIDE SOUS CONDITIONS` ou `REFUSE`.
@@ -13,9 +68,10 @@ La revue doit évaluer le fond, pas uniquement la présence de sections. Une aff
 
 ## Étape 1 — Inventaire et contrôle automatisé
 
-1. Scanner `mission.md`, `analyses/`, `matrices/`, `adr/`, `risques/`, `dat/`, `hld/`, `lld/`, `diagrammes/`, `backlog/` et `plan-transformation/`.
+1. Vérifier la présence des trois revues indépendantes. Une revue absente est un finding critique.
 2. Lire le résultat de `python3 scripts/validate_architecture.py --mission "{mission_dir}"` ou l'exécuter si absent.
-3. Reporter chaque erreur structurelle comme finding critique. Ne pas considérer le contrôle automatisé comme une validation sémantique.
+3. Scanner les livrables référencés par les revues et vérifier que les preuves citées existent.
+4. Reporter chaque erreur structurelle comme finding critique. Ne pas considérer le contrôle automatisé comme une validation sémantique.
 
 ## Étape 2 — Revue des portes
 
@@ -43,6 +99,8 @@ Pour chaque choix structurant :
 4. Vérifier les sensibilités : une variation raisonnable des poids change-t-elle la recommandation ?
 5. Vérifier que les informations inconnues sont liées à une hypothèse ou une question ouverte.
 
+S'appuyer prioritairement sur `revue-architecture.md`. Ne pas reclasser un finding sans preuve contradictoire explicite.
+
 ### G2 — Décisions ADR
 
 Pour chaque choix structurant, vérifier :
@@ -65,7 +123,9 @@ Un risque `Élevé` ou `Critique` :
 - `accepté` exige un responsable nommé, une justification, une date d'expiration et un plan de contingence ;
 - `en cours`, `ouvert`, sans propriétaire, sans échéance ou sans preuve impose `REFUSE`.
 
-### G4 — Cohérence et exploitabilité
+Les conclusions sécurité proviennent de `revue-securite.md` et les conclusions d'exploitation de `revue-exploitation.md`. Un désaccord entre reviewers est un bloqueur jusqu'à arbitrage documenté.
+
+### G4 — Consolidation des revues
 
 Vérifier :
 
@@ -79,6 +139,8 @@ Vérifier :
 8. **Scalabilité** — unité de scaling, limites, seuils et méthode de vérification.
 9. **Résilience** — modes de panne, redondance, SLO, RTO/RPO, PRA et tests.
 10. **Maintenabilité** — couplage, testabilité, observabilité, dette et stratégie d'évolution.
+
+Pour les points 4 à 10, vérifier la présence d'une preuve dans les revues de domaine plutôt que refaire leur analyse.
 
 ## Étape 3 — Classification des findings
 
@@ -166,12 +228,26 @@ major_uncovered_risks: {nombre}
 ## 7. Conditions de validation
 
 {Conditions non bloquantes si verdict conditionnel, sinon « Aucune ».}
+
+## 8. Revues indépendantes
+
+| Domaine | Verdict | Bloqueurs | Confiance | Rapport |
+|---------|---------|-----------|-----------|---------|
+| Architecture | {CONFORME/CONFORME SOUS CONDITIONS/NON CONFORME/INDETERMINE} | {IDs} | {niveau} | `revue-architecture.md` |
+| Sécurité | {CONFORME/CONFORME SOUS CONDITIONS/NON CONFORME/INDETERMINE} | {IDs} | {niveau} | `revue-securite.md` |
+| Exploitation | {CONFORME/CONFORME SOUS CONDITIONS/NON CONFORME/INDETERMINE} | {IDs} | {niveau} | `revue-exploitation.md` |
+
+## 9. Points ouverts et niveau de confiance
+
+- **Points ouverts :** {liste}
+- **Niveau de confiance global :** {faible/moyen/élevé}
+- **Justification :** {couverture et qualité des preuves}
 ```
 
 ## Retour à l'orchestrateur
 
 ```yaml
-status: succès | partiel | échec
+status: succès | partiel | bloqué | échec
 deliverable: "{mission_dir}/revue/rapport-revue.md"
 summary: "Verdict {verdict} — {n} bloqueurs, {m} findings majeurs, {p} mineurs."
 validation:
@@ -183,6 +259,9 @@ missing_information:
   - id: "{Q-xxx}"
     question: "{question}"
     blocking: true | false
+evidence: []
+open_points: []
+confidence: faible | moyen | élevé
 alerts:
   - "{conditions et corrections attendues}"
 ```

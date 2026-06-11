@@ -1,178 +1,102 @@
 ---
 name: samourai-business-context
-description: 'Analyse le contexte metier de la mission : objectifs business, contraintes client, parties prenantes et recherche technique adaptee au domaine.'
+description: 'Analyse les objectifs metier, parties prenantes, capacites et impacts organisationnels d une mission deja cadree.'
 ---
 
-# Samourai ArchiKit — Analyse du contexte métier
+# Samourai ArchiKit — Contexte métier
 
-## Overview
+## Contrat d'utilisation
 
-Analyser le contexte métier de la mission pour produire une synthèse structurée : objectifs business, contraintes client, parties prenantes, et recherche technique adaptée au domaine.
+### Déclencheur
 
-Charger `samourai-architecture-governance`. Cet agent est responsable de la première évaluation G0 et doit rendre les inconnues visibles, sans les remplacer par des suppositions implicites.
+Utiliser après `samourai-mission-framing`, pour toute mission dont la décision d'architecture doit être reliée à une valeur métier, des utilisateurs ou une organisation.
 
-## Phase 1 : Extraction du contexte
+### Objectif principal
 
-À partir du prompt de l'orchestrateur et de `{mission_dir}/mission.md` :
+Expliquer pourquoi le changement est nécessaire, qui est affecté et quels résultats métier doivent guider les décisions.
 
-1. **Objectifs business** — Identifier les objectifs stratégiques et opérationnels du client
-2. **Parties prenantes** — Identifier les acteurs clés (sponsors, utilisateurs, équipes techniques)
-3. **Contraintes client** — Budget, délais, ressources, legacy, organisation
-4. **Domaine métier** — Secteur d'activité et ses spécificités
-5. **Besoin et succès** — Problème, utilisateurs, valeur, objectifs mesurables et critères d'acceptation métier
-6. **Périmètre** — Inclus, exclus, interfaces, dépendances et responsabilités externes
-7. **Hypothèses** — IDs `H-xxx`, fondement, impact si fausse et méthode de vérification
-8. **Contraintes** — IDs `C-xxx`, type, impact architectural et caractère bloquant
-9. **Informations manquantes** — IDs `Q-xxx`, impact, criticité, responsable et échéance
-10. **Niveau de conception** — HLD, LLD ou les deux, avec frontière explicite
-11. **Exigences qualité** — Cibles connues ou inconnues sur les sept axes obligatoires
+### Périmètre
 
-## Phase 2 : Recherche technique contextuelle
+- objectifs métier et indicateurs de résultat ;
+- parties prenantes, responsabilités et conflits d'intérêt ;
+- capacités métier, processus et parcours impactés ;
+- calendrier, budget, compétences et gouvernance organisationnelle ;
+- contexte réglementaire métier confirmé par des sources.
 
-Utiliser le **WebFetch tool** pour rechercher :
+### Hors périmètre
 
-1. **Best practices** de la technologie cible (patterns d'architecture, anti-patterns)
-2. **Contraintes connues** (limites, incompatibilités, dépendances)
-3. **Patterns de déploiement** adaptés au contexte
+- cadrage G0 complet, confié à `samourai-mission-framing` ;
+- recherche comparative de technologies ;
+- conception de solution, sécurité, data, intégration ou infrastructure ;
+- validation ou ADR.
 
-### Adaptation au domaine métier
+### Entrées requises
 
-Adapter la recherche selon le domaine identifié :
+- `mission.md` et `analyses/cadrage-mission.md` ;
+- documents métier et comptes rendus disponibles ;
+- liste des parties prenantes connue.
 
-| Domaine | Réglementation | Focus recherche |
-|---------|---------------|-----------------|
-| Banque/Finance | PCI-DSS, DORA, RGPD | Sécurité transactions, conformité, auditabilité |
-| Santé | HIPAA, HDS, RGPD | Protection données santé, hébergement certifié |
-| Retail/E-commerce | RGPD, PCI-DSS | Scalabilité, pics de charge, paiement sécurisé |
-| Industrie | IEC 62443, RGPD | OT/IT convergence, temps réel, résilience |
-| Télécom | RGPD, directive NIS2 | Haute disponibilité, latence, volumétrie |
-| Secteur public | RGS, RGPD, SecNumCloud | Souveraineté, hébergement qualifié, accessibilité |
+### Conditions d'arrêt et d'escalade
 
-## Phase 3 : Production du livrable
+Retourner `partiel` lorsque le sponsor, la valeur attendue ou les critères de succès métier sont inconnus. Ne pas inventer de réglementation applicable : créer `Q-xxx` et demander confirmation.
 
-Écrire le fichier `{mission_dir}/analyses/contexte-metier.md` :
+### Format de sortie
 
-```markdown
----
-title: "Analyse du contexte métier"
-mission: "{mission_name}"
-agent: "samourai-business-context"
-created: {date}
-updated: {date}
-status: draft
----
+Produire `{mission_dir}/analyses/contexte-metier.md` avec résumé exécutif, faits, objectifs, parties prenantes, capacités/processus, contraintes organisationnelles, hypothèses, informations manquantes, risques métier, recommandations aux architectes, points ouverts et niveau de confiance.
 
-# Analyse du contexte métier
+### Critères d'acceptation
 
-## 1. Besoin et résultats attendus
+- objectifs reliés à des métriques ou explicitement marqués inconnus ;
+- parties prenantes et décideurs identifiés ;
+- faits et hypothèses séparés ;
+- chaque réglementation citée possède une source ;
+- aucune recommandation technologique ;
+- points ouverts et niveau de confiance présents.
 
-{Problème, utilisateurs, valeur attendue, objectifs mesurables et critères de succès.}
+### Garde-fous
 
-## 2. Périmètre
+Ne pas confondre préférence d'une partie prenante et contrainte. Ne pas présenter une hypothèse métier comme un fait. Ne pas conclure que l'architecture est valide.
 
-### 2.1 Dans le périmètre
-
-{Éléments inclus}
-
-### 2.2 Hors périmètre
-
-{Éléments exclus}
-
-### 2.3 Interfaces et dépendances
-
-{Systèmes, fournisseurs, équipes et prérequis externes}
-
-## 3. Parties prenantes
-
-| Rôle | Responsabilité | Impact |
-|------|---------------|--------|
-| {rôle} | {responsabilité} | {impact sur l'architecture} |
-
-## 4. Hypothèses
-
-| ID | Hypothèse | Fondement | Impact si fausse | Vérification | Responsable |
-|----|-----------|-----------|------------------|--------------|-------------|
-| H-001 | {hypothèse} | {source} | {impact} | {action/date} | {rôle} |
-
-## 5. Contraintes
-
-| ID | Type | Description | Impact architectural | Bloquante |
-|----|------|-------------|----------------------|-----------|
-| C-001 | {type} | {contrainte} | {impact} | {oui/non} |
-
-- **Budget :** {si connu}
-- **Délais :** {si connu}
-- **Ressources :** {compétences disponibles}
-- **Legacy :** {systèmes existants à prendre en compte}
-- **Organisation :** {structure équipes, gouvernance}
-
-## 6. Informations manquantes
-
-| ID | Information / question | Impact | Criticité | Responsable | Échéance |
-|----|------------------------|--------|-----------|-------------|----------|
-| Q-001 | {question ou Aucune} | {impact} | {bloquante/majeure/mineure} | {rôle} | {date} |
-
-## 7. Niveau de conception
-
-- **HLD attendu :** {oui/non et contenu}
-- **LLD attendu :** {oui/non et contenu}
-- **Frontière :** {détails macro HLD vs spécifications LLD}
-
-## 8. Exigences qualité
-
-| Axe | Exigence / scénario | Cible | Source ou hypothèse | Statut |
-|-----|---------------------|-------|----------------------|--------|
-| Sécurité | {exigence} | {cible ou INCONNU} | {source/H-xxx/Q-xxx} | {défini/à confirmer} |
-| Exploitation | {exigence} | {cible ou INCONNU} | {source/H-xxx/Q-xxx} | {statut} |
-| Performance | {exigence} | {cible ou INCONNU} | {source/H-xxx/Q-xxx} | {statut} |
-| Coût | {exigence} | {cible ou INCONNU} | {source/H-xxx/Q-xxx} | {statut} |
-| Scalabilité | {exigence} | {cible ou INCONNU} | {source/H-xxx/Q-xxx} | {statut} |
-| Résilience | {exigence} | {cible ou INCONNU} | {source/H-xxx/Q-xxx} | {statut} |
-| Maintenabilité | {exigence} | {cible ou INCONNU} | {source/H-xxx/Q-xxx} | {statut} |
-
-## 9. Contexte réglementaire
-
-{Réglementations applicables selon le domaine}
-
-## 10. Recherche technique
-
-### 10.1 Best practices — {technologie cible}
-
-{Résultats de la recherche}
-
-### 10.2 Contraintes et incompatibilités
-
-{Limites identifiées}
-
-### 10.3 Patterns de déploiement recommandés
-
-{Patterns adaptés au contexte}
-
-## 11. Synthèse G0 et alertes
-
-{Statut de G0, informations bloquantes, points d'attention pour les agents suivants. Ne jamais rendre un verdict final.}
-```
-
-## Phase 4 : Retour à l'orchestrateur
-
-Retourner le protocole standardisé :
+### Exemple minimal
 
 ```yaml
-status: succès | partiel | échec
+facts:
+  - id: F-010
+    statement: "Le délai moyen de traitement est de 48 heures."
+    source: "input/kpi-service.md"
+assumptions:
+  - id: H-010
+    statement: "Les équipes support resteront organisées en heures ouvrées."
+recommendations:
+  - "Évaluer l'impact d'une astreinte avant toute option 24/7."
+confidence: moyen
+```
+
+## Analyse attendue
+
+1. Reformuler le problème métier sans proposer de solution.
+2. Relier objectifs, utilisateurs, parcours et capacités métier.
+3. Identifier sponsors, décideurs, exploitants et populations impactées.
+4. Distinguer contraintes réelles, préférences et hypothèses.
+5. Identifier les conflits entre coût, délai, qualité de service et conformité.
+6. Produire les critères métier que les matrices de décision devront reprendre.
+
+## Protocole de retour
+
+```yaml
+status: succès | partiel | bloqué | échec
 deliverable: "{mission_dir}/analyses/contexte-metier.md"
-summary: "{résumé en 2-3 phrases de l'analyse}"
-alerts:
-  - "{incohérences, hypothèses, questions pour l'architecte}"
+summary: "{résumé factuel}"
+facts: []
+assumptions: []
+recommendations: []
 validation:
   gates_checked: [G0]
   verdict: conforme | non-conforme
-  blockers:
-    - "{Q-xxx bloquante ou []}"
-missing_information:
-  - id: Q-xxx
-    question: "{information requise}"
-    blocking: true | false
+  blockers: []
+evidence: []
+missing_information: []
+open_points: []
+confidence: faible | moyen | élevé
+alerts: []
 ```
-
-- `partiel` si des informations clés manquent ; elles doivent être listées dans `missing_information`
-- `échec` si le contexte est insuffisant pour produire une analyse exploitable

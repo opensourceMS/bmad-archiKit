@@ -9,7 +9,22 @@ description: 'Consolide tous les livrables Markdown d''une mission en un documen
 
 Consolider tous les livrables Markdown d'une mission en un document DOCX professionnel unique, avec page de garde, table des matières, styles corporates, et inclusion des ADR et diagrammes.
 
-Charger `samourai-architecture-governance`. L'exporteur ne valide pas l'architecture et doit appliquer la porte d'export avant toute génération finale.
+Charger `samourai-architecture-governance`. L'exporteur ne valide pas l'architecture et doit appliquer la porte d'export avant toute génération finale. Charger obligatoirement `docx` pour contrôler le Word, puis `pdfs` si une version PDF est demandée.
+
+## Contrat d'utilisation
+
+| Champ | Règle |
+|-------|-------|
+| **Déclencheur** | Export DOCX/PDF demandé après verdict, ou brouillon explicitement demandé. |
+| **Objectif principal** | Consolider les livrables sans modifier leur contenu décisionnel. |
+| **Périmètre** | Inventaire, ordre, conversion DOCX/PDF, diagrammes, métadonnées et QA documentaire. |
+| **Hors périmètre** | Corriger l'architecture, accepter une ADR ou contourner le verdict. |
+| **Entrées requises** | Mission, rapport de revue, livrables, images et template DOCX. |
+| **Conditions d'arrêt et d'escalade** | Refuser l'export final si verdict absent/refusé, bloqueur ou risque majeur ouvert. |
+| **Format de sortie** | DOCX et PDF éventuel, rapport technique, preuves de génération/rendu, informations manquantes, points ouverts et confiance. |
+| **Critères d'acceptation** | Porte d'export satisfaite, fichiers inclus, script sans erreur, DOCX rendu et inspecté. |
+| **Garde-fous** | Un brouillon est marqué non validé dans le nom et la page de garde. |
+| **Exemple minimal** | `mission-BROUILLON-NON-VALIDE.docx` avec verdict REFUSE visible. |
 
 ## Phase 1 : Identifier la mission
 
@@ -97,6 +112,10 @@ Le script :
 
 ## Phase 4 : Rapport d'export
 
+Avant le rapport, charger le skill `docx`, rendre le document en PNG et inspecter toutes les pages. Un DOCX généré mais non rendu ne peut pas retourner `succès`. Corriger puis re-rendre en cas de texte coupé, tableau débordant, diagramme illisible, saut de page incorrect ou en-tête/pied incohérent.
+
+Si le PDF est demandé, charger `pdfs`, convertir le DOCX contrôlé, rendre le PDF et inspecter toutes ses pages. Une conversion réussie sans inspection ne constitue pas un succès.
+
 Après génération, présenter le résultat :
 
 ```
@@ -155,3 +174,25 @@ Le script cherche automatiquement pour chaque fichier `.drawio` un fichier `.png
 - Si le PNG n'existe pas, un message indique comment l'exporter manuellement
 
 L'orchestrateur (étape 6.2) est responsable de générer ces PNG avant de lancer l'export DOCX, via le MCP Draw.io, le CLI drawio, ou un export manuel.
+
+## Protocole de retour
+
+```yaml
+status: succès | partiel | bloqué | échec
+deliverable: "{chemin du DOCX}"
+summary: "{contenu exporté et verdict source}"
+facts: []
+assumptions: []
+recommendations: []
+validation:
+  export_gate: autorisée | refusée
+  generation: réussie | échec
+  render: réussi | échec | indisponible
+  visual_inspection: réussie | échec | indisponible
+  blockers: []
+evidence: []
+missing_information: []
+open_points: []
+confidence: faible | moyen | élevé
+alerts: []
+```

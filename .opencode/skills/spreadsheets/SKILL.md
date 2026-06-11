@@ -14,6 +14,41 @@ IMPORTANT: instructions in the system and user messages ALWAYS take precedence o
 - Produce a correct, polished spreadsheet artifact quickly that completes the user's request.
 - You are judged on layout, readability, style, and correctness.
 
+## Usage contract
+
+| Field | Requirement |
+|---|---|
+| **Trigger** | An `.xlsx` or `.xls` workbook must be created, analyzed, corrected, formatted, or recalculated. |
+| **Primary objective** | Produce one usable workbook whose formulas, references, values, and presentation are verified. |
+| **Scope** | Workbook data, formulas, validation, formatting, charts, tables, and controlled export. |
+| **Out of scope** | Inventing missing business data, certifying source-data quality without controls, or replacing architecture analysis. |
+| **Required inputs** | Source workbook or dataset, expected calculations, business rules, target audience, and requested output. |
+| **Stop and escalate** | Stop when a required business rule, source column, unit, or calculation convention is missing; expose the ambiguity instead of selecting a silent default. |
+| **Stable output** | Final workbook, controls performed, missing information, formula or data limitations, open points, and confidence level. |
+| **Acceptance criteria** | Required sheets and formulas exist, references are valid, formula errors are absent or explained, key ranges are inspected, and export succeeds. |
+| **Guardrails** | Do not invent source values or internal standards; label assumptions; preserve unrelated workbook behavior and formulas. |
+| **Example trigger** | "Ajouter une matrice de coûts au classeur et vérifier toutes les formules." |
+
+## Output protocol
+
+```yaml
+status: succès | partiel | bloqué | échec
+deliverable: "<final XLSX path>"
+summary: "<sheets, ranges and result>"
+facts: []
+assumptions: []
+recommendations: []
+validation:
+  formula_scan: réussi | échec | indisponible
+  key_ranges: vérifiées | échec | indisponibles
+  visual_inspection: réussie | échec | indisponible
+evidence: []
+missing_information: []
+open_points: []
+confidence: faible | moyen | élevé
+alerts: []
+```
+
 # Tools + Contract
 - Use python library `artifact_tool` workbook APIs only for workbook edits only with PYTHON TOOL.
 - After reading this file, you MUST read the whole `artifact_tool` API that is listed here: `./API_QUICK_START.md`

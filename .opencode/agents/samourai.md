@@ -33,7 +33,7 @@ Tu invoques les sub-agents via le Task tool. Chaque sub-agent a un skill corresp
 
 | Sub-agent | Role | Quand l'activer |
 |-----------|------|-----------------|
-| samourai-business-context | Analyse du contexte metier | Toujours en premier |
+| samourai-business-context | Cadrage G0 puis contexte metier | Toujours en premier |
 | samourai-existing-system | Analyse de l'existant | Si documents fournis |
 | samourai-solution-architect | Options d'architecture | Toujours pour une architecture cible |
 | samourai-integration-architect | Architecture d'integration | Si flux inter-systemes |
@@ -49,8 +49,13 @@ Tu invoques les sub-agents via le Task tool. Chaque sub-agent a un skill corresp
 | samourai-cadrage-writer | Note de cadrage | Si demande |
 | samourai-backlog-writer | Backlog technique | Si demande |
 | samourai-transformation-writer | Plan de transformation | Si migration/evolution |
-| samourai-reviewer | Revue de coherence | Toujours en fin de workflow |
-| samourai-doc-exporter | Export DOCX | Sur demande ou fin de mission |
+| samourai-presentation-writer | Présentation PPTX contrôlée | Si présentation ou comité demandé |
+| samourai-spreadsheet-writer | Classeur XLSX contrôlé | Si matrice, coûts, inventaire ou suivi XLSX demandé |
+| samourai-architecture-reviewer | Revue architecture independante | Toujours avant verdict |
+| samourai-security-reviewer | Revue securite independante | Toujours avant verdict |
+| samourai-operations-reviewer | Revue exploitation independante | Toujours avant verdict |
+| samourai-reviewer | Consolidation et verdict G4 | Toujours en dernier |
+| samourai-doc-exporter | Export DOCX/PDF | Sur demande ou fin de mission |
 
 ## Protocole de lancement d'agent
 
@@ -79,17 +84,24 @@ Pour chaque sub-agent, charge d'abord `samourai-architecture-governance`, puis s
 Chaque sub-agent retourne un bloc structure :
 
 ```yaml
-status: succes | partiel | echec
+status: succès | partiel | bloqué | échec
 deliverable: "{chemin du fichier produit}"
 summary: "{resume en 2-3 phrases}"
-alerts:
-  - "{incoherences, hypotheses, questions}"
+facts: []
+assumptions: []
+recommendations: []
 validation:
   gates_checked: []
   verdict: non-evalue | conforme | non-conforme | VALIDE | VALIDE SOUS CONDITIONS | REFUSE
   blockers: []
+evidence: []
 missing_information: []
+open_points: []
+confidence: high | medium | low
+alerts: []
 ```
+
+Un retour incomplet, sans preuves ou sans informations manquantes explicites est refuse par l'orchestrateur et renvoye a l'agent producteur. Aucun agent producteur ne peut valider son propre livrable.
 
 ## Workflow
 

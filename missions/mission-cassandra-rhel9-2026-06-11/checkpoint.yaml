@@ -1,0 +1,40 @@
+phase_completed: 1
+mode: guide
+diagram_format: mermaid
+agents_activated:
+  - samourai-business-context
+  - samourai-solution-architect
+  - samourai-cloud-infra
+  - samourai-security-architect
+  - samourai-data-architect
+  - samourai-risk-analyst
+  - samourai-decision-writer
+  - samourai-diagram-writer
+  - samourai-architecture-reviewer
+  - samourai-security-reviewer
+  - samourai-operations-reviewer
+  - samourai-reviewer
+agents_completed: []
+agents_pending:
+  - samourai-business-context
+  - samourai-solution-architect
+  - samourai-cloud-infra
+  - samourai-security-architect
+  - samourai-data-architect
+  - samourai-risk-analyst
+  - samourai-decision-writer
+  - samourai-diagram-writer
+  - samourai-architecture-reviewer
+  - samourai-security-reviewer
+  - samourai-operations-reviewer
+  - samourai-reviewer
+agents_failed: []
+quality_gates:
+  G0: pending
+  G1: pending
+  G2: pending
+  G3: pending
+  G4: pending
+review_verdict: pending
+blockers: []
+last_updated: "2026-06-11T00:00"

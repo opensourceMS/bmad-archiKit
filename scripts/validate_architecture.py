@@ -150,6 +150,14 @@ def validate(mission_dir: Path) -> list[Finding]:
         require_terms(context_text, ("informations manquantes",), context_path, "G0", findings)
         check_placeholders(context_path, context_text, findings)
 
+    framing_path = mission_dir / "analyses" / "cadrage-mission.md"
+    framing_text = read_text(framing_path, findings, "G0")
+    if framing_text:
+        check_frontmatter(framing_path, framing_text, findings)
+        require_terms(framing_text, MISSION_SECTIONS, framing_path, "G0", findings)
+        require_terms(framing_text, QUALITY_AXES, framing_path, "G0", findings)
+        check_placeholders(framing_path, framing_text, findings)
+
     option_paths = sorted((mission_dir / "analyses").glob("options-*.md"))
     if not option_paths:
         findings.append(

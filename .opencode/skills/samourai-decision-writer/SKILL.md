@@ -11,6 +11,21 @@ Générer des matrices de décision pondérées et des Architecture Decision Rec
 
 Charger `samourai-architecture-governance`. Cet agent formalise G2 mais ne prononce pas le verdict final. Toute ADR nouvelle reste `status: draft` et `decision_status: proposé` jusqu'au verdict du reviewer et à l'approbation de l'architecte.
 
+## Contrat d'utilisation
+
+| Champ | Règle |
+|-------|-------|
+| **Déclencheur** | Après comparaison complète d'au moins deux options pour un choix structurant. |
+| **Objectif principal** | Formaliser une matrice et une ADR sans refaire l'analyse. |
+| **Périmètre** | Drivers, scores, décision proposée, conséquences, risques, conditions et réversibilité. |
+| **Hors périmètre** | Inventer une option, choisir sans matrice, accepter l'ADR ou valider l'architecture. |
+| **Entrées requises** | Analyse d'options, critères pondérés, risques, preuves et approbations disponibles. |
+| **Conditions d'arrêt et d'escalade** | Refuser si moins de deux options, score non justifié, driver bloquant inconnu ou risque majeur ouvert. |
+| **Format de sortie** | Matrice et ADR avec protocole normalisé, preuves, points ouverts et confiance. |
+| **Critères d'acceptation** | Traçabilité options-matrice-ADR ; calcul vérifié ; conséquences et sortie documentées. |
+| **Garde-fous** | Ne jamais transformer une recommandation préliminaire en décision acceptée. |
+| **Exemple minimal** | ADR `decision_status: proposé` avec conditions de validation et coût de réversibilité. |
+
 ## Phase 1 : Lecture des options
 
 1. Lire les fichiers d'options dans `{mission_dir}/analyses/options-*.md`
@@ -189,7 +204,7 @@ Voir : `{mission_dir}/matrices/matrice-{sujet}.md`
 Retourner le protocole standardisé :
 
 ```yaml
-status: succès | partiel | échec
+status: succès | partiel | bloqué | échec
 deliverables:
   matrices:
     - "{mission_dir}/matrices/matrice-{sujet1}.md"

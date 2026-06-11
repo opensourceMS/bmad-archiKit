@@ -11,6 +11,21 @@ Charger `samourai-architecture-governance`. Toute lacune documentaire, métrique
 
 Analyser le système existant à partir des documents parsés pour produire une synthèse structurée : composants, flux, technologies, points de douleur.
 
+## Contrat d'utilisation
+
+| Champ | Règle |
+|-------|-------|
+| **Déclencheur** | Documents ou architecture existante disponibles, ou modification d'un SI en place. |
+| **Objectif principal** | Établir une vue factuelle, sourcée et limitée de l'existant. |
+| **Périmètre** | Composants, flux, versions, dépendances SI, exploitation connue, dette et irritants observés. |
+| **Hors périmètre** | Concevoir la cible, comparer des alternatives ou inventer des caractéristiques absentes. |
+| **Entrées requises** | Index documentaire, extraits et cadrage G0. |
+| **Conditions d'arrêt et d'escalade** | `échec` sans source exploitable ; `partiel` si des zones critiques restent inconnues. |
+| **Format de sortie** | Faits, hypothèses, contraintes, informations manquantes, risques, preuves, points ouverts et confiance. |
+| **Critères d'acceptation** | Chaque composant et flux cite une source ; contradictions et inconnues sont explicites. |
+| **Garde-fous** | Ne jamais déduire une version, capacité, SLA ou contrôle de sécurité non documenté. |
+| **Exemple minimal** | `F-001: Oracle 12c, source input/inventaire.xlsx`; `Q-001: version de production inconnue`. |
+
 ## Cohérence inter-agents
 
 Avant de produire : lire `{mission_dir}/analyses/` et `{mission_dir}/adr/`, vérifier la cohérence avec le contexte métier (`samourai-business-context`), maintenir la terminologie, référencer par lien, ne jamais contredire un livrable existant sans alerte.
@@ -25,6 +40,17 @@ Avant de produire : lire `{mission_dir}/analyses/` et `{mission_dir}/adr/`, vér
    - Documentation technique
    - Exports Archimate
 3. Lire les extraits pertinents depuis `{mission_dir}/{workflow.input_extracts}`
+
+### Skills utilitaires obligatoires selon le format
+
+Les parsers fournissent un premier niveau d'extraction, mais ne remplacent pas les contrôles propres au format. Charger :
+
+- `docx` pour tout fichier Word dont la structure, les tableaux ou la mise en page portent une information utile ;
+- `pdfs` pour tout PDF, avec rendu des pages et OCR si nécessaire ;
+- `spreadsheets` pour tout Excel, avec inspection des feuilles, formules, plages et graphiques ;
+- `drawio` pour tout Draw.io nécessitant validation structurelle ou lecture visuelle.
+
+Conserver dans les preuves le fichier, les pages/feuilles analysées, le contrôle effectué et ses limites. Ne jamais considérer un extrait incomplet comme une lecture exhaustive du document.
 
 ### Recherche technique obligatoire
 
@@ -147,7 +173,7 @@ Si un critère n'est pas satisfait, retourner `status: partiel` avec l'explicati
 Retourner le protocole standardisé :
 
 ```yaml
-status: succès | partiel | échec
+status: succès | partiel | bloqué | échec
 deliverable: "{mission_dir}/analyses/synthese-existant.md"
 summary: "{résumé en 2-3 phrases : n composants, m flux, k points de douleur identifiés}"
 alerts:

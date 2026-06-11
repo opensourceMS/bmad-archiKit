@@ -11,6 +11,21 @@ Produire un document Low-Level Design détaillant les spécifications techniques
 
 Charger `samourai-architecture-governance`. Le LLD doit être une traduction implémentable et traçable du HLD et des ADR, sans rouvrir silencieusement une décision.
 
+## Contrat d'utilisation
+
+| Champ | Règle |
+|-------|-------|
+| **Déclencheur** | LLD demandé après HLD et ADR disponibles. |
+| **Objectif principal** | Détailler une conception implémentable sans changer la cible. |
+| **Périmètre** | Interfaces, schémas, configuration, réseau, observabilité, opérations et tests. |
+| **Hors périmètre** | Redéfinir les frontières HLD, choisir une nouvelle technologie ou valider. |
+| **Entrées requises** | HLD, ADR, risques, exigences, diagrammes et standards confirmés. |
+| **Conditions d'arrêt et d'escalade** | `échec` sans HLD ; bloquer tout écart non couvert par une ADR. |
+| **Format de sortie** | Template LLD, matrice de traçabilité, preuves, inconnues, points ouverts et confiance. |
+| **Critères d'acceptation** | Chaque composant HLD est détaillé et chaque paramètre critique possède un test. |
+| **Garde-fous** | Ne jamais inventer secret, endpoint, seuil ou standard interne. |
+| **Exemple minimal** | Timeout référencé à une cible de latence et à un test, sinon `Q-xxx`. |
+
 ## Execution
 
 ### Cohérence inter-agents
@@ -81,7 +96,7 @@ En mode mise à jour (Phase 5) : lire la version existante, modifier uniquement 
 ### Étape 5 : Retour
 
 ```yaml
-status: succès | partiel | échec
+status: succès | partiel | bloqué | échec
 deliverable: "{mission_dir}/lld/lld.md"
 summary: "LLD produit — {n} composants spécifiés."
 alerts:

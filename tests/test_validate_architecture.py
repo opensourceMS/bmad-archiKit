@@ -40,6 +40,13 @@ class ValidateArchitectureTests(unittest.TestCase):
             + "# Contexte\n## Informations manquantes\nAucune",
             encoding="utf-8",
         )
+        (mission / "analyses" / "cadrage-mission.md").write_text(
+            frontmatter("samourai-business-context")
+            + "# Cadrage mission\n## Besoin et résultats attendus\nOK\n## Périmètre\nInclus et exclus\n"
+            "## Hypothèses\nAucune\n## Contraintes\nAucune\n## Informations manquantes\nAucune\n"
+            "## Niveau de conception\nHLD\n## Exigences qualité\n" + AXES,
+            encoding="utf-8",
+        )
         (mission / "analyses" / "options-solution.md").write_text(
             frontmatter("samourai-solution-architect")
             + "# Options\n## Option A\nA\n## Option B\nB\n"
@@ -99,6 +106,13 @@ class ValidateArchitectureTests(unittest.TestCase):
             )
             findings = validate(mission)
             self.assertTrue(any("LLD présent sans HLD" in item.message for item in findings))
+
+    def test_missing_framing_register_is_blocking(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            mission = self.create_valid_mission(Path(tmp))
+            (mission / "analyses" / "cadrage-mission.md").unlink()
+            findings = validate(mission)
+            self.assertTrue(any(item.gate == "G0" and "cadrage-mission.md" in item.path for item in findings))
 
 
 if __name__ == "__main__":

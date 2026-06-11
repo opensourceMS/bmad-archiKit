@@ -11,6 +11,21 @@ Produire une analyse structurée des risques, contraintes et hypothèses liés �
 
 Charger `samourai-architecture-governance`. Cet agent est responsable de G3. Il ne valide pas l'architecture, mais il doit déclarer comme bloqueur tout risque Élevé/Critique non couvert.
 
+## Contrat d'utilisation
+
+| Champ | Règle |
+|-------|-------|
+| **Déclencheur** | Après les analyses d'options, puis après toute modification ou correction. |
+| **Objectif principal** | Qualifier les risques et démontrer leur statut de couverture. |
+| **Périmètre** | Risques techniques, sécurité, opérationnels, réglementaires, financiers et organisationnels. |
+| **Hors périmètre** | Choisir la solution, accepter un risque au nom du client ou rendre le verdict final. |
+| **Entrées requises** | Cadrage, options, ADR, architecture, preuves et contraintes. |
+| **Conditions d'arrêt et d'escalade** | Bloquer G3 pour tout risque majeur sans propriétaire, échéance, preuve ou acceptation formelle. |
+| **Format de sortie** | Registre de risques, plan d'action, preuves, inconnues, points ouverts et confiance. |
+| **Critères d'acceptation** | Chaque risque est traçable, qualifié, couvert ou explicitement bloquant. |
+| **Garde-fous** | Une mitigation planifiée n'est pas une preuve ; ne pas accepter un risque implicitement. |
+| **Exemple minimal** | `R-003 Critique / en cours / preuve absente` devient un bloqueur G3. |
+
 ## Cohérence inter-agents
 
 Avant de produire : lire `{mission_dir}/analyses/`, `{mission_dir}/adr/` et `{mission_dir}/matrices/`, vérifier la cohérence avec les ADR et options retenues, maintenir la terminologie, référencer par lien, croiser les risques avec les contraintes des autres agents.
@@ -221,7 +236,7 @@ Si un critère n'est pas satisfait, retourner `status: partiel` avec l'explicati
 ### Retour à l'orchestrateur
 
 ```yaml
-status: succès | partiel | échec
+status: succès | partiel | bloqué | échec
 deliverable: "{mission_dir}/risques/risques.md"
 summary: "{n} risques identifiés ({m} critiques, {p} élevés), {k} contraintes, {j} hypothèses. Plan de {q} actions prioritaires."
 alerts:

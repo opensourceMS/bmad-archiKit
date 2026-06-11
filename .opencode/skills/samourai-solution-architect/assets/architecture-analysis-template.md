@@ -23,10 +23,11 @@ status: draft
 
 **Interfaces et dépendances :** {systèmes, équipes et fournisseurs externes}
 
-### 1.3 Hypothèses, contraintes et informations manquantes
+### 1.3 Faits, hypothèses, contraintes et informations manquantes
 
 | ID | Type | Description | Impact architectural | Statut / action |
 |----|------|-------------|----------------------|-----------------|
+| F-001 | Fait | {fait sourcé} | {impact} | {source} |
 | H-001 | Hypothèse | {hypothèse} | {impact si fausse} | {à confirmer/confirmée} |
 | C-001 | Contrainte | {contrainte} | {impact} | {bloquante/non bloquante} |
 | Q-001 | Information manquante | {question} | {impact} | {responsable et échéance} |

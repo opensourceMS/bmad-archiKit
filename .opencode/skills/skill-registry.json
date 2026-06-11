@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "skills": [
+    {"name": "docx", "profile": "utility", "objective": "Créer, modifier et vérifier visuellement des documents DOCX.", "agents": ["samourai-doc-exporter", "samourai-existing-system"], "workflows": ["export", "ingestion", "documentation"]},
+    {"name": "drawio", "profile": "utility", "objective": "Créer et valider des diagrammes Draw.io génériques.", "agents": ["samourai-diagram-writer", "samourai-existing-system"], "workflows": ["diagrammes", "ingestion"]},
+    {"name": "pdfs", "profile": "utility", "objective": "Lire, transformer et vérifier des documents PDF.", "agents": ["samourai-doc-exporter", "samourai-existing-system"], "workflows": ["export", "ingestion", "documentation"]},
+    {"name": "slides", "profile": "utility", "objective": "Créer et modifier des présentations PPTX.", "agents": ["samourai-presentation-writer"], "workflows": ["presentation", "documentation"]},
+    {"name": "spreadsheets", "profile": "utility", "objective": "Créer, analyser et modifier des classeurs Excel.", "agents": ["samourai-existing-system", "samourai-spreadsheet-writer"], "workflows": ["ingestion", "tableur", "documentation"]},
+
+    {"name": "samourai-architecture-governance", "profile": "governance", "objective": "Définir les portes G0-G4 et les règles de non-validation.", "agents": ["samourai", "tous les sub-agents Samourai"], "workflows": ["mission", "reviewer", "valider", "export"]},
+    {"name": "samourai-mission-framing", "profile": "framing", "objective": "Construire le registre factuel de cadrage G0.", "agents": ["samourai-business-context"], "workflows": ["mission", "contexte"]},
+    {"name": "samourai-business-context", "profile": "analyst", "objective": "Analyser les objectifs métier, parties prenantes et capacités impactées.", "agents": ["samourai-business-context"], "workflows": ["mission", "contexte"]},
+    {"name": "samourai-existing-system", "profile": "analyst", "objective": "Établir une vue factuelle et sourcée de l'existant.", "agents": ["samourai-existing-system"], "workflows": ["mission", "mise-a-jour"]},
+    {"name": "samourai-solution-architect", "profile": "architecture", "objective": "Comparer les options d'architecture solution et produire une recommandation préliminaire.", "agents": ["samourai-solution-architect"], "workflows": ["mission", "mise-a-jour"]},
+    {"name": "samourai-integration-architect", "profile": "architecture", "objective": "Comparer les options d'intégration et leurs contrats macro.", "agents": ["samourai-integration-architect"], "workflows": ["mission", "mise-a-jour"]},
+    {"name": "samourai-security-architect", "profile": "architecture", "objective": "Concevoir et comparer les options de sécurité.", "agents": ["samourai-security-architect"], "workflows": ["mission", "mise-a-jour"]},
+    {"name": "samourai-cloud-infra", "profile": "architecture", "objective": "Comparer les options cloud et infrastructure.", "agents": ["samourai-cloud-infra"], "workflows": ["mission", "mise-a-jour"]},
+    {"name": "samourai-data-architect", "profile": "architecture", "objective": "Comparer les options d'architecture de données.", "agents": ["samourai-data-architect"], "workflows": ["mission", "mise-a-jour"]},
+    {"name": "samourai-risk-analyst", "profile": "analyst", "objective": "Qualifier les risques et leur couverture.", "agents": ["samourai-risk-analyst"], "workflows": ["mission", "mise-a-jour", "valider"]},
+    {"name": "samourai-decision-writer", "profile": "writer", "objective": "Formaliser les matrices de décision et ADR.", "agents": ["samourai-decision-writer"], "workflows": ["mission", "mise-a-jour"]},
+    {"name": "samourai-diagram-writer", "profile": "writer", "objective": "Produire les vues Mermaid et Draw.io traçables de l'architecture.", "agents": ["samourai-diagram-writer"], "workflows": ["mission", "diagrammes", "mise-a-jour"]},
+    {"name": "samourai-dat-writer", "profile": "writer", "objective": "Assembler un DAT à partir des preuves et décisions existantes.", "agents": ["samourai-dat-writer"], "workflows": ["mission", "mise-a-jour"]},
+    {"name": "samourai-hld-writer", "profile": "writer", "objective": "Produire un HLD macro traçable.", "agents": ["samourai-hld-writer"], "workflows": ["mission", "mise-a-jour"]},
+    {"name": "samourai-lld-writer", "profile": "writer", "objective": "Produire un LLD implémentable dérivé du HLD.", "agents": ["samourai-lld-writer"], "workflows": ["mission", "mise-a-jour"]},
+    {"name": "samourai-cadrage-writer", "profile": "writer", "objective": "Produire une note de cadrage à partir du registre G0.", "agents": ["samourai-cadrage-writer"], "workflows": ["mission", "mise-a-jour"]},
+    {"name": "samourai-backlog-writer", "profile": "writer", "objective": "Transformer décisions et risques en backlog traçable.", "agents": ["samourai-backlog-writer"], "workflows": ["mission", "mise-a-jour"]},
+    {"name": "samourai-transformation-writer", "profile": "writer", "objective": "Construire un plan de transformation séquencé par preuves et risques.", "agents": ["samourai-transformation-writer"], "workflows": ["mission", "mise-a-jour"]},
+    {"name": "samourai-presentation-writer", "profile": "writer", "objective": "Produire une présentation d'architecture traçable à partir de livrables existants.", "agents": ["samourai-presentation-writer"], "workflows": ["mission", "presentation", "mise-a-jour"]},
+    {"name": "samourai-spreadsheet-writer", "profile": "writer", "objective": "Produire un classeur d'architecture vérifiable sans inventer de données.", "agents": ["samourai-spreadsheet-writer"], "workflows": ["mission", "tableur", "mise-a-jour"]},
+    {"name": "samourai-architecture-reviewer", "profile": "reviewer", "objective": "Évaluer indépendamment la cohérence et la qualité architecturale.", "agents": ["samourai-architecture-reviewer"], "workflows": ["reviewer", "valider"]},
+    {"name": "samourai-security-reviewer", "profile": "reviewer", "objective": "Évaluer indépendamment la couverture sécurité et conformité.", "agents": ["samourai-security-reviewer"], "workflows": ["reviewer", "valider"]},
+    {"name": "samourai-operations-reviewer", "profile": "reviewer", "objective": "Évaluer indépendamment exploitabilité, performance, coût, scalabilité et résilience.", "agents": ["samourai-operations-reviewer"], "workflows": ["reviewer", "valider"]},
+    {"name": "samourai-reviewer", "profile": "reviewer", "objective": "Consolider les revues indépendantes et rendre le verdict G4.", "agents": ["samourai-reviewer"], "workflows": ["reviewer", "valider", "mission"]},
+    {"name": "samourai-doc-exporter", "profile": "writer", "objective": "Exporter les livrables validés en DOCX contrôlé.", "agents": ["samourai-doc-exporter"], "workflows": ["export", "mission"]},
+    {"name": "samourai-orchestrator", "profile": "orchestrator", "objective": "Sélectionner et séquencer les agents et portes de qualité.", "agents": ["samourai"], "workflows": ["mission", "mise-a-jour", "export", "valider"]}
+  ]
+}

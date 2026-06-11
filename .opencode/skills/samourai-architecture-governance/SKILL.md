@@ -9,6 +9,21 @@ description: 'Contrat transversal obligatoire pour cadrer, comparer, decider et 
 
 Ce skill définit le contrat obligatoire commun à l'orchestrateur, aux architectes, aux rédacteurs et au reviewer. Il s'applique à toute mission qui propose, modifie ou valide une architecture.
 
+## Contrat d'utilisation
+
+| Champ | Règle |
+|-------|-------|
+| **Déclencheur** | Toute mission, modification, revue ou export d'architecture Samourai. |
+| **Objectif principal** | Imposer les portes G0-G4 et les règles de non-validation. |
+| **Périmètre** | Gouvernance, protocoles, preuves, décisions, risques et verdicts. |
+| **Hors périmètre** | Concevoir une solution ou corriger un livrable métier. |
+| **Entrées requises** | Mission, livrables, rapports de revue et état des portes. |
+| **Conditions d'arrêt et d'escalade** | Bloquer dès qu'une condition de refus G0-G4 est satisfaite. |
+| **Format de sortie** | Protocole normalisé avec faits, hypothèses, recommandations, validation, preuves, inconnues, points ouverts et confiance. |
+| **Critères d'acceptation** | Toutes les portes ont une preuve et aucun risque majeur non couvert. |
+| **Garde-fous** | Aucun agent auteur ne valide son propre travail. |
+| **Exemple minimal** | `validation.verdict: REFUSE` avec IDs des bloqueurs et preuves absentes. |
+
 Un livrable peut être utile sans être validable. Les agents doivent distinguer explicitement ces deux états et ne jamais masquer une information inconnue par une supposition implicite.
 
 ## Registre de cadrage obligatoire
@@ -96,7 +111,7 @@ Le verdict `REFUSE` interdit :
 Chaque agent retourne :
 
 ```yaml
-status: succès | partiel | échec
+status: succès | partiel | bloqué | échec
 deliverable: "{chemin ou liste}"
 summary: "{résumé factuel}"
 validation:
@@ -110,9 +125,17 @@ missing_information:
     blocking: true
 alerts:
   - "{risque, incohérence ou hypothèse}"
+facts: []
+assumptions: []
+recommendations: []
+evidence: []
+open_points: []
+confidence: faible | moyen | élevé
 ```
 
 Un agent spécialisé ne rend pas `VALIDE` : seul `samourai-reviewer` peut prononcer le verdict final.
+
+Ce schéma est normatif. Les exemples de protocole présents dans les skills spécialisés le complètent mais ne peuvent supprimer aucun champ. `bloqué` est obligatoire lorsqu'une information ou une preuve indispensable empêche de produire ou de contrôler le livrable.
 
 ## Règles anti-validation abusive
 

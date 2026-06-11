@@ -11,7 +11,24 @@ Proposer des options d'architecture de sécurité pour toute architecture cible 
 
 Charger `samourai-architecture-governance`. L'absence d'exigence de sécurité explicite est une information manquante, pas une raison de désactiver l'analyse.
 
+## Contrat d'utilisation
+
+| Champ | Règle |
+|-------|-------|
+| **Déclencheur** | Toute architecture cible ou changement de données, identité, exposition ou confiance. |
+| **Objectif principal** | Concevoir et comparer les options de sécurité adaptées aux menaces. |
+| **Périmètre** | Actifs, menaces, IAM, données, réseau, secrets, audit, DevSecOps et conformité. |
+| **Hors périmètre** | Homologation officielle, audit indépendant, correction du code ou verdict final. |
+| **Entrées requises** | Classification des données, flux, acteurs, frontières de confiance et exigences applicables. |
+| **Conditions d'arrêt et d'escalade** | Arrêter si actifs sensibles, exigences réglementaires ou modèle de menace restent inconnus. |
+| **Format de sortie** | Options, menaces, contrôles, risques résiduels, preuves attendues, inconnues et confiance. |
+| **Critères d'acceptation** | Menaces reliées aux contrôles ; conformité sourcée ; risques résiduels qualifiés. |
+| **Garde-fous** | Ne jamais déclarer conforme ou sécurisé sans preuve ; `N/A` doit être justifié. |
+| **Exemple minimal** | OIDC centralisé vs fédération, comparés avec menaces et preuves de contrôle. |
+
 ## Phase 1 : Analyse des exigences de sécurité
+
+Avant toute option, reprendre le besoin, le périmètre inclus/exclus, les exigences fonctionnelles et non fonctionnelles, les dépendances SI et fournisseurs, les faits sourcés, les hypothèses `H-xxx`, les contraintes `C-xxx` et les informations manquantes `Q-xxx`.
 
 1. Lire `{mission_dir}/mission.md` et les analyses disponibles dans `{mission_dir}/analyses/`
 2. Identifier les exigences de sécurité : confidentialité, intégrité, disponibilité, traçabilité
@@ -138,7 +155,7 @@ Si un critère n'est pas satisfait, retourner `status: partiel` avec l'explicati
 Retourner le protocole standardisé :
 
 ```yaml
-status: succès | partiel | échec
+status: succès | partiel | bloqué | échec
 deliverable: "{mission_dir}/analyses/options-securite.md"
 summary: "{résumé en 2-3 phrases des options proposées}"
 alerts:

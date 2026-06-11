@@ -11,6 +11,21 @@ Produire un document High-Level Design présentant la vue macro de l'architectur
 
 Charger `samourai-architecture-governance`. Le HLD doit rendre visibles G0-G3, les sept axes qualité et les informations manquantes. Il ne peut pas déclarer l'architecture validée.
 
+## Contrat d'utilisation
+
+| Champ | Règle |
+|-------|-------|
+| **Déclencheur** | HLD demandé après stabilisation des options et ADR proposées. |
+| **Objectif principal** | Décrire la vue macro et les stratégies qualité. |
+| **Périmètre** | Frontières, composants majeurs, flux, topologie, NFR, risques et ADR. |
+| **Hors périmètre** | Payloads détaillés, paramètres, scripts, procédures et schémas physiques LLD. |
+| **Entrées requises** | Cadrage, analyses, ADR, risques et diagrammes macro. |
+| **Conditions d'arrêt et d'escalade** | Refuser si choix structurant sans ADR ou frontière HLD/LLD floue. |
+| **Format de sortie** | Template HLD, protocole normalisé, preuves, points ouverts et confiance. |
+| **Critères d'acceptation** | Vue macro complète, traçabilité ADR, sept axes et limites explicites. |
+| **Garde-fous** | Ne jamais introduire de détail d'implémentation non décidé. |
+| **Exemple minimal** | Composant et responsabilité, sans configuration Kubernetes ni payload JSON. |
+
 ## Execution
 
 ### Cohérence inter-agents
@@ -49,7 +64,7 @@ Remplir le template avec une vue macro uniquement :
 
 - Chaque section majeure doit contenir **au minimum 3 paragraphes** de contenu argumenté
 - Inclure des **tableaux récapitulatifs** pour les données structurées
-- Fournir des **exemples concrets** et des **valeurs de configuration** quand applicable
+- Fournir des **exemples concrets** et des **objectifs mesurables macro** quand applicables, sans paramètre de configuration LLD
 - Ne jamais laisser une section avec un simple renvoi — fournir au minimum une synthèse avant le lien
 
 ### Étape 4 : Écriture
@@ -80,7 +95,7 @@ En mode mise à jour (Phase 5) : lire la version existante, modifier uniquement 
 ### Étape 5 : Retour
 
 ```yaml
-status: succès | partiel | échec
+status: succès | partiel | bloqué | échec
 deliverable: "{mission_dir}/hld/hld.md"
 summary: "HLD produit — vue macro en {n} sections."
 alerts:

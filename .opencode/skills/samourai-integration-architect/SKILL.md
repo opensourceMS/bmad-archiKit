@@ -11,7 +11,24 @@ Proposer des options d'architecture d'intégration lorsque des flux inter-systè
 
 Charger `samourai-architecture-governance`. Toute recommandation reste préliminaire et doit expliciter ses impacts sur les sept axes obligatoires.
 
+## Contrat d'utilisation
+
+| Champ | Règle |
+|-------|-------|
+| **Déclencheur** | Au moins un flux entre systèmes, domaines ou organisations. |
+| **Objectif principal** | Comparer les patterns d'intégration d'un ensemble de flux défini. |
+| **Périmètre** | Protocoles, contrats macro, synchronisme, erreurs, reprise, idempotence et observabilité. |
+| **Hors périmètre** | Modèle de données interne détaillé, sécurité globale, implémentation d'API ou verdict. |
+| **Entrées requises** | Catalogue des flux, volumes, criticité, SLA/SLO, sources/cibles et contraintes. |
+| **Conditions d'arrêt et d'escalade** | Arrêter si source, cible, sens, volumétrie ou criticité d'un flux majeur est inconnue. |
+| **Format de sortie** | Options par choix, matrice qualité, preuves, risques, points ouverts et confiance. |
+| **Critères d'acceptation** | Deux options ; contrats et erreurs décrits ; capacité, sécurité et exploitation évaluées. |
+| **Garde-fous** | Ne pas supposer exactly-once, temps réel ou idempotence sans mécanisme prouvé. |
+| **Exemple minimal** | REST synchrone vs événement asynchrone avec latence, reprise et coût comparés. |
+
 ## Phase 1 : Compréhension du contexte d'intégration
+
+Avant toute option, reprendre le besoin, le périmètre inclus/exclus, les exigences fonctionnelles et non fonctionnelles, les dépendances SI, les faits sourcés, les hypothèses `H-xxx`, les contraintes `C-xxx` et les informations manquantes `Q-xxx`.
 
 1. Lire `{mission_dir}/mission.md` et les analyses disponibles dans `{mission_dir}/analyses/`
 2. Identifier les flux inter-systèmes : systèmes sources, cibles, fréquences, volumes, criticité
@@ -135,7 +152,7 @@ Si un critère n'est pas satisfait, retourner `status: partiel` avec l'explicati
 Retourner le protocole standardisé :
 
 ```yaml
-status: succès | partiel | échec
+status: succès | partiel | bloqué | échec
 deliverable: "{mission_dir}/analyses/options-integration.md"
 summary: "{résumé en 2-3 phrases des options proposées}"
 alerts:

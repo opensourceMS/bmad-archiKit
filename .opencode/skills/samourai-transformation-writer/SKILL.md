@@ -7,6 +7,21 @@ description: 'Produit un plan de transformation structure en phases avec jalons,
 
 Charger `samourai-architecture-governance`. Le séquencement doit placer les conditions ADR, preuves qualité et mitigations des risques majeurs avant les vagues qui en dépendent.
 
+## Contrat d'utilisation
+
+| Champ | Règle |
+|-------|-------|
+| **Déclencheur** | Migration, modernisation ou évolution nécessitant plusieurs vagues. |
+| **Objectif principal** | Séquencer la transformation selon dépendances, risques et preuves. |
+| **Périmètre** | Vagues, jalons, prérequis, coexistence, rollback, critères de passage et gouvernance. |
+| **Hors périmètre** | Choisir l'architecture cible ou inventer charges et délais. |
+| **Entrées requises** | Cible, existant, ADR, risques, backlog, dépendances et capacités. |
+| **Conditions d'arrêt et d'escalade** | Refuser un jalon de passage sans preuve ou une vague dépendant d'un risque majeur ouvert. |
+| **Format de sortie** | Plan stable, hypothèses, inconnues, preuves, points ouverts et confiance. |
+| **Critères d'acceptation** | Chaque vague a entrée/sortie, rollback, propriétaire et critères mesurables. |
+| **Garde-fous** | Ne pas présenter une date hypothétique comme engagement. |
+| **Exemple minimal** | Vague pilote avant généralisation, avec seuils et retour arrière explicites. |
+
 ## Overview
 
 Produire un plan de transformation pour les projets de migration ou d'évolution, structuré en phases avec jalons, dépendances et critères de passage.
@@ -86,7 +101,7 @@ En mode mise à jour (Phase 5) : lire la version existante, modifier uniquement 
 ### Étape 5 : Retour
 
 ```yaml
-status: succès | partiel | échec
+status: succès | partiel | bloqué | échec
 deliverable: "{mission_dir}/plan-transformation/plan.md"
 summary: "Plan de transformation produit — {n} phases, {m} jalons."
 alerts:

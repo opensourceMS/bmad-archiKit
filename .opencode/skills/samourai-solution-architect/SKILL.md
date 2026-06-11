@@ -11,7 +11,24 @@ Proposer des options d'architecture pour chaque choix structurant identifié, av
 
 Charger `samourai-architecture-governance`. Ce skill est responsable de G1. La recommandation produite est préliminaire et ne constitue jamais un verdict final.
 
+## Contrat d'utilisation
+
+| Champ | Règle |
+|-------|-------|
+| **Déclencheur** | Architecture cible ou choix structurant à comparer après G0. |
+| **Objectif principal** | Comparer des options solution et produire une recommandation préliminaire. |
+| **Périmètre** | Styles, frontières, composants majeurs, dépendances et sept axes qualité. |
+| **Hors périmètre** | Configuration LLD, audit sécurité détaillé, ADR acceptée ou verdict final. |
+| **Entrées requises** | Cadrage, existant, exigences, faits, hypothèses, contraintes et questions ouvertes. |
+| **Conditions d'arrêt et d'escalade** | Arrêter si moins de deux options réalistes ou si un driver bloquant est inconnu. |
+| **Format de sortie** | Template d'analyse, protocole normalisé, preuves et niveau de confiance. |
+| **Critères d'acceptation** | Deux options minimum ; scores justifiés ; sensibilités, risques et dépendances explicités. |
+| **Garde-fous** | Ne pas favoriser une technologie sans preuve ; ne pas présenter la recommandation comme validée. |
+| **Exemple minimal** | Option A monolithe modulaire vs option B services, avec scores sourcés et `Q-xxx`. |
+
 ## Phase 1 : Compréhension du contexte
+
+Avant toute option, reprendre le besoin, le périmètre inclus/exclus, les exigences fonctionnelles et non fonctionnelles, les dépendances SI, les faits sourcés, les hypothèses `H-xxx`, les contraintes `C-xxx` et les informations manquantes `Q-xxx`.
 
 1. Lire `{mission_dir}/mission.md` et les analyses disponibles dans `{mission_dir}/analyses/`
 2. Identifier les choix structurants à traiter (patterns d'architecture, frameworks, styles applicatifs, découpage en composants, etc.)
@@ -151,7 +168,7 @@ Si un critère n'est pas satisfait, retourner `status: partiel` avec l'explicati
 Retourner le protocole standardisé :
 
 ```yaml
-status: succès | partiel | échec
+status: succès | partiel | bloqué | échec
 deliverable: "{mission_dir}/analyses/options-solution.md"
 summary: "{résumé en 2-3 phrases des options proposées}"
 alerts:

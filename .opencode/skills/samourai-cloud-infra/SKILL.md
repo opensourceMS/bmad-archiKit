@@ -11,7 +11,24 @@ Proposer des options d'architecture cloud et infrastructure : patterns de déplo
 
 Charger `samourai-architecture-governance`. Les recommandations doivent quantifier ou déclarer inconnus les coûts, la capacité, la charge d'exploitation, les SLO et les objectifs de reprise.
 
+## Contrat d'utilisation
+
+| Champ | Règle |
+|-------|-------|
+| **Déclencheur** | Choix d'hébergement, runtime, réseau, déploiement ou capacité. |
+| **Objectif principal** | Comparer les options cloud et infrastructure. |
+| **Périmètre** | Topologie, services, capacité, coût, déploiement, observabilité, résilience et réversibilité. |
+| **Hors périmètre** | Design applicatif interne, audit sécurité indépendant ou configuration LLD exhaustive. |
+| **Entrées requises** | Charges, SLO, RTO/RPO, contraintes de localisation, budget et compétences. |
+| **Conditions d'arrêt et d'escalade** | Arrêter si charge, disponibilité, localisation ou budget majeur est inconnu. |
+| **Format de sortie** | Options quantifiées, matrice, preuves, risques, hypothèses, points ouverts et confiance. |
+| **Critères d'acceptation** | Coûts build/run, quotas, capacité, panne, reprise et sortie fournisseur évalués. |
+| **Garde-fous** | Un service managé n'est pas une preuve automatique de sécurité ou résilience. |
+| **Exemple minimal** | Kubernetes managé vs PaaS avec TCO, SLO, charge run et lock-in. |
+
 ## Phase 1 : Analyse du contexte infrastructure
+
+Avant toute option, reprendre le besoin, le périmètre inclus/exclus, les exigences fonctionnelles et non fonctionnelles, les dépendances SI, les faits sourcés, les hypothèses `H-xxx`, les contraintes `C-xxx` et les informations manquantes `Q-xxx`.
 
 1. Lire `{mission_dir}/mission.md` et les analyses disponibles dans `{mission_dir}/analyses/`
 2. Identifier l'environnement cible : cloud public, privé, hybride, on-premise
@@ -141,7 +158,7 @@ Si un critère n'est pas satisfait, retourner `status: partiel` avec l'explicati
 Retourner le protocole standardisé :
 
 ```yaml
-status: succès | partiel | échec
+status: succès | partiel | bloqué | échec
 deliverable: "{mission_dir}/analyses/options-cloud-infra.md"
 summary: "{résumé en 2-3 phrases des options proposées}"
 alerts:

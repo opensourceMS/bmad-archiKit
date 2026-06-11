@@ -7,6 +7,21 @@ description: 'Produit un backlog technique derive de l''architecture avec des ta
 
 Charger `samourai-architecture-governance`. Les bloqueurs G0-G3 deviennent des stories de levée préalables ; ne pas planifier comme certaine une décision non formalisée en ADR.
 
+## Contrat d'utilisation
+
+| Champ | Règle |
+|-------|-------|
+| **Déclencheur** | Backlog demandé après ADR et risques disponibles. |
+| **Objectif principal** | Transformer décisions, conditions et mitigations en travail traçable. |
+| **Périmètre** | Epics, stories, dépendances, critères d'acceptation et preuves attendues. |
+| **Hors périmètre** | Prendre une décision architecture ou estimer sans hypothèse explicite. |
+| **Entrées requises** | ADR, HLD/LLD, risques, conditions de validation et capacité équipe. |
+| **Conditions d'arrêt et d'escalade** | Bloquer les items dépendant d'une ADR absente ou d'un risque majeur ouvert. |
+| **Format de sortie** | Backlog stable, faits, hypothèses d'estimation, inconnues, preuves, points ouverts et confiance. |
+| **Critères d'acceptation** | Chaque item référence composant/ADR/risque et possède une preuve de done. |
+| **Garde-fous** | Ne pas convertir une recommandation en engagement d'implémentation. |
+| **Exemple minimal** | Story de test PRA liée à `R-003` avant story de mise en production. |
+
 ## Overview
 
 Produire un backlog technique dérivé de l'architecture, avec des tâches ordonnées par dépendances et chacune référençant le composant d'architecture concerné.
@@ -70,7 +85,7 @@ En mode mise à jour (Phase 5) : lire la version existante, modifier uniquement 
 ### Étape 5 : Retour
 
 ```yaml
-status: succès | partiel | échec
+status: succès | partiel | bloqué | échec
 deliverable: "{mission_dir}/backlog/backlog.md"
 summary: "Backlog produit — {n} tâches dérivées de {m} composants."
 alerts:

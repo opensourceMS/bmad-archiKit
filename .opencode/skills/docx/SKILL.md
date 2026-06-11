@@ -8,6 +8,40 @@ description: Create, edit, redline, and comment on `.docx` files inside the cont
 
 Use this skill when you need to create or modify `.docx` files **in this container environment** and verify them visually.
 
+## Usage contract
+
+| Field | Requirement |
+|---|---|
+| **Trigger** | A `.docx` file must be created, edited, reviewed, redlined, sanitized, or rendered. |
+| **Primary objective** | Produce one correct Word artifact and prove its visual integrity. |
+| **Scope** | DOCX content, styles, comments, tracked changes, accessibility, metadata, and rendering. |
+| **Out of scope** | Architecture reasoning, factual validation of source content, and PDF- or slide-native authoring. |
+| **Required inputs** | Source file or requested content, target audience, expected output, and any template or branding rules. |
+| **Stop and escalate** | Stop when the source, requested transformation, or output path is missing; report a renderer failure rather than inferring visual quality. |
+| **Stable output** | Final DOCX, verification evidence, unresolved limitations, and confidence level. |
+| **Acceptance criteria** | Requested content is present, structure is preserved, rendering has been inspected, and no clipping, overlap, broken table, or unresolved tracked change remains. |
+| **Guardrails** | Never claim success without render evidence; never invent missing content; keep facts supplied by the user distinct from editorial recommendations. |
+| **Example trigger** | "Mettre ce DAT au format du modèle client et livrer un DOCX contrôlé." |
+
+## Output protocol
+
+```yaml
+status: succès | partiel | bloqué | échec
+deliverable: "<final DOCX path>"
+summary: "<operation and result>"
+facts: []
+assumptions: []
+recommendations: []
+validation:
+  render: réussi | échec | indisponible
+  visual_inspection: réussie | échec | indisponible
+evidence: []
+missing_information: []
+open_points: []
+confidence: faible | moyen | élevé
+alerts: []
+```
+
 ## Non-negotiable: render → inspect PNGs → iterate
 
 **You do not “know” a DOCX is satisfactory until you’ve rendered it and visually inspected page images.**  

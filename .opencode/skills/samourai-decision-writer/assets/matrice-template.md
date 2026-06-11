@@ -13,6 +13,14 @@ status: draft
 
 {Résumé du choix structurant et des options considérées}
 
+### Faits, hypothèses et informations manquantes
+
+| ID | Type | Élément | Impact sur la décision | Statut / preuve |
+|---|---|---|---|---|
+| F-001 | Fait | {fait} | {impact} | {source} |
+| H-001 | Hypothèse | {hypothèse} | {impact si fausse} | {à confirmer/confirmée} |
+| Q-001 | Information manquante | {question} | {impact} | {bloquante/non bloquante} |
+
 ## Options évaluées
 
 - **Option A** : {nom} — {résumé}
@@ -50,3 +58,9 @@ status: draft
 | ID | Risque / condition | Criticité | Statut de couverture | Impact sur la décision |
 |----|---------------------|-----------|----------------------|------------------------|
 | R-001 | {risque} | {criticité} | {couvert/accepté/en cours/ouvert} | {bloquant/non bloquant} |
+
+## Points ouverts et niveau de confiance
+
+- **Points ouverts :** {Q-xxx, conditions et preuves manquantes}
+- **Confiance :** faible / moyenne / élevée
+- **Justification :** {sensibilité des scores et qualité des preuves}

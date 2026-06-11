@@ -11,6 +11,21 @@ Charger `samourai-architecture-governance`. Un diagramme est une vue traçable d
 
 Générer des diagrammes d'architecture en trois modes : Mermaid (`.mmd`), Draw.io XML (`.drawio`), et Draw.io MCP (interactif). Les diagrammes sont référencés dans les livrables DAT/HLD/LLD et peuvent être exportés en PNG/SVG.
 
+## Contrat d'utilisation
+
+| Champ | Règle |
+|-------|-------|
+| **Déclencheur** | Vue d'architecture requise ou changement impactant composants, flux ou déploiement. |
+| **Objectif principal** | Représenter fidèlement une vue déjà décrite et décidée. |
+| **Périmètre** | Sélection du type de vue, génération Mermaid/Draw.io, validation et export. |
+| **Hors périmètre** | Inventer l'architecture, choisir une technologie ou remplacer HLD/LLD/ADR. |
+| **Entrées requises** | Source textuelle validée, portée de la vue, audience, format et niveau HLD/LLD. |
+| **Conditions d'arrêt et d'escalade** | Arrêter si composants, flux, frontières ou niveau de détail sont ambigus. |
+| **Format de sortie** | Fichiers, manifeste des éléments tracés, preuves de validation, inconnues et confiance. |
+| **Critères d'acceptation** | Syntaxe valide, aucune relation orpheline, traçabilité complète et rendu lisible. |
+| **Garde-fous** | Ne jamais ajouter un composant ou flux absent des sources. |
+| **Exemple minimal** | C4 conteneur issu du HLD, avec chaque nœud relié à une section source. |
+
 ## Ressources à charger à la demande
 
 Ne charger ces fichiers que quand ils sont nécessaires — ils ne doivent pas être en contexte en permanence.
@@ -26,6 +41,8 @@ Ne charger ces fichiers que quand ils sont nécessaires — ils ne doivent pas �
 | `scripts/aiicons.py` | Le diagramme implique une **marque AI/LLM** (OpenAI, Claude, Gemini, etc.) |
 
 ## Execution
+
+Si `output_format` contient Draw.io (`drawio-mcp`, `drawio-xml` ou `dual`), charger obligatoirement `drawio` et appliquer ses contrôles XML, rendu et export. Pour `mermaid` seul, ne pas charger ce skill utilitaire.
 
 ### Étape 1 : Réception du contexte
 
@@ -288,7 +305,7 @@ python3 .opencode/skills/samourai-diagram-writer/scripts/repair_png.py {nom}.dra
 **Retour à l'orchestrateur** :
 
 ```yaml
-status: succès | partiel | échec
+status: succès | partiel | bloqué | échec
 deliverable: "{mission_dir}/diagrammes/"
 summary: "{n} diagrammes générés ({format}) : {liste des noms}."
 formats:
@@ -332,7 +349,7 @@ Comparer le changement avec le contenu existant :
 ### Étape 4 : Retour en mode mise à jour
 
 ```yaml
-status: succès | partiel | échec
+status: succès | partiel | bloqué | échec
 deliverable: "{mission_dir}/diagrammes/"
 summary: "{n} diagrammes mis à jour, {m} inchangés : {liste des modifiés}."
 changes:

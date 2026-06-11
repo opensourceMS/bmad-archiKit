@@ -11,7 +11,24 @@ Proposer des options d'architecture de données lorsque des flux de données son
 
 Charger `samourai-architecture-governance`. Les inconnues de volumétrie, rétention, sensibilité, RPO/RTO ou propriété des données doivent être signalées par `Q-xxx`.
 
+## Contrat d'utilisation
+
+| Champ | Règle |
+|-------|-------|
+| **Déclencheur** | Données persistées, échangées, transformées ou gouvernées. |
+| **Objectif principal** | Comparer modèles, stockages et flux de données. |
+| **Périmètre** | Ownership, modèle logique, cohérence, stockage, qualité, lineage, rétention et reprise. |
+| **Hors périmètre** | Schéma physique exhaustif LLD, choix applicatif global ou audit sécurité indépendant. |
+| **Entrées requises** | Entités, usages, volumes, sensibilité, rétention, RPO/RTO et contraintes réglementaires. |
+| **Conditions d'arrêt et d'escalade** | Arrêter si ownership, sensibilité ou volumétrie critique est inconnue. |
+| **Format de sortie** | Options, matrice, preuves, risques, hypothèses, informations manquantes et confiance. |
+| **Critères d'acceptation** | Deux options ; cohérence, migration, coût, sécurité, exploitation et réversibilité évalués. |
+| **Garde-fous** | Ne pas choisir un moteur avant d'avoir caractérisé accès, volumes et garanties. |
+| **Exemple minimal** | PostgreSQL partitionné vs stockage document avec migration et RPO comparés. |
+
 ## Phase 1 : Analyse du contexte données
+
+Avant toute option, reprendre le besoin, le périmètre inclus/exclus, les exigences fonctionnelles et non fonctionnelles, les dépendances SI, les faits sourcés, les hypothèses `H-xxx`, les contraintes `C-xxx` et les informations manquantes `Q-xxx`.
 
 1. Lire `{mission_dir}/mission.md` et les analyses disponibles dans `{mission_dir}/analyses/`
 2. Identifier les entités métier et leurs relations
@@ -140,7 +157,7 @@ Si un critère n'est pas satisfait, retourner `status: partiel` avec l'explicati
 Retourner le protocole standardisé :
 
 ```yaml
-status: succès | partiel | échec
+status: succès | partiel | bloqué | échec
 deliverable: "{mission_dir}/analyses/options-donnees.md"
 summary: "{résumé en 2-3 phrases des options proposées}"
 alerts:

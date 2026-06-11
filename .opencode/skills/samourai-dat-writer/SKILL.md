@@ -11,6 +11,21 @@ Assembler un Dossier d'Architecture Technique complet et cohérent à partir du 
 
 Charger `samourai-architecture-governance`. Le DAT consolide les preuves des portes G0-G3 mais ne remplace ni les ADR ni le verdict du reviewer.
 
+## Contrat d'utilisation
+
+| Champ | Règle |
+|-------|-------|
+| **Déclencheur** | DAT demandé après production des analyses, ADR, risques et diagrammes. |
+| **Objectif principal** | Assembler un DAT cohérent sans prendre de décision nouvelle. |
+| **Périmètre** | Synthèse du cadrage, cible, exploitation, qualité, risques, décisions et références. |
+| **Hors périmètre** | Inventer une architecture, détailler un LLD ou valider le résultat. |
+| **Entrées requises** | Mission, analyses, ADR, matrices, risques, diagrammes et preuves. |
+| **Conditions d'arrêt et d'escalade** | `partiel` si une source obligatoire manque ; ne pas compléter par imagination. |
+| **Format de sortie** | Template DAT, protocole normalisé, preuves, inconnues, points ouverts et confiance. |
+| **Critères d'acceptation** | Toutes les affirmations importantes sont référencées et aucune contradiction n'est masquée. |
+| **Garde-fous** | Ne jamais reformuler une ADR de manière à en changer le sens. |
+| **Exemple minimal** | Section choix techniques contenant uniquement liens ADR et conséquences sourcées. |
+
 ## Execution
 
 ### Cohérence inter-agents
@@ -91,7 +106,7 @@ En mode mise à jour (Phase 5) : lire la version existante, modifier uniquement 
 Retourner le protocole standardisé :
 
 ```yaml
-status: succès | partiel | échec
+status: succès | partiel | bloqué | échec
 deliverable: "{mission_dir}/dat/dat.md"
 summary: "DAT assemblé avec {n} sections complètes."
 alerts:
