@@ -85,7 +85,11 @@ def require_terms(
 
 
 def check_placeholders(path: Path, text: str, findings: list[Finding]) -> None:
-    placeholders = sorted(set(re.findall(r"\{[^{}\n]+\}", text)))
+    # Remove fenced code blocks before checking for placeholders
+    stripped = re.sub(r"```[^\n]*\n.*?```", "", text, flags=re.DOTALL)
+    # Remove inline code spans
+    stripped = re.sub(r"`[^`]+`", "", stripped)
+    placeholders = sorted(set(re.findall(r"\{[^{}\n]+\}", stripped)))
     if placeholders:
         preview = ", ".join(placeholders[:5])
         findings.append(
